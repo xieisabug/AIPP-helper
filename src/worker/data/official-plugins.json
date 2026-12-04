@@ -21,7 +21,7 @@
     "isExperimental": true,
     "source": {
       "type": "zip",
-      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.2.0/benchmark-plugin-0.2.0.aipp-plugin.zip"
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/benchmark-plugin-0.2.0.aipp-plugin.zip"
     },
     "dirs": [
       {
@@ -30,7 +30,7 @@
       }
     ],
     "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/benchmark-plugin",
-    "sha256": "sha256:62eea8afd1a4323205042e9789d6cb1cb06d49b955e02c091c630d82f2917aa0",
+    "sha256": "sha256:de1e13a4c6c3874b73d50299ebd8bdd1eff1a59c337e17f48b4c3053f392c631",
     "previewImages": [
       "https://aipp-helper.xiejingyang.com/plugin-previews/benchmark-plugin-0.2.0-1.webp"
     ]
@@ -54,7 +54,7 @@
     "isExperimental": false,
     "source": {
       "type": "zip",
-      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.2.0/cat-avatar-plugin-0.1.1.aipp-plugin.zip"
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/cat-avatar-plugin-0.1.1.aipp-plugin.zip"
     },
     "dirs": [
       {
@@ -63,7 +63,7 @@
       }
     ],
     "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/cat-avatar-plugin",
-    "sha256": "sha256:2c87c631aea07769ad8b9de5bdf285549e9e0200122d236df00f9f08c7302408",
+    "sha256": "sha256:baf3bb514551afe645258d0b86185ea4622f213426c958ab605852bbdd93d323",
     "previewImages": [
       "https://aipp-helper.xiejingyang.com/plugin-previews/cat-avatar-plugin-0.1.1-1.webp"
     ]
@@ -96,7 +96,7 @@
     "isExperimental": false,
     "source": {
       "type": "zip",
-      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.2.0/comfyui-image-plugin-0.1.0.aipp-plugin.zip"
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/comfyui-image-plugin-0.1.0.aipp-plugin.zip"
     },
     "dirs": [
       {
@@ -105,7 +105,7 @@
       }
     ],
     "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/comfyui-image-plugin",
-    "sha256": "sha256:4dcdee8d6d231aa6302af316720ff7f3c2c2467b7fea3d855f0f98178d08ce05",
+    "sha256": "sha256:6b25e8625f604d736d3892d659a755c58f5b6ad4a1b48a1492ae9af55c41aab4",
     "previewImages": [
       "https://aipp-helper.xiejingyang.com/plugin-previews/comfyui-image-plugin-0.1.0-1.webp"
     ]
@@ -133,7 +133,7 @@
     "isExperimental": false,
     "source": {
       "type": "zip",
-      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.2.0/directory-bang-plugin-0.2.0.aipp-plugin.zip"
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/directory-bang-plugin-0.2.0.aipp-plugin.zip"
     },
     "dirs": [
       {
@@ -142,10 +142,108 @@
       }
     ],
     "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/directory-bang-plugin",
-    "sha256": "sha256:988104e252c31990bf96e45660f1cd18d8271cdfaff796dc6d35a759dee64162",
+    "sha256": "sha256:7c6df2dd0d5964964b653245a8a6f949b78c8896750625fa9bb3200f95ac2abc",
     "previewImages": [
       "https://aipp-helper.xiejingyang.com/plugin-previews/directory-bang-plugin-0.2.0-1.webp"
     ]
+  },
+  {
+    "id": "group-essentials",
+    "code": "group-essentials",
+    "name": "群消息加精",
+    "description": "收藏本群的重要发言，从精华列表回到原消息。",
+    "version": "1.0.0",
+    "author": "AIPP",
+    "tags": [
+      "official",
+      "interface"
+    ],
+    "pluginTypes": [
+      "interfaceType"
+    ],
+    "permissions": [
+      "group.records"
+    ],
+    "minAippVersion": "1.8.3",
+    "isExperimental": false,
+    "source": {
+      "type": "zip",
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/group-essentials-1.0.0.aipp-plugin.zip"
+    },
+    "dirs": [
+      {
+        "from": ".",
+        "to": "group-essentials"
+      }
+    ],
+    "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/group-essentials",
+    "sha256": "sha256:03ee231cc09dcfab566d7cf02eb8c4a8948c17a2958398a0143abe06aebfc47b"
+  },
+  {
+    "id": "group-read-receipts",
+    "code": "group-read-receipts",
+    "name": "群消息已读",
+    "description": "查看自己发送的消息已被哪些群成员确认收到。",
+    "version": "1.0.0",
+    "author": "AIPP",
+    "tags": [
+      "official",
+      "interface"
+    ],
+    "pluginTypes": [
+      "interfaceType"
+    ],
+    "permissions": [
+      "group.records",
+      "group.receipts.read"
+    ],
+    "minAippVersion": "1.8.3",
+    "isExperimental": false,
+    "source": {
+      "type": "zip",
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/group-read-receipts-1.0.0.aipp-plugin.zip"
+    },
+    "dirs": [
+      {
+        "from": ".",
+        "to": "group-read-receipts"
+      }
+    ],
+    "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/group-read-receipts",
+    "sha256": "sha256:eae4dad63615fef0dad5edfc39d4b17741504b912f1518ee3f6d490bf74f085c"
+  },
+  {
+    "id": "group-relay",
+    "code": "group-relay",
+    "name": "群接龙",
+    "description": "点名群成员填写接龙，并在原消息中查看答复。",
+    "version": "1.0.1",
+    "author": "AIPP",
+    "tags": [
+      "official",
+      "interface"
+    ],
+    "pluginTypes": [
+      "interfaceType"
+    ],
+    "permissions": [
+      "group.records",
+      "group.post"
+    ],
+    "minAippVersion": "1.8.3",
+    "isExperimental": false,
+    "source": {
+      "type": "zip",
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/group-relay-1.0.1.aipp-plugin.zip"
+    },
+    "dirs": [
+      {
+        "from": ".",
+        "to": "group-relay"
+      }
+    ],
+    "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/group-relay",
+    "sha256": "sha256:96bd004e770a281baf8163d44eb05b199b4aab689b805a65f6560b8a5bcf7046"
   },
   {
     "id": "guofeng-zhusha-theme-plugin",
@@ -170,7 +268,7 @@
     "isExperimental": false,
     "source": {
       "type": "zip",
-      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.2.0/guofeng-zhusha-theme-plugin-0.2.0.aipp-plugin.zip"
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/guofeng-zhusha-theme-plugin-0.2.0.aipp-plugin.zip"
     },
     "dirs": [
       {
@@ -179,7 +277,7 @@
       }
     ],
     "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/guofeng-zhusha-theme-plugin",
-    "sha256": "sha256:03d6d771a6e15a26eb1631c4282668a6bcb52d1848cf82d382999ff83f28088f",
+    "sha256": "sha256:fb02b93b4af0cf88678c5d3702a4a7b658bd7654528cf69a5076caf87cb77fb8",
     "previewImages": [
       "https://aipp-helper.xiejingyang.com/plugin-previews/guofeng-zhusha-theme-plugin-0.2.0-1.webp"
     ]
@@ -207,7 +305,7 @@
     "isExperimental": false,
     "source": {
       "type": "zip",
-      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.2.0/hidden-first-turn-context-plugin-0.2.0.aipp-plugin.zip"
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/hidden-first-turn-context-plugin-0.2.0.aipp-plugin.zip"
     },
     "dirs": [
       {
@@ -216,7 +314,7 @@
       }
     ],
     "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/hidden-first-turn-context-plugin",
-    "sha256": "sha256:6d43eecbca8c3d07669bdc4b20aeb414293787c5ad851753acbe1dbf5a75a009",
+    "sha256": "sha256:099a0fe65c132f591490691034c2c0196e1bc8879fe34de0a0df9b6b20b3e967",
     "previewImages": [
       "https://aipp-helper.xiejingyang.com/plugin-previews/hidden-first-turn-context-plugin-0.2.0-1.webp"
     ]
@@ -245,7 +343,7 @@
     "isExperimental": false,
     "source": {
       "type": "zip",
-      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.2.0/prompt-optimizer-plugin-0.2.0.aipp-plugin.zip"
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/prompt-optimizer-plugin-0.2.0.aipp-plugin.zip"
     },
     "dirs": [
       {
@@ -254,7 +352,7 @@
       }
     ],
     "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/prompt-optimizer-plugin",
-    "sha256": "sha256:828fa9a0123bba4b6ed0531465f33f4e601353037b1620bbf0f400015e4cc263",
+    "sha256": "sha256:9408964127d2eba392899146edb48b850d9a624410114f33714a5280ee6b9b42",
     "previewImages": [
       "https://aipp-helper.xiejingyang.com/plugin-previews/prompt-optimizer-plugin-0.2.0-1.webp"
     ]
@@ -283,7 +381,7 @@
     "isExperimental": false,
     "source": {
       "type": "zip",
-      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.2.0/run-script-bang-plugin-0.2.0.aipp-plugin.zip"
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/run-script-bang-plugin-0.2.0.aipp-plugin.zip"
     },
     "dirs": [
       {
@@ -292,7 +390,7 @@
       }
     ],
     "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/run-script-bang-plugin",
-    "sha256": "sha256:dbd816d0b075249610ba7032a4c16729dc077c81f003c58f76642c6fe8c4d18c",
+    "sha256": "sha256:e68f82692c469776c47a894658cbdcc9f98534ef2ab918c2f7fc735a70537ba1",
     "previewImages": [
       "https://aipp-helper.xiejingyang.com/plugin-previews/run-script-bang-plugin-0.2.0-1.webp"
     ]
@@ -320,7 +418,7 @@
     "isExperimental": false,
     "source": {
       "type": "zip",
-      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.2.0/think-markdown-plugin-0.2.0.aipp-plugin.zip"
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/think-markdown-plugin-0.2.0.aipp-plugin.zip"
     },
     "dirs": [
       {
@@ -329,7 +427,7 @@
       }
     ],
     "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/think-markdown-plugin",
-    "sha256": "sha256:d920128d5de6fafda763ab27f427694ed842443cd679433d487531f1ceb6c1be",
+    "sha256": "sha256:ece5747036fa0d497b0c78dd0b3ac1a6080fbadb77605c47850f3a74e560d083",
     "previewImages": [
       "https://aipp-helper.xiejingyang.com/plugin-previews/think-markdown-plugin-0.2.0-1.webp"
     ]
@@ -360,7 +458,7 @@
     "isExperimental": false,
     "source": {
       "type": "zip",
-      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.2.0/usage-dashboard-plugin-0.2.0.aipp-plugin.zip"
+      "url": "https://github.com/xieisabug/AIPP/releases/download/plugins-v0.3.0/usage-dashboard-plugin-0.2.0.aipp-plugin.zip"
     },
     "dirs": [
       {
@@ -369,7 +467,7 @@
       }
     ],
     "sourceUrl": "https://github.com/xieisabug/AIPP/tree/main/plugin/usage-dashboard-plugin",
-    "sha256": "sha256:6159f3bd8540283fccef84029d136297ca109798658f7b95bcfd16ed93e7ab72",
+    "sha256": "sha256:6d7ef233eee8a14d4fa6df7260312f5a089bfd862734e8434cca8235601041cf",
     "previewImages": [
       "https://aipp-helper.xiejingyang.com/plugin-previews/usage-dashboard-plugin-0.2.0-1.webp"
     ]
