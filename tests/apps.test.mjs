@@ -76,7 +76,7 @@ test('application manifests contain no secret defaults or executable hooks', asy
     const catalog = JSON.parse(await readFile('src/worker/data/apps.json', 'utf8'));
     for (const app of catalog.apps) {
         assert.equal(new URL(app.connection.url).protocol, 'https:');
-        assert.ok(['http', 'http_api'].includes(app.connection.transport));
+        assert.ok(['http', 'http_api', 'managed_cli'].includes(app.connection.transport));
         assert.equal(app.connection.command, undefined);
         assert.ok(app.platforms.length);
         for (const field of app.fields) if (field.secret) assert.ok(!field.default);
@@ -156,4 +156,41 @@ test('Gamma API key detail publishes complete REST operations and keeps credenti
     const old = await (await worker.request(base, {headers:{Accept:'*/*'}})).json();
     assert.ok(!old.apps.some(a => a.id === 'gamma-api'));
     assert.ok(!old.apps.some(a => a.id === 'gamma'));
+});
+
+test('managed CLI details publish pinned artifacts, bundled Skills and read-only tools', async () => {
+    const assets = {ASSETS:{fetch:async request=>{
+        try { return new Response(await readFile('public'+new URL(request.url).pathname)); }
+        catch { return new Response(null,{status:404}); }
+    }}};
+    for (const id of ['feishu-cli','douyin-cli']) {
+        const query=id==='feishu-cli'?'飞书':'抖音';
+        const page=await (await worker.request('https://helper.example/api/apps/page?managed_cli=1&q='+encodeURIComponent(query))).json();
+        assert.ok(page.items.some(i=>i.id===id));
+        const {app} = await (await worker.request('https://helper.example/api/apps/'+id,{},assets)).json();
+        const recipe = app.connection.managed_cli;
+        assert.equal(recipe.version, app.version);
+        assert.deepEqual(app.platforms, ['windows','macos','linux']);
+        const targets = ['windows-x86_64','windows-aarch64','linux-x86_64','linux-aarch64','macos-x86_64','macos-aarch64'];
+        if (id === 'feishu-cli') targets.push('linux-riscv64');
+        assert.deepEqual(Object.keys(recipe.platforms).sort(),targets.sort());
+        for (const target of targets) {
+            const platform = recipe.platforms[target];
+            assert.equal(platform.archives.filter(a=>a.binary).length,1);
+            assert.ok(platform.archives.some(a=>a.skills));
+            assert.match(platform.binary_sha256,/^[a-f0-9]{64}$/);
+            for (const archive of platform.archives) assert.match(archive.sha256,/^[a-f0-9]{64}$/);
+            if (id === 'douyin-cli' && !target.startsWith('windows-')) {
+                const url = new URL(platform.update_endpoints.DOUYIN_OPEN_CLI_VERSION_ENDPOINT);
+                const pin = JSON.parse(await readFile('public'+url.pathname, 'utf8'));
+                assert.equal(pin.data.latest_version,recipe.version);
+                assert.equal(Boolean(platform.login_unavailable),target === 'linux-aarch64');
+            }
+        }
+        assert.notEqual(recipe.platforms['windows-x86_64'].binary_sha256, recipe.platforms['windows-aarch64'].binary_sha256);
+        assert.ok(recipe.tools.some(t=>t.name===recipe.probe_tool));
+        if (recipe.login.code) assert.ok(recipe.login.complete.includes('{code}'));
+        assert.ok(recipe.identity.ids.every(pointer=>pointer.startsWith('/')));
+        assert.ok(recipe.tools.every(t=> !t.argv.includes('--yes')));
+    }
 });

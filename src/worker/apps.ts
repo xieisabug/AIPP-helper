@@ -4,9 +4,9 @@ import plugins from "./data/agent-plugins.json";
 import translations from "./data/plugin-descriptions.zh-CN.json";
 
 const groups = [
-    ["productivity", "效率与协作", "Productivity", "notion airtable atlassian-rovo clickup dropbox gmail google-calendar google-drive granola linear monday-com outlook-calendar outlook-email sharepoint slack teams zoom"],
+    ["productivity", "效率与协作", "Productivity", "feishu-cli notion airtable atlassian-rovo clickup dropbox gmail google-calendar google-drive granola linear monday-com outlook-calendar outlook-email sharepoint slack teams zoom"],
     ["development", "开发工具", "Developer tools", "github simular-box build-ios-apps build-macos-apps build-web-apps circleci cloudflare coderabbit codex-security datadog expo lovable nvidia openai-developers plugin-eval sentry supabase superpowers temporal test-android-apps twilio-developer-kit vercel"],
-    ["creative", "设计与创作", "Design and media", "runway gamma-api adobe canva chatcut creative-production figma game-studio higgsfield hyperframes magicpath product-design remotion"],
+    ["creative", "设计与创作", "Design and media", "douyin-cli runway gamma-api adobe canva chatcut creative-production figma game-studio higgsfield hyperframes magicpath product-design remotion"],
     ["research", "数据与研究", "Data and research", "boltz-api-cli build-web-data-visualization consensus data-analytics life-science-research mixpanel-headless ngs-analysis posthog public-equity-investing zotero"],
     ["commerce", "商务与营销", "Commerce", "openai-ads-conversions shopify stripe"],
     ["other", "其他", "Other", ""],
@@ -25,8 +25,8 @@ const lang = (c: Context): Lang => c.req.query("lang") === "en" ? "en" : "zh-CN"
 const byId = new Map(catalog.apps.map(a => [a.id, a]));
 const sources = new Map(plugins.entries.map(p => [p.source.path,p]));
 const connected = new Set(catalog.apps.map(a => a.plugin_source?.path));
-function index(language: Lang, nativeOnly: boolean) {
-    const native = catalog.apps.map(app => {
+function index(language: Lang, nativeOnly: boolean, managedCli: boolean) {
+    const native = catalog.apps.filter(app => managedCli || app.connection.transport !== "managed_cli").map(app => {
         const plugin = sources.get(app.plugin_source?.path ?? "");
         return {id:app.id, name:app.name, publisher:app.publisher, description:language === "en" ? english[app.id] ?? app.description : app.description,
             source:app.plugin_source, icon:plugin?.icon ?? app.icon, icon_dark:plugin?.icon_dark, kind:"app"};
@@ -40,14 +40,14 @@ function index(language: Lang, nativeOnly: boolean) {
     const sections = groups.map(([id,zh,en]) => ({id,name:language === "en" ? en : zh,items:entries.filter(e=>e.group===id)})).filter(g=>g.items.length);
     return {entries, sections, home:{version, categories:sections.map(g=>({id:g.id,name:g.name,total:g.items.length,items:g.items.slice(0,6)}))}};
 }
-// Immutable release data: index and serialize the four possible homepages once per Worker isolate.
-const indexes = new Map(["zh-CN","en"].flatMap(l=>[false,true].map(native=>{
-    const data=index(l as Lang,native);
+// Immutable release data: index and serialize the supported homepages once per Worker isolate.
+const indexes = new Map(["zh-CN","en"].flatMap(l=>[false,true].flatMap(native=>[false,true].map(managedCli=>{
+    const data=index(l as Lang,native,managedCli);
     const featured = new Set(data.home.categories.flatMap(g=>g.items.map(i=>i.id)));
-    const legacyBody = JSON.stringify({...data.home,schema_version:1,apps:catalog.apps.filter(a=>featured.has(a.id) && a.connection.transport !== "http_api")});
+    const legacyBody = JSON.stringify({...data.home,schema_version:1,apps:catalog.apps.filter(a=>featured.has(a.id) && a.connection.transport === "http")});
     const searchText = new Map(data.entries.map(e=>[e.id,(e.name+" "+e.description+" "+e.publisher).toLowerCase()]));
-    return [l+native,{...data,body:JSON.stringify(data.home),legacyBody,searchText}] as const;
-})));
+    return [l+native+managedCli,{...data,body:JSON.stringify(data.home),legacyBody,searchText}] as const;
+}))));
 function headers(c: Context, tag: string) {
     const etag = '"' + tag + '"';
     c.header("Cache-Control","public, max-age=300");
@@ -56,7 +56,7 @@ function headers(c: Context, tag: string) {
 }
 export const appsApi = new Hono<{Bindings: {ASSETS: Fetcher}}>();
 appsApi.get("/", c => {
-    const key=lang(c)+(c.req.query("scope")==="native");
+    const key=lang(c)+(c.req.query("scope")==="native")+(c.req.query("managed_cli")==="1");
     const data=indexes.get(key)!;
     // Bare v1 clients still need the connection recipes of the featured native apps.
     const bare = !new URL(c.req.url).search;
@@ -67,7 +67,7 @@ appsApi.get("/", c => {
     return c.body(legacy ? data.legacyBody : data.body);
 });
 appsApi.get("/page", c => {
-    const language=lang(c), native=c.req.query("scope")==="native", data=indexes.get(language+native)!;
+    const language=lang(c), native=c.req.query("scope")==="native", data=indexes.get(language+native+(c.req.query("managed_cli")==="1"))!;
     const group=c.req.query("category") ?? "", q=(c.req.query("q")??"").trim().toLowerCase();
     const offset=Number(c.req.query("cursor")??0);
     if (q.length>120 || !Number.isSafeInteger(offset) || offset<0) return c.json({error:"invalid_page"},400);
@@ -101,6 +101,11 @@ appsApi.get("/:id", async c => {
     if (!asset.ok && asset.status !== 404) return c.json({error:"tool_summaries_unavailable"},503);
     const tools = asset.ok ? await asset.json<Record<string,string>>() : {};
     let connection = entry.connection;
+    if (connection.transport === "managed_cli") {
+        const manifest = await c.env.ASSETS.fetch(new Request(new URL(`/app-cli-definitions/${entry.id}.json`, c.req.url)));
+        if (!manifest.ok) return c.json({error:"cli_definition_unavailable"}, 503);
+        connection = Object.assign({}, connection, {managed_cli: await manifest.json()});
+    }
     if (connection.transport === "http_api") {
         const definition = await c.env.ASSETS.fetch(new Request(new URL(`/app-http-definitions/${entry.id}.json`, c.req.url)));
         if (!definition.ok) return c.json({error:"http_definition_unavailable"}, 503);

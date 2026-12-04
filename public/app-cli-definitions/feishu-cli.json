@@ -1,0 +1,181 @@
+{
+  "executable": "lark-cli.exe",
+  "version": "1.0.100",
+  "platforms": {
+    "windows-x86_64": {
+      "archives": [
+        {
+          "url": "https://github.com/larksuite/cli/releases/download/v1.0.100/lark-cli-1.0.100-windows-amd64.zip",
+          "sha256": "93118ca1992b4e5f1a40c14301f6fbde703d5e9160a9113099e409b4bd1c1d8d",
+          "binary": "lark-cli.exe"
+        },
+        {
+          "url": "https://codeload.github.com/larksuite/cli/zip/refs/tags/v1.0.100",
+          "sha256": "86e92b7de48647bc85ce515d695772d5537d018775cd56d3533efaedb22031ba",
+          "skills": "cli-1.0.100/skills"
+        }
+      ],
+      "default_location": "roaming_app_data/npm/node_modules/@larksuite/cli/bin",
+      "binary_sha256": "935f51e02dab23e3266f3fc419f6d140c7c85ae5923712514adb06b7e2548b52"
+    },
+    "windows-aarch64": {
+      "archives": [
+        {
+          "url": "https://github.com/larksuite/cli/releases/download/v1.0.100/lark-cli-1.0.100-windows-arm64.zip",
+          "sha256": "69bdaad4925567165086109b2ee02352dc81dc6b90e994095b14638e5cb8709e",
+          "binary": "lark-cli.exe"
+        },
+        {
+          "url": "https://codeload.github.com/larksuite/cli/zip/refs/tags/v1.0.100",
+          "sha256": "86e92b7de48647bc85ce515d695772d5537d018775cd56d3533efaedb22031ba",
+          "skills": "cli-1.0.100/skills"
+        }
+      ],
+      "default_location": "roaming_app_data/npm/node_modules/@larksuite/cli/bin",
+      "binary_sha256": "f05334fde8a78b1aca6c14efd343f56b74364ace3f34fa07f025b9fe399e129e"
+    },
+    "macos-x86_64": {
+      "executable": "lark-cli",
+      "archives": [
+        {
+          "url": "https://github.com/larksuite/cli/releases/download/v1.0.100/lark-cli-1.0.100-darwin-amd64.tar.gz",
+          "sha256": "7f5d442e5da3ae62b03a5b552880b651637b16b2eed91b588afaca6d72a6643a",
+          "binary": "lark-cli"
+        },
+        {
+          "url": "https://codeload.github.com/larksuite/cli/zip/refs/tags/v1.0.100",
+          "sha256": "86e92b7de48647bc85ce515d695772d5537d018775cd56d3533efaedb22031ba",
+          "skills": "cli-1.0.100/skills"
+        }
+      ],
+      "binary_sha256": "4dc80dbc90fce412574fc0c5a5a9ef3c38fbe58356975f7685742e913b58dc4f"
+    },
+    "macos-aarch64": {
+      "executable": "lark-cli",
+      "archives": [
+        {
+          "url": "https://github.com/larksuite/cli/releases/download/v1.0.100/lark-cli-1.0.100-darwin-arm64.tar.gz",
+          "sha256": "d068a27f608335016a8a7fb1b3cd1fccfb96bda92075a027e2bf1c4c23134e30",
+          "binary": "lark-cli"
+        },
+        {
+          "url": "https://codeload.github.com/larksuite/cli/zip/refs/tags/v1.0.100",
+          "sha256": "86e92b7de48647bc85ce515d695772d5537d018775cd56d3533efaedb22031ba",
+          "skills": "cli-1.0.100/skills"
+        }
+      ],
+      "binary_sha256": "eb2c76160059bd76ed91946a9d2e7f93f6b6d455df0c7b084bb9d8abf6fb1c78"
+    },
+    "linux-x86_64": {
+      "executable": "lark-cli",
+      "archives": [
+        {
+          "url": "https://github.com/larksuite/cli/releases/download/v1.0.100/lark-cli-1.0.100-linux-amd64.tar.gz",
+          "sha256": "cd7363f731c9e5dd2becd909837922cffea8aad229d581a84eb13c6aa0ce6808",
+          "binary": "lark-cli"
+        },
+        {
+          "url": "https://codeload.github.com/larksuite/cli/zip/refs/tags/v1.0.100",
+          "sha256": "86e92b7de48647bc85ce515d695772d5537d018775cd56d3533efaedb22031ba",
+          "skills": "cli-1.0.100/skills"
+        }
+      ],
+      "binary_sha256": "d9ac68ef91f81548e37481b42d9703376a7f0c89a50f00ef45f2d4307637db49"
+    },
+    "linux-aarch64": {
+      "executable": "lark-cli",
+      "archives": [
+        {
+          "url": "https://github.com/larksuite/cli/releases/download/v1.0.100/lark-cli-1.0.100-linux-arm64.tar.gz",
+          "sha256": "166e95ffaec34f82123f50316480250329884c09e71a6f92313047e2c5c3fa5d",
+          "binary": "lark-cli"
+        },
+        {
+          "url": "https://codeload.github.com/larksuite/cli/zip/refs/tags/v1.0.100",
+          "sha256": "86e92b7de48647bc85ce515d695772d5537d018775cd56d3533efaedb22031ba",
+          "skills": "cli-1.0.100/skills"
+        }
+      ],
+      "binary_sha256": "7c3664886d8098c93cb88306b27185d4d79e28a1c67e5a55727f3d252991e038"
+    },
+    "linux-riscv64": {
+      "executable": "lark-cli",
+      "archives": [
+        {
+          "url": "https://github.com/larksuite/cli/releases/download/v1.0.100/lark-cli-1.0.100-linux-riscv64.tar.gz",
+          "sha256": "44ac87c24dab31c840abf0c7fe7cd7ad5b88b5b72b876c5fac866527b0d48022",
+          "binary": "lark-cli"
+        },
+        {
+          "url": "https://codeload.github.com/larksuite/cli/zip/refs/tags/v1.0.100",
+          "sha256": "86e92b7de48647bc85ce515d695772d5537d018775cd56d3533efaedb22031ba",
+          "skills": "cli-1.0.100/skills"
+        }
+      ],
+      "binary_sha256": "ca7a8ad528fd30a2ebdc50d9ac3adad3d4ab9223e188f3ed60e979cc7851abe2"
+    }
+  },
+  "private_dirs": [
+    "LARKSUITE_CLI_CONFIG_DIR"
+  ],
+  "login": {
+    "begin": [
+      "auth",
+      "login",
+      "--scope",
+      "calendar:calendar:readonly",
+      "--no-wait",
+      "--json"
+    ],
+    "complete": [
+      "auth",
+      "login",
+      "--device-code",
+      "{code}",
+      "--json"
+    ],
+    "url": "/verification_url",
+    "code": "/device_code",
+    "setup": [
+      "config",
+      "init",
+      "--new"
+    ]
+  },
+  "identity": {
+    "argv": [
+      "auth",
+      "status",
+      "--json",
+      "--verify"
+    ],
+    "ids": [
+      "/identities/user/openId"
+    ],
+    "labels": [
+      "/identities/user/userName"
+    ],
+    "required": {
+      "/verified": true,
+      "/identity": "user"
+    }
+  },
+  "result": {
+    "success": "/ok"
+  },
+  "probe_tool": "list_calendars",
+  "tools": [
+    {
+      "name": "list_calendars",
+      "description": "列出已连接飞书用户的日历",
+      "argv": [
+        "calendar",
+        "calendars",
+        "list",
+        "--as",
+        "user"
+      ]
+    }
+  ],
+  "environment_prefix": "LARKSUITE_CLI_"
+}

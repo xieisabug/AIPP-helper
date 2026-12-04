@@ -1,0 +1,159 @@
+{
+  "executable": "douyin-open-cli.exe",
+  "version": "1.0.5",
+  "platforms": {
+    "windows-x86_64": {
+      "archives": [
+        {
+          "url": "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-1.0.5-windows-amd64.zip",
+          "sha256": "94820f770af8c52eead8e9908a5b5857cfef65ccac7ef877cd41f313277b231d",
+          "binary": "douyin-open-cli.exe",
+          "skills": "skills"
+        }
+      ],
+      "binary_sha256": "1c56fc75ce95488f42850f357cad72549656ca075fbfa475c3009af4bbebd241",
+      "default_location": "local_app_data/douyin-open-cli/bin"
+    },
+    "windows-aarch64": {
+      "archives": [
+        {
+          "url": "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-1.0.5-windows-arm64.zip",
+          "sha256": "8e5eb347cfeec5f82ada441ce4ba7bd6ce1b31fdb323b4bd56305ff8499bfb6b",
+          "binary": "douyin-open-cli.exe",
+          "skills": "skills"
+        }
+      ],
+      "binary_sha256": "02768a9483f1f3b0c6001e625737afdb0519f6a4b5b33c815563962b977c9cd4",
+      "default_location": "local_app_data/douyin-open-cli/bin"
+    },
+    "macos-x86_64": {
+      "executable": "douyin-open-cli",
+      "archives": [
+        {
+          "url": "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-1.0.5-darwin-amd64.tar.gz",
+          "sha256": "4723933da5dd1e0aa387f19817cb232d078a2d764845d1d832cae35cddac3ac1",
+          "binary": "douyin-open-cli",
+          "skills": "skills"
+        }
+      ],
+      "binary_sha256": "b458e10d37764f9684f3df73dafb6c00818bebdc889ca8d5fe006ae571ae0c95",
+      "default_location": "home/.local/bin",
+      "update_endpoints": {
+        "DOUYIN_OPEN_CLI_VERSION_ENDPOINT": "https://aipp-helper.xiejingyang.com/app-cli-pins/douyin-cli/1.0.5/version.json",
+        "DOUYIN_OPEN_CLI_RELEASE_BASE_URL": "https://aipp-helper.xiejingyang.com/app-cli-pins/douyin-cli/1.0.5/archives"
+      }
+    },
+    "macos-aarch64": {
+      "executable": "douyin-open-cli",
+      "archives": [
+        {
+          "url": "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-1.0.5-darwin-arm64.tar.gz",
+          "sha256": "75202fa2aced7c93bdb2e2fb2d0e5b3481dbc62a466cd8bc1c2a2f9b2a5d083b",
+          "binary": "douyin-open-cli",
+          "skills": "skills"
+        }
+      ],
+      "binary_sha256": "efa78913b4b79f214dd2ff6264cb2e3583eb5a3568bb458b536d74c0ce7b6ba4",
+      "default_location": "home/.local/bin",
+      "update_endpoints": {
+        "DOUYIN_OPEN_CLI_VERSION_ENDPOINT": "https://aipp-helper.xiejingyang.com/app-cli-pins/douyin-cli/1.0.5/version.json",
+        "DOUYIN_OPEN_CLI_RELEASE_BASE_URL": "https://aipp-helper.xiejingyang.com/app-cli-pins/douyin-cli/1.0.5/archives"
+      }
+    },
+    "linux-x86_64": {
+      "executable": "douyin-open-cli",
+      "archives": [
+        {
+          "url": "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-1.0.5-linux-amd64.tar.gz",
+          "sha256": "c3103ecaad294051270891c04e0d84f0644c7f8e0022f1f045105a5759c51779",
+          "binary": "douyin-open-cli",
+          "skills": "skills"
+        }
+      ],
+      "binary_sha256": "5cd256b3f705e1300e762ca963e0c6e5478cb023d77d56ed2dbdeeb4dd7dfb6d",
+      "default_location": "home/.local/bin",
+      "update_endpoints": {
+        "DOUYIN_OPEN_CLI_VERSION_ENDPOINT": "https://aipp-helper.xiejingyang.com/app-cli-pins/douyin-cli/1.0.5/version.json",
+        "DOUYIN_OPEN_CLI_RELEASE_BASE_URL": "https://aipp-helper.xiejingyang.com/app-cli-pins/douyin-cli/1.0.5/archives"
+      }
+    },
+    "linux-aarch64": {
+      "executable": "douyin-open-cli",
+      "archives": [
+        {
+          "url": "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-1.0.5-linux-arm64.tar.gz",
+          "sha256": "e492fd56aa62fd5d25d32982b50a7e5fc313a0dcb31c6086ccaf4daa52ae7708",
+          "binary": "douyin-open-cli",
+          "skills": "skills"
+        }
+      ],
+      "binary_sha256": "61d9910d490063472b679d1efca393626788dee47bf6356f5ecf5b4b81afc473",
+      "default_location": "home/.local/bin",
+      "update_endpoints": {
+        "DOUYIN_OPEN_CLI_VERSION_ENDPOINT": "https://aipp-helper.xiejingyang.com/app-cli-pins/douyin-cli/1.0.5/version.json",
+        "DOUYIN_OPEN_CLI_RELEASE_BASE_URL": "https://aipp-helper.xiejingyang.com/app-cli-pins/douyin-cli/1.0.5/archives"
+      },
+      "login_unavailable": "上游设备 SDK 暂不支持 Linux ARM64 扫码和令牌续期。可安装 CLI 和 Skills，也可复用已有 CLI 中仍有效的账号令牌。"
+    }
+  },
+  "private_dirs": [
+    "DOUYIN_OPEN_CLI_AUTH_DIR",
+    "DOUYIN_OPEN_CLI_CONFIG_DIR"
+  ],
+  "login": {
+    "begin": [
+      "auth",
+      "login",
+      "--begin"
+    ],
+    "complete": [
+      "auth",
+      "login",
+      "--complete"
+    ],
+    "qr_path": "/data/qr_image_path",
+    "url": "/data/verification_url",
+    "pending": [
+      "/data/status",
+      "pending"
+    ],
+    "retry_after": "/data/retry_after_seconds",
+    "instructions_url": "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html"
+  },
+  "identity": {
+    "argv": [
+      "auth",
+      "status"
+    ],
+    "ids": [
+      "/data/open_id"
+    ],
+    "labels": []
+  },
+  "result": {
+    "success": "/ok",
+    "error_code": "/error/code",
+    "recovery": {
+      "AUTH_REQUIRED": "请重新授权",
+      "AUTH_DEVICE_UNAVAILABLE": "请检查当前设备是否支持扫码授权",
+      "AUTH_REFRESH_FAILED": "账号续期失败，请检查网络后重试",
+      "AUTH_EXPIRED": "二维码已过期，请重新授权",
+      "AUTH_DENIED": "用户已拒绝本次授权，可重新发起",
+      "AUTH_NO_PENDING": "当前没有待确认的授权，请重新获取二维码"
+    }
+  },
+  "probe_tool": "recent_videos",
+  "tools": [
+    {
+      "name": "recent_videos",
+      "description": "列出已连接抖音账号最近的十个作品",
+      "argv": [
+        "video",
+        "list",
+        "--count",
+        "10"
+      ]
+    }
+  ],
+  "environment_prefix": "DOUYIN_OPEN_CLI_"
+}
