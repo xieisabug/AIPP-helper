@@ -112,6 +112,7 @@
       "--complete"
     ],
     "qr_path": "/data/qr_image_path",
+    "qr_hint": "请打开抖音 App，使用「扫一扫」扫描下方二维码。",
     "url": "/data/verification_url",
     "pending": [
       "/data/status",
@@ -128,7 +129,18 @@
     "ids": [
       "/data/open_id"
     ],
-    "labels": []
+    "labels": [],
+    "profile": {
+      "argv": ["user", "profile"],
+      "labels": [
+        "/data/UserInfo/Nickname",
+        "/data/UserInfo/NickName",
+        "/data/user_info/nickname",
+        "/data/data/UserInfo/Nickname",
+        "/data/data/UserInfo/NickName",
+        "/data/data/user_info/nickname"
+      ]
+    }
   },
   "result": {
     "success": "/ok",
@@ -142,17 +154,13 @@
       "AUTH_NO_PENDING": "当前没有待确认的授权，请重新获取二维码"
     }
   },
-  "probe_tool": "recent_videos",
+  "probe_tool": "cli_help",
   "tools": [
     {
-      "name": "recent_videos",
-      "description": "列出已连接抖音账号最近的十个作品",
-      "argv": [
-        "video",
-        "list",
-        "--count",
-        "10"
-      ]
+      "name": "cli_help",
+      "description": "查看抖音 CLI 使用说明（douyin-open-cli --help）",
+      "argv": ["--help"],
+      "output": "text"
     }
   ],
   "environment_prefix": "DOUYIN_OPEN_CLI_"

@@ -163,18 +163,20 @@
   "result": {
     "success": "/ok"
   },
-  "probe_tool": "list_calendars",
+  "probe_tool": "list_skill_guides",
   "tools": [
     {
-      "name": "list_calendars",
-      "description": "列出已连接飞书用户的日历",
-      "argv": [
-        "calendar",
-        "calendars",
-        "list",
-        "--as",
-        "user"
-      ]
+      "name": "list_skill_guides",
+      "description": "查看本机已内置的飞书 Skills 及用途",
+      "argv": ["skills", "list", "--json"],
+      "local": true
+    },
+    {
+      "name": "cli_help",
+      "description": "查看飞书 CLI 使用说明（lark-cli --help）",
+      "argv": ["--help"],
+      "output": "text",
+      "local": true
     }
   ],
   "environment_prefix": "LARKSUITE_CLI_"

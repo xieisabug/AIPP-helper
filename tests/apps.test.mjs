@@ -167,9 +167,43 @@ test('managed CLI details publish pinned artifacts, bundled Skills and read-only
         const query=id==='feishu-cli'?'飞书':'抖音';
         const page=await (await worker.request('https://helper.example/api/apps/page?managed_cli=1&q='+encodeURIComponent(query))).json();
         assert.ok(page.items.some(i=>i.id===id));
-        const {app} = await (await worker.request('https://helper.example/api/apps/'+id,{},assets)).json();
+        const url = 'https://helper.example/api/apps/'+id;
+        const legacy = await worker.request(url+'?cli_local=1&cli_args=1',{},assets);
+        if (id === 'feishu-cli') {
+            const previous = (await legacy.json()).app.connection.managed_cli;
+            assert.deepEqual(previous.tools.map(tool => tool.name), ['list_skill_guides']);
+            assert.equal(previous.probe_tool, 'list_skill_guides');
+        } else {
+            assert.equal(legacy.status,426);
+        }
+        const current = await worker.request(url+'?cli_local=1&cli_args=1&cli_text=1',{headers:{'If-None-Match':legacy.headers.get('ETag')}},assets);
+        assert.equal(current.status,200);
+        const {app} = await current.json();
         const recipe = app.connection.managed_cli;
         assert.equal(recipe.version, app.version);
+        const icon = new URL(app.icon);
+        assert.equal(icon.origin, 'https://aipp-helper.xiejingyang.com');
+        assert.equal(page.items.find(i=>i.id===id).icon, app.icon);
+        assert.match(icon.pathname,/^\/agent-plugin-icons\//);
+        assert.equal((await readFile('public'+icon.pathname)).subarray(0,3).toString('hex'),'ffd8ff');
+        if (id === 'douyin-cli') {
+            assert.deepEqual(recipe.identity.profile.argv, ['user','profile']);
+            assert.ok(recipe.identity.profile.labels.includes('/data/data/user_info/nickname'));
+        }
+        if (id === 'douyin-cli') {
+            assert.match(recipe.login.qr_hint, /抖音.*扫一扫/);
+            assert.ok(recipe.tools.every(tool => !tool.local));
+            assert.deepEqual(recipe.tools.map(tool => tool.name), ['cli_help']);
+            assert.equal(recipe.probe_tool,'cli_help');
+        } else {
+            assert.deepEqual(recipe.tools.map(tool => tool.name), ['list_skill_guides','cli_help']);
+            assert.ok(recipe.tools.every(tool => tool.local));
+            assert.deepEqual(recipe.tools[0].argv,['skills','list','--json']);
+        }
+        const help = recipe.tools.find(tool => tool.name === 'cli_help');
+        assert.deepEqual(help.argv,['--help']);
+        assert.equal(help.output,'text');
+        assert.equal(help.parameters,undefined);
         assert.deepEqual(app.platforms, ['windows','macos','linux']);
         const targets = ['windows-x86_64','windows-aarch64','linux-x86_64','linux-aarch64','macos-x86_64','macos-aarch64'];
         if (id === 'feishu-cli') targets.push('linux-riscv64');
@@ -188,7 +222,7 @@ test('managed CLI details publish pinned artifacts, bundled Skills and read-only
             }
         }
         assert.notEqual(recipe.platforms['windows-x86_64'].binary_sha256, recipe.platforms['windows-aarch64'].binary_sha256);
-        assert.ok(recipe.tools.some(t=>t.name===recipe.probe_tool));
+        if (recipe.probe_tool) assert.ok(recipe.tools.some(t=>t.name===recipe.probe_tool && !t.parameters));
         if (recipe.login.code) assert.ok(recipe.login.complete.includes('{code}'));
         assert.ok(recipe.identity.ids.every(pointer=>pointer.startsWith('/')));
         assert.ok(recipe.tools.every(t=> !t.argv.includes('--yes')));

@@ -97,21 +97,33 @@ appsApi.get("/:id", async c => {
         "gamma-api": "Generating and editing consume workspace credits. Deleting a Gamma requires workspace admin access.",
         runway:"Sign in to Runway in your browser. Generations, retries and regenerations consume credits."
     };
-    if (headers(c,version+":"+entry.id+":"+language)) return c.body(null,304);
+    const localCli = entry.connection.transport === "managed_cli" && c.req.query("cli_local") === "1";
+    const cliArgs = entry.connection.transport === "managed_cli" && c.req.query("cli_args") === "1";
+    const cliText = entry.connection.transport === "managed_cli" && c.req.query("cli_text") === "1";
+    if (headers(c,version+":"+entry.id+":"+language+(localCli ? ":local" : "")+(cliArgs ? ":args" : "")+(cliText ? ":text" : ""))) return c.body(null,304);
     const asset = await c.env.ASSETS.fetch(new Request(new URL(`/app-tool-summaries/${entry.id}/${language}.json`, c.req.url)));
     if (!asset.ok && asset.status !== 404) return c.json({error:"tool_summaries_unavailable"},503);
     const tools = asset.ok ? await asset.json<Record<string,string>>() : {};
     let connection = entry.connection;
+    let notice = language === "en" ? englishNotices[entry.id] ?? entry.notice : entry.notice;
     if (connection.transport === "managed_cli") {
         const manifest = await c.env.ASSETS.fetch(new Request(new URL(`/app-cli-definitions/${entry.id}.json`, c.req.url)));
         if (!manifest.ok) return c.json({error:"cli_definition_unavailable"}, 503);
-        connection = Object.assign({}, connection, {managed_cli: await manifest.json()});
+        const recipe = await manifest.json<{probe_tool: string | null; tools: {name:string;local?:boolean;parameters?:unknown;output?:string}[]}>();
+        recipe.tools = recipe.tools.filter(tool => (cliText || tool.output !== "text") && (cliArgs || !tool.parameters));
+        if (!localCli && recipe.tools.some(tool => tool.local)) {
+            recipe.tools = recipe.tools.filter(tool => !tool.local);
+            notice = language === "en" ? "This client uses CLI account authorization." : "此版本通过 CLI 授权连接账号。";
+        }
+        if (!recipe.tools.length) return c.json({error:"client_upgrade_required",message:"请更新 AIPP 以使用此 CLI 工具。"},426);
+        if (!recipe.tools.some(tool => tool.name === recipe.probe_tool)) recipe.probe_tool = null;
+        connection = Object.assign({}, connection, {managed_cli: recipe});
     }
     if (connection.transport === "http_api") {
         const definition = await c.env.ASSETS.fetch(new Request(new URL(`/app-http-definitions/${entry.id}.json`, c.req.url)));
         if (!definition.ok) return c.json({error:"http_definition_unavailable"}, 503);
         connection = Object.assign({}, connection, {http_api: await definition.json()});
     }
-    return c.json({schema_version:1,app:{...entry,connection,...(language==="en"?{category:groups.find(g=>g[0]===classification.get(entry.id))?.[2] ?? entry.category, notice:englishNotices[entry.id] ?? entry.notice}:{}),description:language==="en"?english[entry.id]??entry.description:entry.description,
+    return c.json({schema_version:1,app:{...entry,connection,notice,...(language==="en"?{category:groups.find(g=>g[0]===classification.get(entry.id))?.[2] ?? entry.category}:{}),description:language==="en"?english[entry.id]??entry.description:entry.description,
         tool_summaries:tools}});
 });

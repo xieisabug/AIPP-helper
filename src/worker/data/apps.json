@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-04.2",
+  "version": "2026-12-04.7",
   "apps": [
     {
       "id": "gamma-api",
@@ -149,12 +149,13 @@
     },
     {
       "id": "feishu-cli",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/feishu.jpg",
       "name": "飞书",
       "version": "1.0.100",
       "publisher": "飞书",
       "category": "效率与协作",
-      "description": "连接自己的飞书账号，查看日历并使用飞书 Skills。",
-      "notice": "使用用户身份访问日历。",
+      "description": "安装飞书 CLI 和配套 Skills，查看命令说明和 Skill 指南列表。",
+      "notice": "选择「安装并启用本地工具」即可使用内置指南，无需创建飞书应用。账号连接需单独授权。",
       "homepage": "https://github.com/larksuite/cli",
       "platforms": [
         "windows",
@@ -171,11 +172,12 @@
     },
     {
       "id": "douyin-cli",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/douyin.jpg",
       "name": "抖音",
       "version": "1.0.5",
       "publisher": "抖音开放平台",
       "category": "设计与创作",
-      "description": "连接抖音个人账号，查看最近发布的作品。",
+      "description": "安装抖音 CLI 和配套 Skills，查看 CLI 命令说明。",
       "notice": "请使用个人账号扫码。单独安装时，抖音 CLI 将令牌和私钥保存在当前用户的连接目录中，文件由 CLI 以明文存储。复用已有 CLI 时沿用它当前的凭据存储方式。",
       "homepage": "https://open.douyin.com",
       "platforms": [
