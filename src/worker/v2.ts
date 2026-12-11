@@ -154,14 +154,11 @@ for (const tab of TABS) v2Api.get("/" + tab, c => {
     if (!SORTS.includes(sort) || q.length > 120 || !Number.isSafeInteger(offset) || offset < 0) return c.json({error: "invalid_page"}, 400);
     if (c.req.query("version") && c.req.query("version") !== version) return c.json({error: "catalog_changed"}, 409);
     if (category && !categoryIds.has(category)) return c.json({error: "unknown_category"}, 404);
-    const rows = category ? data.lists[tab][sort].filter(item => item.category === category) : data.lists[tab][sort];
-    const items: Card[] = [];
-    let position = offset;
-    while (position < rows.length && items.length < PAGE) {
-        const item = rows[position++];
-        if (!q || data.searchText.get(item.id)!.includes(q)) items.push(item);
-    }
-    while (q && position < rows.length && !data.searchText.get(rows[position].id)!.includes(q)) position++;
+    const listed = category ? data.lists[tab][sort].filter(item => item.category === category) : data.lists[tab][sort];
+    // total and cursor count matches only, so a search reports its own hit count (0 = empty state).
+    const rows: Card[] = q ? listed.filter(item => data.searchText.get(item.id)!.includes(q)) : listed;
+    const items = rows.slice(offset, offset + PAGE);
+    const position = offset + items.length;
     c.header("Cache-Control", "public, max-age=300");
     return c.json({version, items, total: rows.length, next_cursor: position < rows.length ? position : null});
 });

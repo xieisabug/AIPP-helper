@@ -101,6 +101,12 @@ test('v2 pages sort, filter and search', async () => {
     const found = await collect('skills', '&q=remotion');
     assert.deepEqual(found.map(i => i.id).sort(), ['plugins/remotion', 'remotion-dev-skills']);
     assert.ok((await collect('apps', '&q=notion')).some(i => i.id === 'notion'));
+    // A search reports its own hit count, so the client can label groups and show the empty state.
+    assert.equal((await get('/skills?q=remotion')).total, found.length);
+    const none = await get('/apps?q=zzz-no-such-capability');
+    assert.equal(none.total, 0);
+    assert.deepEqual(none.items, []);
+    assert.equal(none.next_cursor, null);
     assert.equal((await worker.request(base + '/apps?category=nope')).status, 404);
     assert.equal((await worker.request(base + '/apps?sort=hot')).status, 400);
     assert.equal((await worker.request(base + '/apps?cursor=-1')).status, 400);
