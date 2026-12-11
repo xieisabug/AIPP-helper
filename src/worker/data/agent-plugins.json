@@ -20,7 +20,9 @@
       "connector_count": 0,
       "icon": null,
       "icon_dark": null,
-      "icon_small": null
+      "icon_small": null,
+      "version": "8.0.0",
+      "digest": "a461bd31a0da487685c7bfef18f2943fab2ff21b322fc760494d486a922fa11a"
     },
     {
       "key": "849722110406ccb3cb64e42a",
@@ -41,7 +43,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/96fd36205f1a420a5289b833b9427af71237b004c54474a3ad30492865979103.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/1875d18bf33291f53d2c78e9e9485551ab45d998a5cef8ad25c966f518e57d45.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/1875d18bf33291f53d2c78e9e9485551ab45d998a5cef8ad25c966f518e57d45.svg",
+      "version": "6.0.1",
+      "digest": "db5e487a600dc5465c9f7f3966b426a152f582bebbef0ef28825f6bfd57aa496"
     },
     {
       "key": "b26c480677b692dc20f9ac7c",
@@ -62,7 +66,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/7205fb2631152725e0aedd16534a020a0bd89a2c1acfc726a2b3fd5b52838722.png",
       "icon_dark": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/eaee0ebb74d0d0958b5c56df9afa80ebe7f76ff3c46ba9d54333bb15c8bd7c2a.png",
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/83d4e0c0b61edf7bd50a51a937b4d1abf72616a3366921c879748937806a7f55.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/83d4e0c0b61edf7bd50a51a937b4d1abf72616a3366921c879748937806a7f55.png",
+      "version": "1.0.6",
+      "digest": "1bd1946d2595ba951f845c5b9fccc428ef8d7ef219312278ee1c034619886bac"
     },
     {
       "key": "99ca1aae5175dd5af9bee41d",
@@ -83,7 +89,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/740df6167e01959f2b1cadbcabb6e3d63e9da654d193f29f9d582fe2df02c1c2.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/740df6167e01959f2b1cadbcabb6e3d63e9da654d193f29f9d582fe2df02c1c2.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/740df6167e01959f2b1cadbcabb6e3d63e9da654d193f29f9d582fe2df02c1c2.png",
+      "version": "0.1.1",
+      "digest": "fa2352ec69ffb0826de81bd4f77eed39677ff624f4d70a5e0e7679880766c3a7"
     },
     {
       "key": "2660d6d5014323468a264f45",
@@ -104,7 +112,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/d5389b5252eb373894508c6a8b1f65d8a7837b2672c3955276ee8cdd75780e4d.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/259e81a36bdab4c6a14d8783918a9fdc2138aa9b787eed3f6f3dd566e9630c21.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/259e81a36bdab4c6a14d8783918a9fdc2138aa9b787eed3f6f3dd566e9630c21.svg",
+      "version": "0.1.2",
+      "digest": "59956ed05fc78d5bead9646a1fa5bbafb28b1816b684adb85695b8db3ab27f58"
     },
     {
       "key": "4d3fc446e62edbfdc1c6fc13",
@@ -125,7 +135,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/d5389b5252eb373894508c6a8b1f65d8a7837b2672c3955276ee8cdd75780e4d.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/b70b97ab0afbf614452cd52a07de2c7d32c9dcb1e2f642ae410ef1b44caa25c6.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/b70b97ab0afbf614452cd52a07de2c7d32c9dcb1e2f642ae410ef1b44caa25c6.svg",
+      "version": "0.1.4",
+      "digest": "c857f6b89a4d68d57c4e7ee0361e360e144df2c5b28566a3504dae8a4970f9b6"
     },
     {
       "key": "6550e06b3d6e9b2cfa403aac",
@@ -146,7 +158,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/d83c4aebc93b4d894973ef6891e2135709e0ec4a91cdf51f1af7c9f9075f632a.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/4e86903c559333574b27cfcd1972d6866932881436c268b468a6745a68eacc3e.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/4e86903c559333574b27cfcd1972d6866932881436c268b468a6745a68eacc3e.svg",
+      "version": "0.1.2",
+      "digest": "a3faa1c01b06342999b73216712d6bd52968c6e04e6af588929ba5fdcad67047"
     },
     {
       "key": "b7b5c99937ac681e608a68e5",
@@ -167,7 +181,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/98cb142b8fcff83824dd96eb86b66796546b583099947a1dd85588e3ab586a72.svg",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/38e6f859e1a39bc665d1fa209bcbfa3d8ad2aaf94d369f176c7dc04228034c51.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/38e6f859e1a39bc665d1fa209bcbfa3d8ad2aaf94d369f176c7dc04228034c51.svg",
+      "version": "0.1.21",
+      "digest": "6b6117e76768637b46d9333256c49b0b161d7fc71f62514b29b28e2e89f2b382"
     },
     {
       "key": "c18699f36959965ce8397c3b",
@@ -188,7 +204,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/afb54276bf45167125048872621a14156c03034484519d81b5160cb73c2d7c20.png",
       "icon_dark": null,
-      "icon_small": null
+      "icon_small": null,
+      "version": "14.0.0",
+      "digest": "9fbea12124a2ec4a4d1d964304264a3914cde1cea09cf5b9e08c88c1f9f3d55c"
     },
     {
       "key": "c8450ae1f9d0d07daa750d1b",
@@ -209,7 +227,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/521cc2088a18d6d38211e34dcf816a52ad8cfd06a0583ace65f6307d49f0b26e.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/521cc2088a18d6d38211e34dcf816a52ad8cfd06a0583ace65f6307d49f0b26e.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/521cc2088a18d6d38211e34dcf816a52ad8cfd06a0583ace65f6307d49f0b26e.png",
+      "version": "1.0.4",
+      "digest": "e6a4c6932726840a8594a80f7bb8284c4877d71a39a707138611eb462c6c78ab"
     },
     {
       "key": "56b39b7717fb85625ad981f3",
@@ -230,7 +250,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/2cfb69f15521888cedce9adf3c6554976f2b8d780b48414068c25b3da57d5d6c.png",
       "icon_dark": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/90c627e6cd18e245e0337d9ed5e33b543bfa8e697f13be35c6c7e89b69922396.png",
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/f6f1e503cc44ad969e50c1c0f762ebc92dc4dd08f18514fbafae0159377a9248.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/f6f1e503cc44ad969e50c1c0f762ebc92dc4dd08f18514fbafae0159377a9248.svg",
+      "version": "1.0.4",
+      "digest": "310f184198a6d33d3751e640a8a3a074f334dce6b5e9d41323d4ceac13e828b9"
     },
     {
       "key": "06cdc5126975a8cf33483938",
@@ -251,7 +273,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/218b96eecc8b8039227db1f6edbf6c64dfaaffc08dd2c6465f6a4a355e9d2248.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/218b96eecc8b8039227db1f6edbf6c64dfaaffc08dd2c6465f6a4a355e9d2248.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/218b96eecc8b8039227db1f6edbf6c64dfaaffc08dd2c6465f6a4a355e9d2248.png",
+      "version": "1.0.3",
+      "digest": "bf8bd8e87f419af2bf7944345fceab62419a533bea9eea1fa4bc5efb5ea0f6bd"
     },
     {
       "key": "ec23ff547f9142d441c4cefb",
@@ -272,7 +296,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/ccef528d73dfe224cfb4817bcb7e15d63922421249d688031ff48c5eef2a2189.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/48f68d56ac6c83734e8aa64af35fa3f6a0613a9a2293158153db1402be104f17.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/48f68d56ac6c83734e8aa64af35fa3f6a0613a9a2293158153db1402be104f17.svg",
+      "version": "0.1.2",
+      "digest": "7a2587d37dda0994b38dad04c82fccd495b41bea36e3524ebc82febe8ac36507"
     },
     {
       "key": "034510f16bd4470a3811af74",
@@ -293,7 +319,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/d985c31648830e07899c7b28c92f29e021bcfb230a64b6b07cc48031ecdd741d.png",
       "icon_dark": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/9df4118b6c9c4a163dec67485090ad783b6e06bc4241c52d6ce470702e7c3012.png",
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/9f0fd676b07e89d3602f3c78d8dbfe94b4087b72569e4db13c8eeaaf983503db.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/9f0fd676b07e89d3602f3c78d8dbfe94b4087b72569e4db13c8eeaaf983503db.png",
+      "version": "1.1.4",
+      "digest": "149089c04f95595e6fed6ceb846a0399793c4872c28d5f5b61041d1eeefe62d1"
     },
     {
       "key": "8fea08fcdb5a1175a6aaee93",
@@ -314,7 +342,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/9b9c2b09b2fa064611fb62307d321d5c2ea70cf0789f7ce34cdb0fc0d9190b3a.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/9b9c2b09b2fa064611fb62307d321d5c2ea70cf0789f7ce34cdb0fc0d9190b3a.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/9b9c2b09b2fa064611fb62307d321d5c2ea70cf0789f7ce34cdb0fc0d9190b3a.png",
+      "version": "0.1.32",
+      "digest": "2b6c5f9174ea822bf712171c7fd80aae0de9932a9f533231d7dc0ea5b4dd33c7"
     },
     {
       "key": "6f5f89bb4be5ba98c75b6101",
@@ -335,7 +365,9 @@
       "connector_count": 1,
       "icon": null,
       "icon_dark": null,
-      "icon_small": null
+      "icon_small": null,
+      "version": "4.0.0",
+      "digest": "ffa8912e3a4727bb126cbf957d09f13b52260b23148c67c35058e84a13ce1911"
     },
     {
       "key": "8087dff25122c4e727914014",
@@ -356,7 +388,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/86aa0eec7dfe1379b699a3ac05421f1b9447752634817c44105eeab583c1ce97.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/858191a6e39f9e03880f71c03945cfc586363b22af236960cc3667e16654495b.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/858191a6e39f9e03880f71c03945cfc586363b22af236960cc3667e16654495b.svg",
+      "version": "0.1.25",
+      "digest": "46b4b51aa952a91a699b20d7b698f3ef101f93af0a6dfff1de4056bf5c1d7ec5"
     },
     {
       "key": "2634d2785bbaf9f26e067acc",
@@ -377,7 +411,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/43494b72f2b1ca063b775ba114130ae85d378bf3b3f6257a2e0e44e4830863a1.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/89b5a1673d5d696db1fb98bd1668367e70f986df658e734c3a01e2e971484e64.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/89b5a1673d5d696db1fb98bd1668367e70f986df658e734c3a01e2e971484e64.svg",
+      "version": "0.2.8",
+      "digest": "27d5e99839748a51c524bb8485100e7f8f6912f1181c54829281575d5eb16b4e"
     },
     {
       "key": "9a8ed256aa5edee9440b5fad",
@@ -398,7 +434,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/68b0dd3f7a70a6f5ef1d4ca3b2676939e4be1a3b9cca44771e836da3c6a49910.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/cb4076b5247582608933db2e6f9ad66deeb49951dfd97ad77ac91b317dad6e8f.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/cb4076b5247582608933db2e6f9ad66deeb49951dfd97ad77ac91b317dad6e8f.png",
+      "version": "10.0.0",
+      "digest": "18a1ee2a5b0637e2d21f5fa5dee94e168cdd4f7c188fe33c27c74b999cf04215"
     },
     {
       "key": "52cbfad8b427bea25b96cd95",
@@ -419,7 +457,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/d543e555eb1c376f21c2b1d08d4fc76e3b348ab6b3ccf10ccc682f8dc2cbe273.png",
       "icon_dark": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/6b07b94b46e3cfeb2191233050126b4c2215117d3f47ef3ff86440fa5be57987.png",
-      "icon_small": null
+      "icon_small": null,
+      "version": "5.0.1",
+      "digest": "98f8115be4397fda96775d4a63c29eaeea64fddd4d537aeb9a9b5fb2a23cf285"
     },
     {
       "key": "46912cfb06496df2f3423d3c",
@@ -440,7 +480,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8a0da01fdd368341cb7d5103c6435d7b94a8a09521da6c65d57be34e97c4cb2a.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8a0da01fdd368341cb7d5103c6435d7b94a8a09521da6c65d57be34e97c4cb2a.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8a0da01fdd368341cb7d5103c6435d7b94a8a09521da6c65d57be34e97c4cb2a.png",
+      "version": "1.0.2",
+      "digest": "57e7e3167b3d2d0685bf45ae7023c50a863e10bac129c7d1f60ec0402fae0004"
     },
     {
       "key": "d753d114ff2ca69658a73051",
@@ -461,7 +503,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/a971e2841f6f8edf8b9c6e0b0c4904658f8f466d4cd0a1fc07d1c6f6db4e110f.png",
       "icon_dark": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/a971e2841f6f8edf8b9c6e0b0c4904658f8f466d4cd0a1fc07d1c6f6db4e110f.png",
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/a971e2841f6f8edf8b9c6e0b0c4904658f8f466d4cd0a1fc07d1c6f6db4e110f.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/a971e2841f6f8edf8b9c6e0b0c4904658f8f466d4cd0a1fc07d1c6f6db4e110f.png",
+      "version": "2.0.20",
+      "digest": "ac12ec173236e80418ab7a90a90fcb89f36632c053492675e1154373dea0cb91"
     },
     {
       "key": "53bf4a72bb44ccdd7378a3fe",
@@ -482,7 +526,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/5b3b083e4acc72b2d905e08b99dff08b811c1140aeb25adfc878a278e6dff20e.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8a1c309bf1d37f8f70361263ca09e44c196d41673d7c036fbebb9a698db4243f.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8a1c309bf1d37f8f70361263ca09e44c196d41673d7c036fbebb9a698db4243f.svg",
+      "version": "0.1.2",
+      "digest": "a85463f0fb2e11c7140f29a9527c144bb12e4f9d9f485dc5adc331f58bfad4d0"
     },
     {
       "key": "3e2d538d0f46e434eab73d5a",
@@ -503,7 +549,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/07e4d8c81c906dc6fffa42f2686f446724c86c2079b23aa6c77ab9dab782fdea.png",
       "icon_dark": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/9352c02c11e4b5c63e8990f6d8b973f551d25284186d3faeb8d7d0186d89c919.png",
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/ee05e92d373d4d84f4612af3c1090ef67698d421bbe30896a4ed5a00cb86a069.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/ee05e92d373d4d84f4612af3c1090ef67698d421bbe30896a4ed5a00cb86a069.svg",
+      "version": "0.1.12",
+      "digest": "6af2fa4bde5b48bebd2cba6db267ea617bcbce57d9fd95f1b44f1308dfa92ee2"
     },
     {
       "key": "3aa5ad7217943b024183220c",
@@ -524,7 +572,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/94b90b1c5fca7defb96588f4d7032af87f9514c895cc9f2f3846d829ca9c7cba.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/94b90b1c5fca7defb96588f4d7032af87f9514c895cc9f2f3846d829ca9c7cba.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/94b90b1c5fca7defb96588f4d7032af87f9514c895cc9f2f3846d829ca9c7cba.png",
+      "version": "0.1.9",
+      "digest": "8d879a210f9928f2e210ae9b191d8e5b7b52a2e76b07e5093656881b95a5869f"
     },
     {
       "key": "0c84871d1c916600a64ec31b",
@@ -545,7 +595,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/57529d8fa96aa62e995d5cf45df9b4835f6121bff93bb28eeb24bf3e4bc2bbc4.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8f9cb22e47684c0d709a33ee6694d6c991136a75156cf6faf82ed007e430696c.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8f9cb22e47684c0d709a33ee6694d6c991136a75156cf6faf82ed007e430696c.png",
+      "version": "1.2.6",
+      "digest": "0aa9ebc947a32c4e4548780d9a51ead61769af8e40bb48866f8c0c9da2559771"
     },
     {
       "key": "ae10b4e4ba233dfeb40439f3",
@@ -566,7 +618,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/585b2c8a695f8167559e9177e6aa9a73b0347a238e21b82df0f669b819670c6c.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/585b2c8a695f8167559e9177e6aa9a73b0347a238e21b82df0f669b819670c6c.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/585b2c8a695f8167559e9177e6aa9a73b0347a238e21b82df0f669b819670c6c.png",
+      "version": "0.1.15",
+      "digest": "ba5f572a8296923c39cb81350918e90958f8837db27ec44be637ae080ceafb1e"
     },
     {
       "key": "f0ce44e6e065d6b009ab37cf",
@@ -587,7 +641,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/1360b28dec57099b071790a9d709cc9f2c1cc3039c543ae7e39e51b06802bdd0.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/15cb8a06539f9b524056e1b13ed3cefbef3fddad7ac1f692e3e8ab4d9702a3ec.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/15cb8a06539f9b524056e1b13ed3cefbef3fddad7ac1f692e3e8ab4d9702a3ec.png",
+      "version": "1.0.0",
+      "digest": "53cb739511b98c8dd21172c089023d35a3726256c3106bece9f9d7b5de4cf528"
     },
     {
       "key": "1b7f763ac56a40c9b003dd5c",
@@ -608,7 +664,9 @@
       "connector_count": 1,
       "icon": null,
       "icon_dark": null,
-      "icon_small": null
+      "icon_small": null,
+      "version": "1.2.1",
+      "digest": "6d5fc500d74263b9f1fb2950e762544892080054ffe04bb7992bba60323983a6"
     },
     {
       "key": "75493cd13382a656f6c5a94e",
@@ -629,7 +687,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/0328eb84e11871561739d8541bc30d4bdca81ceae09730be779e5c38ee8b7c60.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/cc97812c2f8b56feb96854141c609cdda17d64502d01da7ad7c0e5649bf8472e.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/cc97812c2f8b56feb96854141c609cdda17d64502d01da7ad7c0e5649bf8472e.png",
+      "version": "0.1.2",
+      "digest": "ea9603a9533dde103f27c6f3d19af40ed27618757294536b9c4ba124e69226e5"
     },
     {
       "key": "65bb082f1420d25d2597b9c9",
@@ -650,7 +710,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/02ad1294721616472a6a58783a8e0a3b16fb858acb87eae8921f2ca231e40717.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/02ad1294721616472a6a58783a8e0a3b16fb858acb87eae8921f2ca231e40717.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/02ad1294721616472a6a58783a8e0a3b16fb858acb87eae8921f2ca231e40717.png",
+      "version": "1.0.3",
+      "digest": "63055d46919ff65e2acb877c05fb150c92eebd4b99d27646ea356ab60e0182f8"
     },
     {
       "key": "40e00e765d204eca8530f6bf",
@@ -671,7 +733,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/c5114902ad243dbb36ebd4e250f318871bfafd152d346b7ffea027124133b879.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/6699a52fa24d4b802674d0178fd2c4aba9db3a80dde33c7dea9ef963fa96a3ab.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/6699a52fa24d4b802674d0178fd2c4aba9db3a80dde33c7dea9ef963fa96a3ab.svg",
+      "version": "5.0.1",
+      "digest": "791576b2016dd0c4af9cfe8e4f7390134ead5f09c093359d18c4003b20d190b2"
     },
     {
       "key": "876271202806a76929e46ae0",
@@ -692,7 +756,9 @@
       "connector_count": 0,
       "icon": null,
       "icon_dark": null,
-      "icon_small": null
+      "icon_small": null,
+      "version": "2.0.1",
+      "digest": "13ec1ce2fad392bfe312da289a9989837914ab881043f3fb24d391c57db9a8da"
     },
     {
       "key": "eaac9c585e6bf73a75a2d329",
@@ -713,7 +779,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/d3c261c132e56841924c7db046eb3958036f0dc29fb6066235d4c2e9a4ed3668.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/d3c261c132e56841924c7db046eb3958036f0dc29fb6066235d4c2e9a4ed3668.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/d3c261c132e56841924c7db046eb3958036f0dc29fb6066235d4c2e9a4ed3668.png",
+      "version": "0.1.2",
+      "digest": "01da34b770f679be52c145857fbecc8bf0fc472823cdecc18a62090d5072f2cf"
     },
     {
       "key": "30b3da9043a525a5ff8f019c",
@@ -734,7 +802,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/3ebcb85818875354ca119b5651b1eee0467fa50d3ddf4243104dada9381ed8c2.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/1c3816789a9149e2e94f384e9364c044b3e226939a3232b702eb1f0c0a3406de.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/1c3816789a9149e2e94f384e9364c044b3e226939a3232b702eb1f0c0a3406de.png",
+      "version": "0.1.2",
+      "digest": "5d8adb849ee56a27d29fda6db9271d30470c75b06eb488e332eb1a2d36d6e48e"
     },
     {
       "key": "7e28307eb26796e713d249f7",
@@ -755,7 +825,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/72b2fddc2db8d7490fdf98f015e97291ded5b60d891a26c7b5fab858764593eb.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/55473eab42c39459a29a569fcf491cf29dfb937cf9266cf23450e00b7766a698.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/55473eab42c39459a29a569fcf491cf29dfb937cf9266cf23450e00b7766a698.png",
+      "version": "2.0.0",
+      "digest": "cf07c404c162c9404285eefc025f6adedf10987a87f7cfb8a6fb56190e889503"
     },
     {
       "key": "0bbd3f6d4f2ad0a7e830b67f",
@@ -776,7 +848,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/de2f5931b97d9b2ce6325208dd514c69ee9bf13201af635d8fb17345a5ef4737.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/de2f5931b97d9b2ce6325208dd514c69ee9bf13201af635d8fb17345a5ef4737.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/de2f5931b97d9b2ce6325208dd514c69ee9bf13201af635d8fb17345a5ef4737.png",
+      "version": "1.0.3",
+      "digest": "f3913d62508c81d8ad9589e1bc8d97326d44001bb666fa3bb70ddc21633efb18"
     },
     {
       "key": "85c5668a15b74665acc097d3",
@@ -797,7 +871,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/e20b9668553aeb46b55a366d0a8eddd9051b5ac55207ab067ed347029a53434e.png",
       "icon_dark": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/014ab1e20210938aea95d5b118eba970d7f4955068c9acc47223eb51ed79f74c.png",
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/ab9820a943b724f710617509ef605d8b3f2303e89654762b61b546d618fb322a.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/ab9820a943b724f710617509ef605d8b3f2303e89654762b61b546d618fb322a.svg",
+      "version": "0.1.7",
+      "digest": "21a686f27f8a48e6f50f0e5c208429abe06d0013d7e54b3d49eeb62723b7501f"
     },
     {
       "key": "0ff50f6c93c9396508546b29",
@@ -818,7 +894,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/df380ee7463646f242f3da851f1754f31fc1d9dafb65fcb9ebe55c6c19fb6bf3.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/df380ee7463646f242f3da851f1754f31fc1d9dafb65fcb9ebe55c6c19fb6bf3.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/df380ee7463646f242f3da851f1754f31fc1d9dafb65fcb9ebe55c6c19fb6bf3.png",
+      "version": "1.0.4",
+      "digest": "b576a67637a3bcbea509b62952b418a5c79e9a5304fe00409c5324f736d27e1c"
     },
     {
       "key": "5c283081c845828033651666",
@@ -839,7 +917,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/50a4d42fae4d94cce0112e31637d88570d4890b7d9eef903dc1f9b4b3afe6a1e.svg",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/50a4d42fae4d94cce0112e31637d88570d4890b7d9eef903dc1f9b4b3afe6a1e.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/50a4d42fae4d94cce0112e31637d88570d4890b7d9eef903dc1f9b4b3afe6a1e.svg",
+      "version": "0.1.2",
+      "digest": "cb19b380da85a78b432819de718a09f73575cce740cf94f40474e4312bcc1a21"
     },
     {
       "key": "2ba2369c2bf18ab1430203ab",
@@ -860,7 +940,9 @@
       "connector_count": 2,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/776310bcb0f0f191c616f31a13fcb8de8cc94d920c77625c271b3a034199ac43.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/776310bcb0f0f191c616f31a13fcb8de8cc94d920c77625c271b3a034199ac43.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/776310bcb0f0f191c616f31a13fcb8de8cc94d920c77625c271b3a034199ac43.png",
+      "version": "1.2.3",
+      "digest": "735956172c5ada51c668b91881acc259db1a5240975ae748feb45fbdfaa4a645"
     },
     {
       "key": "bfd3299c4fa97cd5f3763bdf",
@@ -881,7 +963,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/5335d7747d4a58b3a99ece47d142a127fbc4a5acec2e335fab6d17b42f4ec16d.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/5335d7747d4a58b3a99ece47d142a127fbc4a5acec2e335fab6d17b42f4ec16d.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/5335d7747d4a58b3a99ece47d142a127fbc4a5acec2e335fab6d17b42f4ec16d.png",
+      "version": "0.1.8",
+      "digest": "e116ef6a66d111c3be9d715c08133bc67f1532dcdd7822bfee3171050956273f"
     },
     {
       "key": "e56715b1d63963fd64c1f107",
@@ -902,7 +986,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/5335d7747d4a58b3a99ece47d142a127fbc4a5acec2e335fab6d17b42f4ec16d.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/5335d7747d4a58b3a99ece47d142a127fbc4a5acec2e335fab6d17b42f4ec16d.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/5335d7747d4a58b3a99ece47d142a127fbc4a5acec2e335fab6d17b42f4ec16d.png",
+      "version": "0.1.7",
+      "digest": "f42e67ba2b669ddbf3b5c27a8e006833270474a222c8c6036d809a96bc035d41"
     },
     {
       "key": "f45f3717d38c2345b12fb7f2",
@@ -923,7 +1009,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/380b1c2dfbc55538d7ea0ad1fa86a3aab8e8ccf53d07cbd42f47e9a1a2fad9d5.svg",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/380b1c2dfbc55538d7ea0ad1fa86a3aab8e8ccf53d07cbd42f47e9a1a2fad9d5.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/380b1c2dfbc55538d7ea0ad1fa86a3aab8e8ccf53d07cbd42f47e9a1a2fad9d5.svg",
+      "version": "0.1.2",
+      "digest": "b0ede7fa26e5d73bef5f4cb299de0df7e1e761dfae7a0675742166f144f6d843"
     },
     {
       "key": "f763980ce2e8847bdac5c091",
@@ -944,7 +1032,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/9a9a8b10a1e479a848af0f1987e059c377ac0ad60b1d32c5799515e79e052bc8.png",
       "icon_dark": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/9a9a8b10a1e479a848af0f1987e059c377ac0ad60b1d32c5799515e79e052bc8.png",
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8d826173ed9686261f5454f1c14e60faa8823b6bafded68888c2fad9deb0ee46.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8d826173ed9686261f5454f1c14e60faa8823b6bafded68888c2fad9deb0ee46.png",
+      "version": "1.0.0",
+      "digest": "d34d45d298c3bf0eb3fad7a2ae8bbc085b85966dd7eea65f6fd35080bf1f3b9a"
     },
     {
       "key": "71d57e9e859f7b3e1c80c399",
@@ -965,7 +1055,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/a1f718f71e727e6573b5810fee5ea33c887d1161203037746dfcdf856df2db3d.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/e4c32b6524634b9bbcf80035f15933486a8d338decbf6cdc50c87e74529ee215.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/e4c32b6524634b9bbcf80035f15933486a8d338decbf6cdc50c87e74529ee215.svg",
+      "version": "0.1.52",
+      "digest": "3a31a20d96eaaf3b67dc59fcbf0ed8c14d05bb602ddfb9f18aeb402f2b9cc88d"
     },
     {
       "key": "deda11553c20351fc41de576",
@@ -986,7 +1078,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/dc1a228daed9bbcd5ce9266f79353f2ff40558e5cda9af41407bd812d29f9014.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/40fcafca29860ee978612445f272562d0e15a3c5a41ef7b67074e62d9ab49a7c.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/40fcafca29860ee978612445f272562d0e15a3c5a41ef7b67074e62d9ab49a7c.svg",
+      "version": "0.1.31",
+      "digest": "321b33e605b563c2a30ce7f7c3c7e3d52a2e1715d98b7fb0f501660cf1004bdd"
     },
     {
       "key": "bd84fcb548c794328d1423ea",
@@ -1007,7 +1101,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/d8a7965be77f75b74ef010a18f581b77d43770e9e9961b669636a14a860660eb.png",
       "icon_dark": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/15ba8180bd1103e36852adc59caf7912274c2831d25283110079bf67b252b60f.png",
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/c4acc0c249be250d94ce6c8d4413679bd24f0104580f677f87aff97a6fb4bc4d.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/c4acc0c249be250d94ce6c8d4413679bd24f0104580f677f87aff97a6fb4bc4d.svg",
+      "version": "1.0.7",
+      "digest": "3b61e10d79ae71440bed1bf12233c41de76612bc0c59924d97c93718573c4bc9"
     },
     {
       "key": "4ba4fe7575817bb80dc61a32",
@@ -1028,7 +1124,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/b61e0534635a275cf56f7dad26ac7cc36504b7bd9a60c95791d6e72634129fb1.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/f1de8efc906c03b583b4d74560b003175c8a3d9ea5950d891ce3142fec11ca99.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/f1de8efc906c03b583b4d74560b003175c8a3d9ea5950d891ce3142fec11ca99.svg",
+      "version": "0.1.2",
+      "digest": "19b0585bbdd7295fa6c801c080a8948bb9d0a1579156bae1e1520fc25f986ad9"
     },
     {
       "key": "0ff96bba5e02795015bf43f5",
@@ -1049,7 +1147,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/29baa18ad6db89408509eb925ce6ba5fe50676387de34fdb0372f068f8869343.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/29baa18ad6db89408509eb925ce6ba5fe50676387de34fdb0372f068f8869343.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/29baa18ad6db89408509eb925ce6ba5fe50676387de34fdb0372f068f8869343.png",
+      "version": "0.1.7",
+      "digest": "ce1a23c95522d0fa430c42c7fa77fbc076f7980e368d493af3f968863d5dbfbe"
     },
     {
       "key": "1769b4676fee61f79e4a306d",
@@ -1070,7 +1170,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/c450cd06ca1b37d51f8f6aa90fa2bdb1c54411ca4d562cdaf27bef6f895446e2.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/a7993e5bd1c0550e179a273b20cd0879326a0a03c74456b0fe309e462ea61cc0.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/a7993e5bd1c0550e179a273b20cd0879326a0a03c74456b0fe309e462ea61cc0.svg",
+      "version": "3.0.0",
+      "digest": "11224c8af436b80acb2ad7e76b34da9527e8fec9888edaabe06669fa534076e8"
     },
     {
       "key": "ef3ae69faa771d60789587af",
@@ -1091,7 +1193,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/22860d9a3bdf29402f53345ae9bc8ee0cd057c652eda418ef8433ff0c363fb02.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/22860d9a3bdf29402f53345ae9bc8ee0cd057c652eda418ef8433ff0c363fb02.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/22860d9a3bdf29402f53345ae9bc8ee0cd057c652eda418ef8433ff0c363fb02.png",
+      "version": "0.1.7",
+      "digest": "3a470677ee20a734c45b51e5c5c1d4614f54cc6f3e3bdfd7c7010da3253967f4"
     },
     {
       "key": "327496dbc1b3c4d69dc29f6e",
@@ -1112,7 +1216,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8034d1975f2ff4408cb399089eb6c4b575a7ebe267063c2074327e64a710732c.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8034d1975f2ff4408cb399089eb6c4b575a7ebe267063c2074327e64a710732c.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/8034d1975f2ff4408cb399089eb6c4b575a7ebe267063c2074327e64a710732c.png",
+      "version": "7.0.0",
+      "digest": "ae931d2de7c0e029368bcc5b9f4e08d9c474eac545632a7b173a8444692c6171"
     },
     {
       "key": "1684e3bbcc8c1a7d6bc825dd",
@@ -1133,7 +1239,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/3fba9515ad8fc71691380d71f2f414285176a077c09eb2e55e170fe5c1c720a7.png",
       "icon_dark": null,
-      "icon_small": null
+      "icon_small": null,
+      "version": "1.0.0",
+      "digest": "cf156c51f0121b1a92c80fe8de42adce520e81537a6d7da24f32eb9a1b60f2ef"
     },
     {
       "key": "a24531591101bc37562fb770",
@@ -1154,7 +1262,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/b7477eb39b5109617fe37e51dd65d8bdd8dff6c40fda49adfbc21eec445777ee.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/54a632d9ee6197ccbc10d43d42217e23d08375bea63ba8eb4b6af757c1535038.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/54a632d9ee6197ccbc10d43d42217e23d08375bea63ba8eb4b6af757c1535038.svg",
+      "version": "6.3.0",
+      "digest": "f928b86837b1e19b454a6db0445becb8ff045f4917311f0e87d3a051198fca68"
     },
     {
       "key": "9a766916d02cec40ab4195fd",
@@ -1175,7 +1285,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/982be6162f987a43a75a220ef890ddf048d657d013141b423598649d44a0b8a8.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/982be6162f987a43a75a220ef890ddf048d657d013141b423598649d44a0b8a8.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/982be6162f987a43a75a220ef890ddf048d657d013141b423598649d44a0b8a8.png",
+      "version": "0.1.8",
+      "digest": "70a69ed5bb6ae1051d54476f3aae9d9f0323544aadd6cfce14e4a6c1a6bc7ae2"
     },
     {
       "key": "3e802d615cbe38dc55b31e74",
@@ -1196,7 +1308,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/3327f51e319e1f3071d953887cfa9b86b9369a519975cae357a56e0fcda72b58.svg",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/3327f51e319e1f3071d953887cfa9b86b9369a519975cae357a56e0fcda72b58.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/3327f51e319e1f3071d953887cfa9b86b9369a519975cae357a56e0fcda72b58.svg",
+      "version": "0.4.0",
+      "digest": "0dc1f7e18ff41932f515bd6f07bdbdb0378ac524ca6bd6f18ed8075f58b66215"
     },
     {
       "key": "6f9368377ee52f6ccb4798b1",
@@ -1217,7 +1331,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/3e9984bfb849473e25a31b2df5b030209f27f76c0a5754008aa0460599ee34b4.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/5d3932c17c9320ff877842f6684dadb9c914d3621c3c538bbef4aa5481d8b21e.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/5d3932c17c9320ff877842f6684dadb9c914d3621c3c538bbef4aa5481d8b21e.svg",
+      "version": "0.1.2",
+      "digest": "46bbe18f5219a16e9d5b60fd99bb9a637357ac0c205fe9e05da47b6551dfc690"
     },
     {
       "key": "b6794015645ff8ee4487ec78",
@@ -1238,7 +1354,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/bf7334b5a3d8ff2a15f7a8e7bd07457bac16deb37195646c6b2141412d723ba7.svg",
       "icon_dark": null,
-      "icon_small": null
+      "icon_small": null,
+      "version": "0.2.2",
+      "digest": "63e9b960f610f80c60726e3ae7d03ceda4bf21c09132b60a9e3dbfecca901a7b"
     },
     {
       "key": "b8cdc747be25e8ad346508f3",
@@ -1259,7 +1377,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/3e4a7d38560781583cbe7356c4e538f22fbf222fd490551cbc61c00ebdf4475c.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/3e4a7d38560781583cbe7356c4e538f22fbf222fd490551cbc61c00ebdf4475c.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/3e4a7d38560781583cbe7356c4e538f22fbf222fd490551cbc61c00ebdf4475c.png",
+      "version": "0.21.4",
+      "digest": "532c8b10a216fc2eb5ff7adb6d44c778c432d4307c9ddde20a04d36827607453"
     },
     {
       "key": "ebb275bcff59dc06985a5302",
@@ -1280,7 +1400,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/41efa89aafc51c7e09fdfc48e35447df365e72dc67618d28b29613f1b269ab8d.jpg",
       "icon_dark": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/41efa89aafc51c7e09fdfc48e35447df365e72dc67618d28b29613f1b269ab8d.jpg",
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/ba0020881d310a57d0dd54f79ff75f9d2ff4008c7a01b9bb714a73b2a24c6de3.svg"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/ba0020881d310a57d0dd54f79ff75f9d2ff4008c7a01b9bb714a73b2a24c6de3.svg",
+      "version": "1.0.0",
+      "digest": "ee36bc62d98e252663c1837a30c23926db3eb3d4b5bf4bad99caf8f0ac39d6a4"
     },
     {
       "key": "230ed5582de88e274e0651e8",
@@ -1301,7 +1423,9 @@
       "connector_count": 0,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/7ac4579b4a075173126862ebf70243ff0a447ffe843e7fbdf16ea2681f4fff13.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/7ac4579b4a075173126862ebf70243ff0a447ffe843e7fbdf16ea2681f4fff13.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/7ac4579b4a075173126862ebf70243ff0a447ffe843e7fbdf16ea2681f4fff13.png",
+      "version": "0.1.2",
+      "digest": "1308f97357b847477b40da165b7895b7f9a184036d391f373aef5cac19db1af7"
     }
   ],
   "archive": {

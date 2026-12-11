@@ -107,6 +107,36 @@ test('v2 pages sort, filter and search', async () => {
     assert.equal((await worker.request(base + '/skills?version=stale')).status, 409);
 });
 
+test('pack and app cards carry the install digest of their pack', async () => {
+    const preview = async key => JSON.parse(await readFile(`public/agent-plugins/${key}.json`, 'utf8'));
+    for (const file of ['agent-plugins.json', 'simular-box-plugin.json']) {
+        const data = JSON.parse(await readFile(`src/worker/data/${file}`, 'utf8'));
+        for (const entry of data.entries) {
+            const expected = await preview(entry.key);
+            assert.equal(entry.version, expected.version, `${file} ${entry.key}`);
+            assert.equal(entry.digest, expected.digest, `${file} ${entry.key}`);
+            assert.match(entry.digest, /^[a-f0-9]{64}$/);
+        }
+    }
+    const plugins = JSON.parse(await readFile('src/worker/data/agent-plugins.json', 'utf8'));
+    const byPath = new Map(plugins.entries.map(p => [p.source.path, p]));
+    const apps = await collect('apps'), skills = await collect('skills');
+    let packs = 0;
+    for (const card of [...apps, ...skills]) {
+        if (card.kind === 'skill') { assert.equal(card.digest, null, card.id); continue; }
+        if (card.kind === 'pack') {
+            const expected = await preview(byPath.get(card.id).key);
+            assert.equal(card.version, expected.version, card.id);
+            assert.equal(card.digest, expected.digest, card.id);
+            packs++;
+            continue;
+        }
+        assert.equal(card.digest, byPath.get(card.source?.path ?? '')?.digest ?? null, card.id);
+    }
+    assert.ok(packs > 0);
+    assert.match(apps.find(card => card.id === 'notion').digest, /^[a-f0-9]{64}$/);
+});
+
 test('editorial config only references published items', async () => {
     const apps = await collect('apps'), skills = await collect('skills');
     const tabOf = new Map([...apps, ...skills].map(card => [card.id, card.tab]));

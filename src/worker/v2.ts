@@ -29,6 +29,8 @@ export interface Card {
     /** Only meaningful for apps and packs; 0 for official Skills. */
     skill_count: number; connector_count: number;
     version: string | null;
+    /** Install digest of the pack (for apps: the pack they install); clients compare it with their receipt to detect updates. */
+    digest: string | null;
 }
 interface SkillMeta { category: string; publisher?: string }
 const PAGE = 18;
@@ -43,7 +45,8 @@ function fnv(text: string) {
     for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
     return (h >>> 0).toString(16).padStart(8, "0");
 }
-export const version = `${directoryVersion}.${store.revision}.${fnv(JSON.stringify(skills))}`;
+// Pack digests are part of the hash so cached clients (ETag) pick up content-only pack updates.
+export const version = `${directoryVersion}.${store.revision}.${fnv(JSON.stringify([skills, plugins.entries.map(p => p.digest)]))}`;
 
 const sources = new Map(plugins.entries.map(p => [p.source.path, p]));
 const connected = new Set(catalog.apps.map(a => a.plugin_source?.path));
@@ -67,18 +70,18 @@ function build(language: Lang): Card[] {
             icon: plugin?.icon ?? app.icon ?? null, icon_dark: plugin?.icon_dark ?? null,
             source: (app.plugin_source as Source | undefined) ?? null, category: groupOf(app.id),
             skill_count: plugin?.skill_count ?? app.skill_ids?.length ?? 0, connector_count: Math.max(1, plugin?.connector_count ?? 0),
-            version: app.version}, "apps");
+            version: app.version, digest: plugin?.digest ?? null}, "apps");
     });
     const packs = plugins.entries.filter(p => !connected.has(p.source.path)).map(p => finish({
         id: p.source.path, kind: "pack", name: p.name, publisher: "",
         description: (language === "zh-CN" ? (translations as Record<string, string>)[p.source.path] : undefined) ?? p.description,
         icon: p.icon, icon_dark: p.icon_dark, source: p.source, category: groupOf(p.source.path),
-        skill_count: p.skill_count, connector_count: p.connector_count, version: null,
+        skill_count: p.skill_count, connector_count: p.connector_count, version: p.version, digest: p.digest,
     }, p.skill_count > 0 && p.connector_count === 0 ? "skills" : "apps"));
     const official = skills.map(skill => finish({
         id: skill.id, kind: "skill", name: skill.name, publisher: skillMeta[skill.id]?.publisher ?? "",
         description: skill.description, icon: null, icon_dark: null, source: null,
-        category: skillMeta[skill.id]?.category ?? "other", skill_count: 0, connector_count: 0, version: skill.version ?? null,
+        category: skillMeta[skill.id]?.category ?? "other", skill_count: 0, connector_count: 0, version: skill.version ?? null, digest: null,
     }, "skills", skill.version ?? null));
     return [...apps, ...official, ...packs];
 }

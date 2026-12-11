@@ -36,6 +36,9 @@ with zipfile.ZipFile(archive_path) as archive:
         entry["archive"] = {"path": path, "bytes": len(data), "sha256": digest}
         entry["skill_count"] = sum(s.get("kind") != "command" for s in preview["skills"])
         entry["connector_count"] = len(preview["servers"])
+        # Clients compare digest with their install receipt to detect updates; version is for display.
+        entry["version"] = preview["version"]
+        entry["digest"] = preview["digest"]
         interface = preview.get("manifest", {}).get("interface", {})
         for field, source_field in [("icon", "logo"), ("icon_dark", "logoDark"), ("icon_small", "composerIcon")]:
             entry[field] = None

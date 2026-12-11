@@ -20,7 +20,9 @@
       "connector_count": 1,
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/388ca3dba9866edd98fab9dd300ab5be8b3478b8fc7ba4b72620af3a65229873.png",
       "icon_dark": null,
-      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/388ca3dba9866edd98fab9dd300ab5be8b3478b8fc7ba4b72620af3a65229873.png"
+      "icon_small": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/388ca3dba9866edd98fab9dd300ab5be8b3478b8fc7ba4b72620af3a65229873.png",
+      "version": "1.0.1",
+      "digest": "90591099fb02fc124004992b93544048e18124d82f7f1c4feb29fbf42fe95407"
     }
   ]
 }
