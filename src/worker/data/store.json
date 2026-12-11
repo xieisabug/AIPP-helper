@@ -1,0 +1,73 @@
+{
+  "revision": "2026-12-11.1",
+  "featured": [
+    {
+      "type": "app",
+      "ref": "notion",
+      "eyebrow": "本周推荐",
+      "title": "把 Notion 接进对话",
+      "tagline": "搜索、阅读和编辑你的 Notion 页面，配套技能一起装好。",
+      "icons": ["notion", "plugins/linear", "plugins/slack"]
+    },
+    {
+      "type": "pack",
+      "ref": "plugins/superpowers",
+      "eyebrow": "能力包",
+      "title": "Superpowers",
+      "tagline": "一次装好一整套开发流程技能：规划、测试、调试、评审。",
+      "icons": ["plugins/superpowers", "plugins/vercel", "plugins/sentry"]
+    },
+    {
+      "type": "skill",
+      "ref": "aipp-skills",
+      "eyebrow": "官方技能",
+      "title": "AIPP Skills",
+      "tagline": "让助手更会用 AIPP：Artifact、数据查询、插件开发和管家管理。",
+      "icons": ["notion", "github", "plugins/figma"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "office",
+      "title": "办公协作",
+      "icons": ["notion", "plugins/slack", "plugins/google-drive"],
+      "target": { "tab": "apps", "category": "productivity", "sort": "recommended" }
+    },
+    {
+      "id": "developer",
+      "title": "开发者工具箱",
+      "icons": ["github", "plugins/vercel", "plugins/sentry"],
+      "target": { "tab": "apps", "category": "development", "sort": "recommended" }
+    },
+    {
+      "id": "creative",
+      "title": "设计与创作技能",
+      "icons": ["plugins/remotion", "plugins/product-design", "plugins/hyperframes"],
+      "target": { "tab": "skills", "category": "creative", "sort": "newest" }
+    }
+  ],
+  "rank": {
+    "apps": ["feishu-cli", "notion", "github", "runway", "simular-box", "gamma-api", "plugins/figma", "plugins/slack", "plugins/linear", "plugins/stripe"],
+    "skills": ["aipp-skills", "plugins/superpowers", "anthropics-skills", "vercel-labs-skills-find-skills", "remotion-dev-skills", "plugins/product-design"]
+  },
+  "published_at": {
+    "feishu-cli": "2026-12-04",
+    "douyin-cli": "2026-12-04",
+    "simular-box": "2026-11-28",
+    "plugins/superpowers": "2026-11-25",
+    "plugins/figma": "2026-11-25",
+    "plugins/product-design": "2026-11-25",
+    "gamma-api": "2026-11-20",
+    "runway": "2026-11-15",
+    "notion": "2026-11-01",
+    "github": "2026-11-01"
+  },
+  "skills": {
+    "aipp-skills": { "category": "productivity", "publisher": "AIPP" },
+    "vercel-labs-skills-find-skills": { "category": "development", "publisher": "Vercel Labs" },
+    "anthropics-skills": { "category": "productivity", "publisher": "Anthropic" },
+    "vercel-labs-agent-skills": { "category": "development", "publisher": "Vercel Labs" },
+    "remotion-dev-skills": { "category": "creative", "publisher": "Remotion" },
+    "taste-skill": { "category": "creative", "publisher": "Leonxlnx" }
+  }
+}

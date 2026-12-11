@@ -25,6 +25,7 @@ const lang = (c: Context): Lang => c.req.query("lang") === "en" ? "en" : "zh-CN"
 const byId = new Map(catalog.apps.map(a => [a.id, a]));
 const sources = new Map(plugins.entries.map(p => [p.source.path,p]));
 const connected = new Set(catalog.apps.map(a => a.plugin_source?.path));
+export { classification, english, groups, headers, lang, version, type Lang };
 function index(language: Lang, nativeOnly: boolean, managedCli: boolean) {
     const native = catalog.apps.filter(app => managedCli || app.connection.transport !== "managed_cli").map(app => {
         const plugin = sources.get(app.plugin_source?.path ?? "");

@@ -4,6 +4,7 @@ import { plugins } from "./data/plugins";
 import { AIPP_VERSION_HEADER, compareVersions, pluginsForClient, resolveClientVersion } from "./plugin-version";
 import { appsApi } from "./apps";
 import { agentPluginsApi } from "./agent-plugins";
+import { v2Api } from "./v2";
 import { getPreset, preset, refreshAliases } from "./onboarding";
 
 
@@ -36,6 +37,7 @@ app.get("/api/onboarding", async (c) => {
 });
 app.route("/api/apps", appsApi);
 app.route("/api/agent-plugins", agentPluginsApi);
+app.route("/api/v2", v2Api);
 
 // SPA fallback - 其他所有路由返回 index.html
 app.all("*", async (c) => {

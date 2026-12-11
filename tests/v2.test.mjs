@@ -1,0 +1,129 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { build } from 'esbuild';
+
+const bundled = await build({ entryPoints: ['src/worker/index.ts'], bundle: true, platform: 'node', format: 'esm', write: false });
+const { default: worker } = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
+const store = JSON.parse(await readFile('src/worker/data/store.json', 'utf8'));
+const base = 'https://helper.example/api/v2';
+const get = async path => (await worker.request(base + path)).json();
+async function collect(tab, query = '') {
+    const items = [];
+    let cursor = 0;
+    do {
+        const page = await get(`/${tab}?cursor=${cursor}${query}`);
+        assert.ok(page.items.length <= 18);
+        items.push(...page.items);
+        cursor = page.next_cursor;
+    } while (cursor !== null);
+    return items;
+}
+const skillOnly = card => card.kind === 'pack' && card.skill_count > 0 && card.connector_count === 0;
+const assertNewest = items => {
+    const dates = items.map(i => i.published_at ?? '');
+    for (let i = 1; i < dates.length; i++) assert.ok(dates[i - 1] >= dates[i] || dates[i] === '', `${dates[i - 1]} before ${dates[i]}`);
+};
+
+test('v2 home serves featured cards, topics and rankings with conditional requests', async () => {
+    const response = await worker.request(base + '/home');
+    assert.equal(response.status, 200);
+    const home = await response.json();
+    assert.equal(home.schema_version, 2);
+    assert.equal(home.featured.length, store.featured.length);
+    for (const [i, card] of home.featured.entries()) {
+        assert.equal(card.item.id, store.featured[i].ref);
+        assert.equal(card.type, card.item.kind);
+        assert.ok(card.includes);
+        assert.equal(card.icons.length, store.featured[i].icons.length);
+    }
+    assert.equal(home.topics.length, 3);
+    for (const topic of home.topics) {
+        assert.ok(['apps', 'skills'].includes(topic.target.tab));
+        assert.ok(home.tabs[topic.target.tab].categories.some(c => c.id === topic.target.category));
+        assert.ok(['recommended', 'newest'].includes(topic.target.sort));
+        assert.equal(topic.icons.length, 3);
+    }
+    for (const tab of ['apps', 'skills']) {
+        const {recommended, newest} = home.rankings[tab];
+        assert.deepEqual(recommended.map(i => i.id), store.rank[tab].slice(0, 5));
+        assert.ok(newest.length <= 5 && newest.every(i => i.published_at));
+        assertNewest(newest);
+        assert.equal(home.tabs[tab].total, home.tabs[tab].categories.reduce((n, c) => n + c.total, 0));
+    }
+    assert.ok(Buffer.byteLength(JSON.stringify(home)) < 24000);
+    const etag = response.headers.get('etag');
+    for (const candidate of [etag, 'W/' + etag]) {
+        assert.equal((await worker.request(base + '/home', {headers: {'If-None-Match': candidate}})).status, 304);
+    }
+    assert.notEqual((await worker.request(base + '/home?lang=en')).headers.get('etag'), etag);
+});
+
+test('apps and skills tabs cover the v1 directory plus official Skills exactly once', async () => {
+    const home = await get('/home');
+    const apps = await collect('apps'), skills = await collect('skills');
+    assert.equal(apps.length, home.tabs.apps.total);
+    assert.equal(skills.length, home.tabs.skills.total);
+    const ids = new Set();
+    for (const card of [...apps, ...skills]) { assert.ok(!ids.has(card.id), card.id); ids.add(card.id); }
+    const v1 = [];
+    let cursor = 0;
+    do {
+        const page = await (await worker.request('https://helper.example/api/apps/page?managed_cli=1&cursor=' + cursor)).json();
+        v1.push(...page.items); cursor = page.next_cursor;
+    } while (cursor !== null);
+    const official = (await (await worker.request('https://helper.example/api/skills')).json()).map(s => s.id);
+    assert.deepEqual([...ids].sort(), [...v1.map(i => i.id), ...official].sort());
+    assert.ok(apps.every(card => card.tab === 'apps' && !skillOnly(card)));
+    assert.ok(skills.every(card => card.tab === 'skills' && (card.kind === 'skill' || skillOnly(card))));
+    assert.ok(skills.some(card => card.id === 'plugins/adobe'));
+    assert.ok(apps.some(card => card.id === 'feishu-cli'));
+    const notion = apps.find(card => card.id === 'notion');
+    assert.equal(notion.source.path, 'plugins/notion');
+    assert.equal(notion.skill_count, 4);
+    assert.ok(!ids.has('plugins/notion'));
+    const aipp = skills.find(card => card.id === 'aipp-skills');
+    assert.equal(aipp.category, 'productivity');
+    assert.equal(aipp.published_at, aipp.version);
+});
+
+test('v2 pages sort, filter and search', async () => {
+    const recommended = await collect('apps');
+    assert.deepEqual(recommended.slice(0, store.rank.apps.length).map(i => i.id), store.rank.apps);
+    assert.deepEqual(recommended.map(i => i.featured_rank).slice(0, 3), [1, 2, 3]);
+    assertNewest(await collect('apps', '&sort=newest'));
+    assertNewest(await collect('skills', '&sort=newest'));
+    const creative = await collect('skills', '&category=creative');
+    assert.ok(creative.length && creative.every(i => i.category === 'creative'));
+    assert.ok(creative.some(i => i.id === 'taste-skill'));
+    const page = await get('/skills?category=creative');
+    assert.equal(page.total, creative.length);
+    const found = await collect('skills', '&q=remotion');
+    assert.deepEqual(found.map(i => i.id).sort(), ['plugins/remotion', 'remotion-dev-skills']);
+    assert.ok((await collect('apps', '&q=notion')).some(i => i.id === 'notion'));
+    assert.equal((await worker.request(base + '/apps?category=nope')).status, 404);
+    assert.equal((await worker.request(base + '/apps?sort=hot')).status, 400);
+    assert.equal((await worker.request(base + '/apps?cursor=-1')).status, 400);
+    assert.equal((await worker.request(base + '/skills?version=stale')).status, 409);
+});
+
+test('editorial config only references published items', async () => {
+    const apps = await collect('apps'), skills = await collect('skills');
+    const tabOf = new Map([...apps, ...skills].map(card => [card.id, card.tab]));
+    const categories = new Set(['productivity', 'development', 'creative', 'research', 'commerce', 'other']);
+    for (const entry of store.featured) assert.ok(tabOf.has(entry.ref), entry.ref);
+    for (const entry of [...store.featured, ...store.topics]) for (const ref of entry.icons) assert.ok(tabOf.has(ref), ref);
+    for (const topic of store.topics) assert.ok(categories.has(topic.target.category));
+    for (const tab of ['apps', 'skills']) for (const id of store.rank[tab]) assert.equal(tabOf.get(id), tab, id);
+    for (const [id, date] of Object.entries(store.published_at)) { assert.ok(tabOf.has(id), id); assert.match(date, /^\d{4}-\d{2}-\d{2}$/); }
+    const official = (await (await worker.request('https://helper.example/api/skills')).json()).map(s => s.id);
+    assert.deepEqual(Object.keys(store.skills).sort(), [...official].sort());
+    for (const meta of Object.values(store.skills)) assert.ok(categories.has(meta.category));
+});
+
+test('v1 endpoints keep their previous shape', async () => {
+    const skills = await (await worker.request('https://helper.example/api/skills')).json();
+    assert.ok(skills.every(s => !('category' in s) && !('published_at' in s)));
+    const page = await (await worker.request('https://helper.example/api/apps/page?managed_cli=1')).json();
+    assert.ok(page.items.every(i => !('featured_rank' in i) && !('tab' in i)));
+});
