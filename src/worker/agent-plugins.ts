@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import jianying from "./data/jianying-plugin.json";
 import simularBox from "./data/simular-box-plugin.json";
 import catalog from "./data/agent-plugins.json";
 
@@ -8,7 +9,7 @@ function description(path: string, original: string, lang?: string) {
     return lang === "zh-CN" ? (chinese as Record<string, string>)[path] ?? original : original;
 }
 
-const releases = [catalog, simularBox];
+const releases = [catalog, simularBox, jianying];
 function releaseFor(repo: string | undefined, ref: string | undefined) {
     return releases.find(release => release.entries.some(p => p.source.repo === repo && p.source.git_ref === ref));
 }

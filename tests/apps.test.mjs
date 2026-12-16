@@ -103,7 +103,7 @@ test('home previews are bounded and pages cover the directory exactly once', asy
         assert.deepEqual(all.slice(0,6),group.items);
         for(const item of all){assert.ok(!ids.has(item.id));ids.add(item.id);}
     }
-    assert.equal(ids.size,65);
+    assert.equal(ids.size,66);
     const search=await (await worker.request(base+'/page?q=zotero')).json();
     assert.ok(search.items.some(e=>e.name.toLowerCase()==='zotero'));
     assert.equal((await worker.request(base+'/page?version=stale')).status,409);
@@ -227,4 +227,53 @@ test('managed CLI details publish pinned artifacts, bundled Skills and read-only
         assert.ok(recipe.identity.ids.every(pointer=>pointer.startsWith('/')));
         assert.ok(recipe.tools.every(t=> !t.argv.includes('--yes')));
     }
+});
+
+test('Jianying is one creative app with a downloadable local MCP and companion Skill', async () => {
+    const base = 'https://helper.example/api';
+    const get = async path => (await worker.request(base + path, {}, env)).json();
+    const { items } = await get('/v2/apps?category=creative&q=剪映');
+    assert.equal(items.length, 1);
+    const [card] = items;
+    assert.equal(card.name, '剪映');
+    assert.equal(card.connector_count, 1);
+    assert.equal(card.skill_count, 1);
+    const page = await get('/apps/page?category=creative&q=jianying');
+    assert.deepEqual(page.items.map(i => i.source), [card.source]);
+    const params = new URLSearchParams({repo:card.source.repo, ref:card.source.git_ref, path:card.source.path});
+    const preview = await get('/agent-plugins/preview?' + params);
+    assert.equal(preview.digest, card.digest);
+    assert.equal(preview.skills[0].name, 'jianying-create');
+    assert.deepEqual(preview.servers, [{name:'jianying', reason:null, config:{
+        type:'stdio', command:'npx', args:['-y','--registry=https://registry.npmjs.org/','@capcut/jianying-mcp@latest']
+    }}]);
+    params.set('revision', preview.revision);
+    const archive = await worker.request(base + '/agent-plugins/archive?' + params, {}, env);
+    assert.equal(archive.status, 200);
+    const { createHash } = await import('node:crypto');
+    assert.equal(createHash('sha256').update(new Uint8Array(await archive.arrayBuffer())).digest('hex'), archive.headers.get('X-AIPP-SHA256'));
+});
+
+test('local MCP clients receive one pinned Jianying app and a separate companion Skill', async () => {
+    const base = 'https://helper.example/api';
+    for (const endpoint of ['/apps/page', '/v2/apps']) {
+        const query = base + endpoint + '?category=creative&q=剪映';
+        const legacy = await (await worker.request(query)).json();
+        const local = await (await worker.request(query + '&local_mcp=1')).json();
+        assert.deepEqual(legacy.items.map(item => item.id), ['plugins/jianying']);
+        assert.deepEqual(local.items.map(item => item.id), ['jianying']);
+        assert.equal(local.items[0].kind, 'app');
+        assert.notEqual(local.version, legacy.version);
+        assert.equal((await worker.request(query + '&local_mcp=1&version=' + legacy.version)).status, 409);
+    }
+    assert.equal((await worker.request(base + '/apps/jianying')).status, 404);
+    const {app} = await (await worker.request(base + '/apps/jianying?local_mcp=1')).json();
+    assert.equal(app.connection.transport, 'local_mcp');
+    assert.equal(app.plugin_source.path, 'plugins/jianying');
+    const spec = app.connection.local_mcp;
+    assert.equal(spec.package, '@capcut/jianying-mcp');
+    assert.equal(spec.version, app.version);
+    assert.match(spec.version, /^\d+\.\d+\.\d+$/);
+    assert.match(spec.integrity, /^sha512-[a-zA-Z0-9+/]{86}==$/);
+    assert.deepEqual(spec.targets, ['windows-x86_64','macos-x86_64','macos-aarch64']);
 });

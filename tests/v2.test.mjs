@@ -115,17 +115,18 @@ test('v2 pages sort, filter and search', async () => {
 
 test('pack and app cards carry the install digest of their pack', async () => {
     const preview = async key => JSON.parse(await readFile(`public/agent-plugins/${key}.json`, 'utf8'));
-    for (const file of ['agent-plugins.json', 'simular-box-plugin.json']) {
+    const byPath = new Map();
+    for (const file of ['agent-plugins.json', 'simular-box-plugin.json', 'jianying-plugin.json']) {
         const data = JSON.parse(await readFile(`src/worker/data/${file}`, 'utf8'));
         for (const entry of data.entries) {
+            if (file !== 'simular-box-plugin.json') byPath.set(entry.source.path, entry);
             const expected = await preview(entry.key);
             assert.equal(entry.version, expected.version, `${file} ${entry.key}`);
             assert.equal(entry.digest, expected.digest, `${file} ${entry.key}`);
             assert.match(entry.digest, /^[a-f0-9]{64}$/);
         }
     }
-    const plugins = JSON.parse(await readFile('src/worker/data/agent-plugins.json', 'utf8'));
-    const byPath = new Map(plugins.entries.map(p => [p.source.path, p]));
+
     const apps = await collect('apps'), skills = await collect('skills');
     let packs = 0;
     for (const card of [...apps, ...skills]) {

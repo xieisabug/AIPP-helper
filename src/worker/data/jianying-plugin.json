@@ -1,0 +1,28 @@
+{
+  "revision": "48f47e967f8dc7d1470deba2a3cd8ead634c0190",
+  "entries": [
+    {
+      "key": "d68cbe95a85a1ab4280671ca",
+      "name": "剪映",
+      "description": "Use Jianying Desktop to find drafts, edit videos and subtitles, preview and export. Requires Windows x64 or macOS, Node.js 18.17.0+, npm and npx.",
+      "category": "设计与创作",
+      "source": {
+        "repo": "xieisabug/AIPP-helper",
+        "git_ref": "main",
+        "path": "plugins/jianying"
+      },
+      "archive": {
+        "path": "/agent-plugin-archives/d68cbe95a85a1ab4280671ca-c50cd60ada2c94b70093cf57de4ae7d11de6c59860a6bdc9cd493b77557e4217.zip",
+        "bytes": 177145,
+        "sha256": "c50cd60ada2c94b70093cf57de4ae7d11de6c59860a6bdc9cd493b77557e4217"
+      },
+      "skill_count": 1,
+      "connector_count": 1,
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/e5f8cb310dd289adca36d170755c6ca3a0b9a54e947c2fbba944ff68d4a180ed.png",
+      "icon_dark": null,
+      "icon_small": null,
+      "version": "1.0.0",
+      "digest": "48f47e967f8dc7d1470deba2a3cd8ead634c019061a0144c3de612bfde9031f0"
+    }
+  ]
+}

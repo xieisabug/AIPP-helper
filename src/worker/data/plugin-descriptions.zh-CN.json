@@ -1,4 +1,5 @@
 {
+  "plugins/jianying": "通过剪映电脑版（Jianying）查找草稿、剪辑视频、修改字幕并预览导出。支持 Windows x64 和 macOS，需安装 Node.js 18.17.0 或更高版本、npm 和 npx。",
   "plugins/adobe": "在对话中编辑图像、视频和 PDF，使用 Adobe 的创意工具制作与调整素材。",
   "plugins/airtable": "查询 Airtable 数据，创建或更新记录，分析表格并生成面向团队的内容。",
   "plugins/atlassian-rovo": "搜索和管理 Jira 事项及 Confluence 文档。",

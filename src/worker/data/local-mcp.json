@@ -1,0 +1,40 @@
+[
+  {
+    "id": "jianying",
+    "name": "剪映",
+    "version": "0.8.116",
+    "publisher": "剪映",
+    "category": "设计与创作",
+    "description": "通过剪映电脑版（Jianying）查找草稿、剪辑视频、修改字幕并预览导出。",
+    "platforms": [
+      "windows",
+      "macos"
+    ],
+    "notice": "需要 Windows x64 或 macOS 和 Node.js 18.17.0 以上版本。使用部分创作功能会消耗剪映积分。",
+    "homepage": "https://jianying.com/jianying-pc-mcp.md",
+    "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/e5f8cb310dd289adca36d170755c6ca3a0b9a54e947c2fbba944ff68d4a180ed.png",
+    "fields": [],
+    "skill_ids": [],
+    "plugin_source": {
+      "repo": "xieisabug/AIPP-helper",
+      "git_ref": "main",
+      "path": "plugins/jianying"
+    },
+    "connection": {
+      "transport": "local_mcp",
+      "url": "https://registry.npmjs.org/@capcut/jianying-mcp",
+      "auth": "none",
+      "local_mcp": {
+        "package": "@capcut/jianying-mcp",
+        "version": "0.8.116",
+        "integrity": "sha512-bBCX6nuEd1u4X3aLqKMTWOplaC4wUJg0ZreaT9f9Yv4Amnlgu1zw/ssHLY+AIfCW9Ll4AoStDbHzOXv1dBrYjw==",
+        "node_min": "18.17.0",
+        "targets": [
+          "windows-x86_64",
+          "macos-x86_64",
+          "macos-aarch64"
+        ]
+      }
+    }
+  }
+]

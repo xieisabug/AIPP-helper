@@ -1,10 +1,8 @@
 import { Hono } from "hono";
-import catalog from "./data/apps.json";
-import plugins from "./data/agent-plugins.json";
 import translations from "./data/plugin-descriptions.zh-CN.json";
 import store from "./data/store.json";
 import { skills } from "./data/skills";
-import { classification, english, groups, headers, lang, version as directoryVersion, type Lang } from "./apps";
+import { classification, directory, directoryPacks, localEnabled, english, groups, headers, lang, version as directoryVersion, type Lang } from "./apps";
 
 /**
  * v2 directory for the client's capabilities page: native apps, agent-plugin packs and official
@@ -46,10 +44,10 @@ function fnv(text: string) {
     return (h >>> 0).toString(16).padStart(8, "0");
 }
 // Pack digests are part of the hash so cached clients (ETag) pick up content-only pack updates.
-export const version = `${directoryVersion}.${store.revision}.${fnv(JSON.stringify([skills, plugins.entries.map(p => p.digest)]))}`;
+export const version = `${directoryVersion}.${store.revision}.${fnv(JSON.stringify([skills, directoryPacks.map(p => p.digest)]))}`;
 
-const sources = new Map(plugins.entries.map(p => [p.source.path, p]));
-const connected = new Set(catalog.apps.map(a => a.plugin_source?.path));
+const sources = new Map(directoryPacks.map(p => [p.source.path, p]));
+
 const groupOf = (id: string) => classification.get(id.replace(/^plugins\//, "")) ?? "other";
 const groupName = (id: string, language: Lang) => {
     const group = groups.find(g => g[0] === id);
@@ -62,8 +60,9 @@ function finish(draft: Draft, tab: Tab, fallbackDate: string | null = null): Car
         featured_rank: rank[tab].get(draft.id) ?? null, published_at: publishedAt[draft.id] ?? fallbackDate};
 }
 
-function build(language: Lang): Card[] {
-    const apps = catalog.apps.map(app => {
+function build(language: Lang, local: boolean): Card[] {
+    const entries = directory(local);
+    const apps = entries.apps.map(app => {
         const plugin = sources.get(app.plugin_source?.path ?? "");
         return finish({id: app.id, kind: "app", name: app.name, publisher: app.publisher,
             description: language === "en" ? english[app.id] ?? app.description : app.description,
@@ -72,7 +71,7 @@ function build(language: Lang): Card[] {
             skill_count: plugin?.skill_count ?? app.skill_ids?.length ?? 0, connector_count: Math.max(1, plugin?.connector_count ?? 0),
             version: app.version, digest: plugin?.digest ?? null}, "apps");
     });
-    const packs = plugins.entries.filter(p => !connected.has(p.source.path)).map(p => finish({
+    const packs = entries.packs.map(p => finish({
         id: p.source.path, kind: "pack", name: p.name, publisher: "",
         description: (language === "zh-CN" ? (translations as Record<string, string>)[p.source.path] : undefined) ?? p.description,
         icon: p.icon, icon_dark: p.icon_dark, source: p.source, category: groupOf(p.source.path),
@@ -127,32 +126,33 @@ function home(language: Lang, byId: Map<string, Card>, lists: Lists) {
 }
 
 // Immutable release data: index and serialize both languages once per Worker isolate.
-const indexes = new Map((["zh-CN", "en"] as Lang[]).map(language => {
-    const all = build(language);
+const indexes = new Map((["zh-CN", "en"] as Lang[]).flatMap(language => [false,true].map(local => {
+    const all = build(language, local);
     const byId = new Map(all.map(card => [card.id, card]));
     const lists = Object.fromEntries(TABS.map(tab => {
         const items = all.filter(card => card.tab === tab);
         return [tab, {recommended: order(items, "recommended"), newest: order(items, "newest")}];
     })) as Lists;
     const searchText = new Map(all.map(card => [card.id, `${card.name} ${card.description} ${card.publisher}`.toLowerCase()]));
-    return [language, {lists, searchText, body: JSON.stringify(home(language, byId, lists))}] as const;
-}));
+    return [language + local, {lists, searchText, body: JSON.stringify({...home(language, byId, lists), version: local ? version + ".local" : version})}] as const;
+})));
 const categoryIds = new Set(groups.map(g => g[0] as string));
 
 export const v2Api = new Hono<{Bindings: {ASSETS: Fetcher}}>();
 v2Api.get("/home", c => {
-    const language = lang(c);
-    if (headers(c, `${version}:home:${language}`)) return c.body(null, 304);
+    const key = lang(c) + localEnabled(c);
+    if (headers(c, `${version}:home:${key}`)) return c.body(null, 304);
     c.header("Content-Type", "application/json; charset=utf-8");
-    return c.body(indexes.get(language)!.body);
+    return c.body(indexes.get(key)!.body);
 });
 for (const tab of TABS) v2Api.get("/" + tab, c => {
-    const data = indexes.get(lang(c))!;
+    const data = indexes.get(lang(c) + localEnabled(c))!;
+    const requestedVersion = localEnabled(c) ? version + ".local" : version;
     const sort = (c.req.query("sort") ?? "recommended") as Sort;
     const category = c.req.query("category") ?? "", q = (c.req.query("q") ?? "").trim().toLowerCase();
     const offset = Number(c.req.query("cursor") ?? 0);
     if (!SORTS.includes(sort) || q.length > 120 || !Number.isSafeInteger(offset) || offset < 0) return c.json({error: "invalid_page"}, 400);
-    if (c.req.query("version") && c.req.query("version") !== version) return c.json({error: "catalog_changed"}, 409);
+    if (c.req.query("version") && c.req.query("version") !== requestedVersion) return c.json({error: "catalog_changed"}, 409);
     if (category && !categoryIds.has(category)) return c.json({error: "unknown_category"}, 404);
     const listed = category ? data.lists[tab][sort].filter(item => item.category === category) : data.lists[tab][sort];
     // total and cursor count matches only, so a search reports its own hit count (0 = empty state).
@@ -160,5 +160,5 @@ for (const tab of TABS) v2Api.get("/" + tab, c => {
     const items = rows.slice(offset, offset + PAGE);
     const position = offset + items.length;
     c.header("Cache-Control", "public, max-age=300");
-    return c.json({version, items, total: rows.length, next_cursor: position < rows.length ? position : null});
+    return c.json({version: requestedVersion, items, total: rows.length, next_cursor: position < rows.length ? position : null});
 });

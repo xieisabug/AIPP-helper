@@ -8,7 +8,7 @@
 - 保留 `/api/skills` 与 `/api/plugins`。普通插件、独立 Skills、模型供应商入口不变。
 - `apps` 的每项包含 `id/version/name/description/publisher/category/platforms/connection/fields`；可选 `icon/homepage/notice/skill_ids`。
 - `connection` 声明固定 HTTPS MCP 地址及 `auth: none | fields | oauth`。OAuth 为授权码 + S256 PKCE 公共客户端；可声明 `client_id/scopes`，未提供 client_id 时要求服务支持动态注册。
-- `fields` 支持 text/password/select/boolean/number，默认值、必填、帮助、选项及 `visible_when:{field,equals}`。`header/prefix` 表示受控请求头绑定；`secret:true` 的值不保存到普通配置。v1 不接收远端可执行 JS，也不执行目录下发的命令。
+- `fields` 支持 text/password/select/boolean/number，默认值、必填、帮助、选项及 `visible_when:{field,equals}`。`header/prefix` 表示受控请求头绑定；`secret:true` 的值不保存到普通配置。目录不接受可执行脚本和任意命令。本机 MCP 的声明和安装确认见下文。
 - 新的协议或认证机制需要客户端适配；不能把未知方式标成已支持。
 - 客户端缓存通过校验的目录，刷新失败明确显示缓存时间和错误。服务器下线不影响内置工具及已有连接的管理。
 
@@ -83,3 +83,15 @@ Gamma · API Key 覆盖 [官方 REST 索引](https://developers.gamma.app/llms.t
 `src/worker/data/plugins.ts` 保存每一次发布：plugins-v0.1.0 旧条目（不再修改，sha256 对应已发布 zip）、`official-plugins.json`（最新 `plugins-v*` 的 CI 产物，原样复制）和独立发布的 Office 预览。同一插件可以有多个版本，`pluginsForClient` 按 `X-AIPP-Version` 给每个插件挑客户端能运行的最新一版；不带头的请求按 1.2.0 处理（1.2.0～1.6.1 无法区分）。
 
 发布新一批插件：AIPP 推 `plugins-vX.Y.Z` 标签，等 Package official plugins 完成后执行 `node scripts/sync-plugin-release.mjs plugins-vX.Y.Z`（校验 sha256、来源、dirs、预览图前缀，写入 `official-plugins.json`，预览图写入 `public/plugin-previews/`），再运行 `node --test tests/plugins.test.mjs`、`npm run build` 后部署。预览图只接受 `https://aipp-helper.xiejingyang.com/plugin-previews/` 前缀，客户端会丢弃其他地址。
+
+## 本机 MCP 应用
+
+桌面目录请求附带 `local_mcp=1`。v1 首页、分页和详情以及 v2 首页、应用列表按此标记选择版本，分页版本不匹配时返回 409。未声明支持的客户端只看到已有的能力包。对应的能力包通过 `plugin_source` 合并，不重复展示。
+
+在 `src/worker/data/local-mcp.json` 增加条目，在 `apps.ts` 指定分类、英文介绍和提示。连接使用 `transport: local_mcp`、`auth: none`、空 fields 和固定 HTTPS 包页面。启动由 AIPP 根据 `connection.local_mcp` 生成。支持自包含的 npm 包，须有唯一 Node.js 入口，不能要求外部运行依赖、安装脚本、额外参数或凭据。包下载最多 32 MiB、解压文件最多 8192 个、内容合计最多 128 MiB。每次更新核对 npm 官方源的包名、精确版本、dist.integrity、最低 Node 版本和运行平台，应用版本与包版本保持一致。仅变更描述或其他元数据时也需提升目录版本以刷新缓存。
+
+连接时先检测平台、Node.js 和已有连接。确认后按固定版本下载，核对 SHA-512、包身份和入口，通过初始化和工具发现后才替换连接。启动时使用设备本地保存的归档重新校验并解压到独立临时目录，不执行 npm 安装脚本，不依赖 npx。跨设备同步不会自动下载安装。用户在另一台设备上需要重新配置。断开会禁止后续调用，保留技能、缓存和用户文件。
+
+剪映使用 [官方指南](https://jianying.com/jianying-pc-mcp.md) 提供的 @capcut/jianying-mcp。已验证版本 0.8.116 的 Windows x64 工具发现。旧版能力包 plugins/jianying 仍按官方指南用 npx 启动 latest。新版可选安装同包内的 jianying-create，不自动创建第二个连接。配套 Skill 原始 ZIP 的 SHA-256 为 7cc83570ab0bddc57e4daa9faa030208e6210faa443d67edbf0692f4e47777a0。剪映草稿验证为用户主动发起的 list_projects 查询，可能唤起剪映客户端。
+
+发布前运行 `node --test tests/*.test.mjs` 和 `npm run build`，同时验证新旧客户端各自只显示一个条目。保持旧能力包的独立来源与下载地址可用。
