@@ -35,9 +35,9 @@
 	},
 	"private": true,
 	"scripts": {
-		"build": "tsc -b && vite build",
+		"build": "tsc -b && vite build && node scripts/build-releases.mjs",
 		"cf-typegen": "wrangler types",
-		"check": "tsc && vite build && wrangler deploy --dry-run",
+		"check": "pnpm run build && wrangler deploy --dry-run",
 		"deploy": "pnpm run build && wrangler deploy",
 		"dev": "vite",
 		"lint": "eslint .",

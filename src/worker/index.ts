@@ -39,6 +39,9 @@ app.route("/api/apps", appsApi);
 app.route("/api/agent-plugins", agentPluginsApi);
 app.route("/api/v2", v2Api);
 
+// 缺少对应版本时返回静态资源的 404，不能把首页当作版本说明。
+app.get("/releases/*", (c) => c.env.ASSETS.fetch(c.req.raw));
+
 // SPA fallback - 其他所有路由返回 index.html
 app.all("*", async (c) => {
 	const url = new URL("/index.html", c.req.url);

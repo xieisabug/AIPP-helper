@@ -193,6 +193,7 @@ dist
 
 ### Wrangler ###
 .wrangler/
+/tmp/release-preview/
 .env*
 !.env.example
 .dev.vars*
