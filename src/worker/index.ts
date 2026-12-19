@@ -5,7 +5,8 @@ import { AIPP_VERSION_HEADER, compareVersions, pluginsForClient, resolveClientVe
 import { appsApi } from "./apps";
 import { agentPluginsApi } from "./agent-plugins";
 import { v2Api } from "./v2";
-import { getPreset, preset, refreshAliases } from "./onboarding";
+import { getPreset, preset, refreshCatalogs } from "./onboarding";
+import { getVertex } from "./vertex";
 
 
 type AppEnv = {
@@ -19,6 +20,11 @@ const app = new Hono<AppEnv>();
 // API 路由
 app.get("/api/", (c) => c.json({ name: "Cloudflare" }));
 app.get("/api/skills", (c) => c.json(skills));
+app.get("/api/models/vertex", () => getVertex(async () => {
+    const { vertex } = await refreshCatalogs();
+    if (vertex.status === "rejected") throw vertex.reason;
+    return vertex.value;
+}));
 // Hide plugins the requesting client cannot install (minAippVersion newer than the client).
 // `?aippVersion=` overrides the header, which helps when inspecting the list in a browser.
 app.get("/api/plugins", (c) => {
@@ -32,7 +38,7 @@ app.get("/api/onboarding", async (c) => {
     if (compareVersions(client, resolveClientVersion(preset.minAippVersion)) < 0) {
         return c.json({ error: "请升级 AIPP 后使用首次引导", minAippVersion: preset.minAippVersion }, 426);
     }
-    const response = await getPreset();
+    const response = await getPreset(task => c.executionCtx.waitUntil(task));
     return c.body(await response.text(), 200, Object.fromEntries(response.headers));
 });
 app.route("/api/apps", appsApi);
@@ -48,4 +54,4 @@ app.all("*", async (c) => {
 	return c.env.ASSETS.fetch(url);
 });
 
-export default Object.assign(app, { scheduled: async () => { await refreshAliases(); } });
+export default Object.assign(app, { scheduled: async () => { await refreshCatalogs(); } });

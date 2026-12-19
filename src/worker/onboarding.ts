@@ -1,7 +1,8 @@
 import preset from "./data/onboarding.json";
 import external from "./data/onboarding-benchmarks.json";
+import { refreshVertex } from "./vertex";
 
-type CatalogModel = { canonical_model_id?: string; type?: string; tool_call?: boolean; provider?: { api?: string }; cost?: { input?: number; output?: number }; id?: string; name?: string; family?: string; release_date?: string; modalities?: { output?: string[] }; base_model?: string | { id?: string }; limit?: { context?: number; input?: number; output?: number } };
+export type CatalogModel = { canonical_model_id?: string; type?: string; status?: string; tool_call?: boolean; provider?: { api?: string }; cost?: { input?: number; output?: number }; id?: string; name?: string; family?: string; release_date?: string; modalities?: { input?: string[]; output?: string[] }; base_model?: string | { id?: string }; limit?: { context?: number; input?: number; output?: number } };
 type Catalog = Record<string, { api?: string; models?: Record<string, CatalogModel> }>;
 
 function positiveLimit(value?: number): value is number {
@@ -176,21 +177,40 @@ export function recommendationCatalog({models, providers}: ModelCatalog, supplem
 }
 const aliasCacheKey = "https://aipp-helper.xiejingyang.com/api/onboarding/aliases/v3/" + preset.revision;
 
-export async function refreshAliases(): Promise<Response> {
-    const upstream = await fetch("https://models.dev/catalog.json", { signal: AbortSignal.timeout(8000) });
-    if (!upstream.ok) throw new Error(`models.dev HTTP ${upstream.status}`);
-    const catalog = await upstream.json() as ModelCatalog;
+async function refreshAliases(catalog: ModelCatalog): Promise<Response> {
     const enriched = { ...withModelAliases(catalog.providers), recommendation_catalog: recommendationCatalog(catalog) };
     const response = Response.json(enriched, { headers: { "Cache-Control": "public, max-age=86400" } });
     await caches.default.put(aliasCacheKey, response.clone());
     return response;
 }
 
-export async function getPreset() {
+async function loadCatalog(): Promise<ModelCatalog> {
+    const upstream = await fetch("https://models.dev/catalog.json", { signal: AbortSignal.timeout(8000) });
+    if (!upstream.ok) throw new Error(`models.dev HTTP ${upstream.status}`);
+    return upstream.json();
+}
+
+export async function refreshCatalogs() {
+    const catalog = await loadCatalog();
+    const rows = catalog.providers?.["google-vertex"]?.models;
+    const [aliases, vertex] = await Promise.allSettled([
+        refreshAliases(catalog),
+        rows ? refreshVertex(rows) : Promise.reject(new Error("Missing google-vertex in models.dev")),
+    ]);
+    if (aliases.status === "rejected") console.warn("Onboarding refresh failed", String(aliases.reason));
+    if (vertex.status === "rejected") console.warn("Vertex refresh failed", String(vertex.reason));
+    return { aliases, vertex };
+}
+
+export async function getPreset(waitUntil: (task: Promise<unknown>) => void) {
     const cached = await caches.default.match(aliasCacheKey);
     if (cached) return cached;
     try {
-        return await refreshAliases();
+        const catalog = await loadCatalog();
+        // A cold onboarding request should not wait for the Google documentation.
+        const rows = catalog.providers?.["google-vertex"]?.models;
+        if (rows) waitUntil(refreshVertex(rows).catch(error => console.warn("Vertex refresh failed", String(error))));
+        return await refreshAliases(catalog);
     } catch (error) {
         console.warn("Onboarding alias refresh failed", String(error));
         return Response.json(preset, { headers: { "Cache-Control": "public, max-age=300" } });
