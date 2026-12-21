@@ -4,8 +4,10 @@
 
 | 场景 | 需要准备的文件 | 用户看到什么 |
 | --- | --- | --- |
-| 系列首发版 X.Y.0 | [notes.md](templates/notes.md)、[highlights.md](templates/highlights.md)、cover.webp 和 cover-prompt.md | 本版短说明和本系列亮点 |
-| 修订版 X.Y.Z（Z 大于 0） | 只写 [notes.md](templates/notes.md) | 本版短说明，沿用 X.Y.0 的系列亮点 |
+| 系列首发版 X.Y.0 | [date.txt](templates/date.txt)、[notes.md](templates/notes.md)、[highlights.md](templates/highlights.md)、cover.webp 和 cover-prompt.md | 本版短说明、本系列亮点和首发日期 |
+| 修订版 X.Y.Z（Z 大于 0） | [date.txt](templates/date.txt)、[notes.md](templates/notes.md) | 本版短说明、系列亮点和截至本版的修订记录 |
+
+每版在 `date.txt` 里写一行北京时间的发布日期，格式为 `YYYY-MM-DD`。定稿时核对日期，延期发布时同步修改。补录历史日期以 GitHub Release 的 `publishedAt` 转为北京时间为准。旧版 1.9.2 只保留原有短说明。
 
 ## 准备稿件
 
@@ -27,4 +29,4 @@
 2. 在获准发版后，把定稿移到 `releases/X.Y.Z/`。运行 `node --test tests/releases.test.mjs` 与 `pnpm run build`。构建只将定稿生成到 `dist/client/releases/<版本号>.json`。核对所有版本保留，缺图、原样重复封面、残留模板标记会报错；图片是否贴合主题要人工核对。
 3. **先发布 helper，再推 AIPP 标签。** 用 `pnpm run deploy` 部署 helper，下载对应版本的 JSON，核对版本、短说明及能否正确解码封面。再按 AIPP 的开发指南检查并发布。已发布的目录保留，后续版本另建目录。
 
-文件路径为 `https://aipp-helper.xiejingyang.com/releases/X.Y.Z.json`。`version`、`notes` 对应本版，`highlights.version` 固定为同系列的 X.Y.0，`highlights.body`、`highlights.cover` 分别包含首发稿和 WebP 的 Base64。1.9 系列早于该规则，没有首发稿时仅保留短说明。版本文件只供发版时读取，安装后的客户端无需联网获取封面或正文。
+文件路径为 `https://aipp-helper.xiejingyang.com/releases/X.Y.Z.json`。`version`、`notes` 对应本版，`highlights.version` 固定为同系列的 X.Y.0，`highlights.date` 为系列首发日期，`highlights.body`、`highlights.cover` 分别包含首发稿和 WebP 的 Base64。`patches` 按版本号从高到低列出同系列截至本版的修订版，每项包含 `version`、`date`、`notes`。首发版的列表为空。预览时仅当前版本取草稿，历史记录从定稿读取。安装后可离线查看，更新接口仍只展示本版短说明。

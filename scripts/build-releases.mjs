@@ -12,6 +12,31 @@ function readText(dir, name) {
     return text;
 }
 
+// 日期随稿件保存，重建旧版本时不取构建机时间或文件修改时间。
+function releaseDate(dir) {
+    const date = readText(dir, "date.txt");
+    const day = new Date(date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== date) {
+        throw new Error(`${dir}/date.txt 需要有效的发布日期 YYYY-MM-DD`);
+    }
+    return date;
+}
+
+function patchHistory(published, current, dir) {
+    const prefix = current.slice(0, current.lastIndexOf(".") + 1);
+    const patch = Number(current.slice(prefix.length));
+    if (patch === 0) return [];
+    // 预览草稿时，当前版本以草稿为准，历史版本只取定稿。
+    const previous = readdirSync(published)
+        .filter(name => name.startsWith(prefix) && /^[1-9]\d*$/.test(name.slice(prefix.length)))
+        .filter(name => Number(name.slice(prefix.length)) < patch)
+        .sort((a, b) => Number(b.slice(prefix.length)) - Number(a.slice(prefix.length)));
+    return [current, ...previous].map(version => {
+        const source = version === current ? dir : join(published, version);
+        return { version, date: releaseDate(source), notes: readText(source, "notes.md") };
+    });
+}
+
 // 每版有自己的短说明。修订版也带上同系列首发稿，供跳过首发版的用户离线阅读。
 export function buildRelease(folder, version, published = folder) {
     if (!versionPattern.test(version)) throw new Error(`版本目录名无效：${version}`);
@@ -42,7 +67,8 @@ export function buildRelease(folder, version, published = folder) {
             throw new Error(`${first} 与 ${other} 封面相同，请按本系列内容重新生成`);
         }
     }
-    release.highlights = { version: first, body, cover: cover.toString("base64") };
+    release.highlights = { version: first, date: releaseDate(seriesDir), body, cover: cover.toString("base64") };
+    release.patches = patchHistory(published, version, dir);
     return release;
 }
 
