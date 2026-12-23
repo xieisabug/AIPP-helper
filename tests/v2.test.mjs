@@ -164,3 +164,66 @@ test('v1 endpoints keep their previous shape', async () => {
     const page = await (await worker.request('https://helper.example/api/apps/page?managed_cli=1')).json();
     assert.ok(page.items.every(i => !('featured_rank' in i) && !('tab' in i)));
 });
+
+test('Papercraft is a searchable creative skill with a single complete installation directory', async () => {
+    const page = await get('/skills?category=creative&local_mcp=1&q=' + encodeURIComponent('纸艺'));
+    const cards = page.items.filter(item => item.id === 'papercraft');
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0].kind, 'skill');
+    assert.equal(cards[0].publisher, 'xikhar');
+    const catalog = await (await worker.request('https://helper.example/api/skills')).json();
+    const recipe = catalog.find(skill => skill.id === 'papercraft');
+    assert.equal(recipe.source.type, 'github');
+    assert.equal(recipe.source.repo, 'xikhar/papercraft');
+    assert.match(recipe.source.ref, /^[0-9a-f]{40}$/);
+    assert.deepEqual(recipe.dirs, [{ from: 'skills/papercraft', to: 'papercraft' }]);
+});
+
+test('skill icons load from helper assets in the directory and Papercraft carousel', async () => {
+    const ids = ['papercraft', 'obsidian-skills', 'weread-skills', 'grill-me', 'marketing-skills'];
+    const cards = await collect('skills', '&local_mcp=1');
+    const icons = new Set();
+    for (const id of ids) {
+        const card = cards.find(entry => entry.id === id);
+        assert.equal(card.kind, 'skill');
+        const url = new URL(card.icon);
+        assert.equal(url.origin, 'https://aipp-helper.xiejingyang.com');
+        assert.match(url.pathname, /^\/agent-plugin-icons\/[\w-]+\.(png|svg)$/);
+        const bytes = await readFile('public' + url.pathname);
+        if (url.pathname.endsWith('.png')) {
+            assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+        } else {
+            assert.match(bytes.toString(), /<svg\b/);
+        }
+        icons.add(card.icon);
+    }
+    assert.equal(icons.size, ids.length);
+    const home = await get('/home?local_mcp=1');
+    const slides = home.featured.filter(slide => slide.item.id === 'papercraft');
+    assert.equal(slides.length, 1);
+    assert.equal(slides[0].type, 'skill');
+    assert.equal(slides[0].item.icon, cards.find(card => card.id === 'papercraft').icon);
+    assert.equal(slides[0].includes, 'xikhar');
+});
+
+test('every discoverable item has a local brand asset and official skills have usage examples', async () => {
+    const options = '&local_mcp=1&mcp_query=1';
+    const cards = [...await collect('apps', options), ...await collect('skills', options)];
+    for (const card of cards) {
+        assert.ok(card.icon, card.id);
+        for (const icon of [card.icon, card.icon_dark].filter(Boolean)) {
+            const url = new URL(icon);
+            assert.equal(url.origin, 'https://aipp-helper.xiejingyang.com');
+            assert.match(url.pathname, /^\/agent-plugin-icons\/[\w-]+\.(png|svg|jpg|ico)$/);
+            assert.ok((await readFile('public' + url.pathname)).length, card.id);
+        }
+        if (card.kind === 'skill') {
+            assert.ok(card.examples?.length, card.id);
+            assert.ok(card.skill_count > 0, card.id);
+            assert.equal(Object.keys(card.skill_contents).length, card.skill_count);
+            assert.ok(Object.values(card.skill_contents).every(text => text.trim()), card.id);
+        }
+    }
+    const home = await get('/home');
+    for (const slide of home.featured) assert.deepEqual(slide.icons, []);
+});

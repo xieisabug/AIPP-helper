@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import translations from "./data/plugin-descriptions.zh-CN.json";
+import skillContents from "./data/skill-contents.json";
 import store from "./data/store.json";
 import { skills } from "./data/skills";
 import { classification, directory, directoryPacks, localEnabled, english, groups, headers, lang, version as directoryVersion, type Lang } from "./apps";
@@ -24,13 +25,17 @@ export interface Card {
     featured_rank: number | null;
     /** YYYY-MM-DD; official Skills fall back to their catalog version date. */
     published_at: string | null;
-    /** Only meaningful for apps and packs; 0 for official Skills. */
+    examples?: string[];
+    skill_contents?: Record<string, string>;
     skill_count: number; connector_count: number;
     version: string | null;
     /** Install digest of the pack (for apps: the pack they install); clients compare it with their receipt to detect updates. */
     digest: string | null;
 }
-interface SkillMeta { category: string; publisher?: string }
+interface SkillMeta { category: string; publisher?: string; icon: string; examples: string[] }
+const contents: Record<string, Record<string, string>> = skillContents;
+const packIcons: Record<string, string> = store.packIcons;
+const iconUrl = (file?: string) => file ? `https://aipp-helper.xiejingyang.com/agent-plugin-icons/${file}` : null;
 const PAGE = 18;
 const TABS: readonly Tab[] = ["apps", "skills"];
 const SORTS: readonly Sort[] = ["recommended", "newest"];
@@ -44,7 +49,7 @@ function fnv(text: string) {
     return (h >>> 0).toString(16).padStart(8, "0");
 }
 // Pack digests are part of the hash so cached clients (ETag) pick up content-only pack updates.
-export const version = `${directoryVersion}.${store.revision}.${fnv(JSON.stringify([skills, directoryPacks.map(p => p.digest)]))}`;
+export const version = `${directoryVersion}.${store.revision}.${fnv(JSON.stringify([skills, skillContents, directoryPacks.map(p => p.digest)]))}`;
 
 const sources = new Map(directoryPacks.map(p => [p.source.path, p]));
 
@@ -74,13 +79,17 @@ function build(language: Lang, local: boolean): Card[] {
     const packs = entries.packs.map(p => finish({
         id: p.source.path, kind: "pack", name: p.name, publisher: "",
         description: (language === "zh-CN" ? (translations as Record<string, string>)[p.source.path] : undefined) ?? p.description,
-        icon: p.icon, icon_dark: p.icon_dark, source: p.source, category: groupOf(p.source.path),
+        icon: p.icon ?? iconUrl(packIcons[p.source.path]), icon_dark: p.icon_dark, source: p.source, category: groupOf(p.source.path),
         skill_count: p.skill_count, connector_count: p.connector_count, version: p.version, digest: p.digest,
     }, p.skill_count > 0 && p.connector_count === 0 ? "skills" : "apps"));
     const official = skills.map(skill => finish({
         id: skill.id, kind: "skill", name: skill.name, publisher: skillMeta[skill.id]?.publisher ?? "",
-        description: skill.description, icon: null, icon_dark: null, source: null,
-        category: skillMeta[skill.id]?.category ?? "other", skill_count: 0, connector_count: 0, version: skill.version ?? null, digest: null,
+        description: skill.description,
+        icon: iconUrl(skillMeta[skill.id]?.icon),
+        examples: skillMeta[skill.id]?.examples,
+        skill_contents: contents[skill.id],
+        icon_dark: null, source: null,
+        category: skillMeta[skill.id]?.category ?? "other", skill_count: Object.keys(contents[skill.id] ?? {}).length, connector_count: 0, version: skill.version ?? null, digest: null,
     }, "skills", skill.version ?? null));
     return [...apps, ...official, ...packs];
 }
@@ -97,7 +106,10 @@ function order(items: Card[], sort: Sort): Card[] {
 }
 
 function includes(item: Card, language: Lang) {
-    if (item.kind === "skill") return language === "en" ? "Official Skills" : "官方技能";
+    if (item.kind === "skill") {
+        if (item.publisher === "AIPP") return language === "en" ? "Official Skills" : "官方技能";
+        return item.publisher || (language === "en" ? "Skills" : "技能");
+    }
     const parts: string[] = [];
     if (item.connector_count) parts.push(language === "en" ? `${item.connector_count} connection${item.connector_count > 1 ? "s" : ""}` : `${item.connector_count} 个连接`);
     if (item.skill_count) parts.push(language === "en" ? `${item.skill_count} Skill${item.skill_count > 1 ? "s" : ""}` : `${item.skill_count} 个技能`);

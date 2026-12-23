@@ -1,13 +1,21 @@
 {
-  "revision": "2026-12-11.1",
+  "revision": "2026-12-23.2",
   "featured": [
+    {
+      "type": "skill",
+      "ref": "papercraft",
+      "eyebrow": "设计与创作",
+      "title": "用 Papercraft 做一本立体纸书",
+      "tagline": "试试让一座小镇从书页上展开。用纸艺模板制作互动网页、小游戏和动画。",
+      "icons": []
+    },
     {
       "type": "app",
       "ref": "notion",
       "eyebrow": "本周推荐",
       "title": "把 Notion 接进对话",
       "tagline": "搜索、阅读和编辑你的 Notion 页面，配套技能一起装好。",
-      "icons": ["notion", "plugins/linear", "plugins/slack"]
+      "icons": []
     },
     {
       "type": "pack",
@@ -15,7 +23,7 @@
       "eyebrow": "能力包",
       "title": "Superpowers",
       "tagline": "一次装好一整套开发流程技能：规划、测试、调试、评审。",
-      "icons": ["plugins/superpowers", "plugins/vercel", "plugins/sentry"]
+      "icons": []
     },
     {
       "type": "skill",
@@ -23,7 +31,7 @@
       "eyebrow": "官方技能",
       "title": "AIPP Skills",
       "tagline": "让助手更会用 AIPP：Artifact、数据查询、插件开发和管家管理。",
-      "icons": ["notion", "github", "plugins/figma"]
+      "icons": []
     }
   ],
   "topics": [
@@ -62,12 +70,23 @@
     "notion": "2026-11-01",
     "github": "2026-11-01"
   },
+  "packIcons": {
+    "plugins/adobe": "adobe.svg",
+    "plugins/consensus": "consensus.png",
+    "plugins/higgsfield": "higgsfield.png",
+    "plugins/lovable": "lovable.svg"
+  },
   "skills": {
-    "aipp-skills": { "category": "productivity", "publisher": "AIPP" },
-    "vercel-labs-skills-find-skills": { "category": "development", "publisher": "Vercel Labs" },
-    "anthropics-skills": { "category": "productivity", "publisher": "Anthropic" },
-    "vercel-labs-agent-skills": { "category": "development", "publisher": "Vercel Labs" },
-    "remotion-dev-skills": { "category": "creative", "publisher": "Remotion" },
-    "taste-skill": { "category": "creative", "publisher": "Leonxlnx" }
+    "papercraft": {"category": "creative", "publisher": "xikhar", "icon": "papercraft.svg", "examples": ["做一张能翻页的立体生日贺卡，打开时让蛋糕从纸面升起。", "把这个故事做成三个可交互的纸艺场景。"]},
+    "obsidian-skills": {"category": "productivity", "publisher": "Obsidian", "icon": "obsidian-skills.png", "examples": ["把这些会议记录整理成带双向链接的 Obsidian 笔记。", "用 Canvas 画出这个项目的任务依赖。"]},
+    "weread-skills": {"category": "productivity", "publisher": "腾讯", "icon": "weread-skills.png", "examples": ["列出我最近在读的书，按阅读时长排序。", "把这本书的划线和想法按章节整理成读书笔记。"]},
+    "grill-me": {"category": "productivity", "publisher": "Matt Pocock", "icon": "grill-me.png", "examples": ["逐个追问我这个功能要解决的问题，先确定用户和使用场景。", "帮我找出这个方案里还没有验证的假设。"]},
+    "marketing-skills": {"category": "commerce", "publisher": "Corey Haines", "icon": "marketing-skills.svg", "examples": ["检查这篇文章的搜索关键词、标题和摘要，给出修改建议。", "比较这两个竞品的定价页，提炼我们的产品卖点。"]},
+    "aipp-skills": {"category": "productivity", "publisher": "AIPP", "icon": "aipp.png", "examples": ["把这组数据做成可以筛选的 AIPP Artifact。", "帮我设计一个 AIPP 插件，给聊天消息加上快捷操作。"]},
+    "vercel-labs-skills-find-skills": {"category": "development", "publisher": "Vercel Labs", "icon": "3e4a7d38560781583cbe7356c4e538f22fbf222fd490551cbc61c00ebdf4475c.png", "examples": ["查找能检查 React 性能的技能，比较各自适用的场景。"]},
+    "anthropics-skills": {"category": "productivity", "publisher": "Anthropic", "icon": "anthropic.svg", "examples": ["把这份报告整理成一套演示文稿，保留关键图表。", "从这几份 PDF 提取表格，整理到同一个电子表格中。"]},
+    "vercel-labs-agent-skills": {"category": "development", "publisher": "Vercel Labs", "icon": "3e4a7d38560781583cbe7356c4e538f22fbf222fd490551cbc61c00ebdf4475c.png", "examples": ["检查这个 React 页面有没有多余的渲染和串行请求。", "按网页设计规范检查表单的键盘操作和错误提示。"]},
+    "remotion-dev-skills": {"category": "creative", "publisher": "Remotion", "icon": "d8a7965be77f75b74ef010a18f581b77d43770e9e9961b669636a14a860660eb.png", "examples": ["用 React 和 Remotion 做一段 15 秒的产品介绍，按旁白切换字幕。", "检查这段视频中转场和音频的时间是否对齐。"]},
+    "taste-skill": {"category": "creative", "publisher": "Leonxlnx", "icon": "taste-skill.png", "examples": ["重新排版这个产品首页，突出主标题和主要操作，保留现有配色。"]}
   }
 }
