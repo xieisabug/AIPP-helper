@@ -1,7 +1,293 @@
 {
   "schema_version": 1,
-  "version": "2026-12-04.7",
+  "version": "2026-12-23.3",
   "apps": [
+    {
+      "id": "tencent-docs",
+      "version": "1",
+      "name": "腾讯文档",
+      "publisher": "腾讯",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/tencent-docs.png",
+      "description": "搜索和阅读腾讯文档，创建在线文档、表格和演示文稿。",
+      "notice": "在浏览器中授权读写腾讯文档。可访问的文件和功能取决于账号权限。",
+      "homepage": "https://docs.qq.com/open/document/mcp/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://docs.qq.com/openapi/mcp",
+        "auth": "oauth",
+        "scopes": [
+          "docs:read",
+          "docs:write"
+        ]
+      },
+      "fields": [],
+      "skill_ids": []
+    },
+    {
+      "id": "google-stitch",
+      "version": "2",
+      "name": "Google Stitch",
+      "publisher": "Google Labs",
+      "category": "设计与创作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/google-stitch.png",
+      "description": "用文字生成界面，修改已有页面，管理设计系统。",
+      "notice": "在 Stitch 设置中创建 API Key。生成和修改设计会消耗账号额度。",
+      "homepage": "https://stitch.withgoogle.com/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://stitch.googleapis.com/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "Stitch API Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "X-Goog-Api-Key",
+          "help": "在 Stitch 的 Settings → API Keys 中创建。"
+        }
+      ],
+      "skill_ids": ["stitch-design-md"]
+    },
+    {
+      "id": "gitee",
+      "version": "1",
+      "name": "Gitee",
+      "publisher": "Gitee",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/gitee.png",
+      "description": "搜索码云仓库、读取代码，管理 Issue 和 Pull Request。",
+      "notice": "使用 Gitee 私人令牌连接。请只授予所需的仓库和操作权限。",
+      "homepage": "https://gitee.com/profile/personal_access_tokens",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://api.gitee.com/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "token",
+          "label": "Gitee 私人令牌",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "在 Gitee 设置的「私人令牌」中生成，仅填写令牌值。"
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "todoist",
+      "version": "1",
+      "name": "Todoist",
+      "publisher": "Doist",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/todoist.png",
+      "description": "查看今日待办，创建和完成任务，管理项目与截止日期。",
+      "notice": "在浏览器中登录 Todoist，授权读取和修改你的任务及项目。",
+      "homepage": "https://github.com/todoist/todoist-mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://ai.todoist.net/mcp",
+        "auth": "oauth",
+        "scopes": [
+          "data:read_write"
+        ]
+      },
+      "fields": [],
+      "skill_ids": []
+    },
+    {
+      "id": "microsoft-learn",
+      "version": "2",
+      "name": "Microsoft Learn",
+      "publisher": "Microsoft",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/microsoft-learn.png",
+      "description": "搜索微软官方技术文档，阅读原文，查询 Azure 和 .NET 代码示例。",
+      "notice": "无需登录。搜索词和文档链接会发送给 Microsoft Learn。",
+      "homepage": "https://learn.microsoft.com/en-us/training/support/mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://learn.microsoft.com/api/mcp",
+        "auth": "none"
+      },
+      "fields": [],
+      "skill_ids": ["microsoft-docs"]
+    },
+    {
+      "id": "context7",
+      "version": "1",
+      "name": "Context7",
+      "publisher": "Upstash",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/context7.png",
+      "description": "按库名和版本查找开发框架、第三方库的文档和代码示例。",
+      "notice": "使用 Context7 API Key 连接，查询受账号额度限制。",
+      "homepage": "https://context7.com/dashboard",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.context7.com/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "Context7 API Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "从 Context7 Dashboard 获取，仅填写密钥值。"
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "tavily",
+      "version": "1",
+      "name": "Tavily",
+      "publisher": "Tavily",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/tavily.png",
+      "description": "联网搜索，提取网页正文，发现站点链接并抓取多页内容。",
+      "notice": "搜索词和网址会发送给 Tavily，调用会消耗账号额度。",
+      "homepage": "https://app.tavily.com/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.tavily.com/mcp/",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "Tavily API Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "从 Tavily 控制台获取，仅填写密钥值。"
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "amap",
+      "version": "1",
+      "name": "高德地图（Amap）",
+      "publisher": "高德开放平台",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/amap.ico",
+      "description": "搜索地点、查询地址和规划出行路线。",
+      "notice": "使用高德开放平台的 Web 服务 Key。调用会消耗该 Key 的配额。",
+      "homepage": "https://lbs.amap.com/api/mcp-server/gettingstarted",
+      "platforms": ["windows", "macos", "linux"],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.amap.com/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "高德 Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "query_param": "key",
+          "help": "在高德开放平台控制台创建应用，添加服务平台为「Web 服务」的 Key。"
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "exa",
+      "version": "1",
+      "name": "Exa",
+      "publisher": "Exa",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/exa.png",
+      "description": "搜索公开网页，提取指定页面的正文并返回来源链接。",
+      "notice": "无需登录。搜索词和网址会发送给 Exa，匿名调用有频率限制。",
+      "homepage": "https://exa.ai/docs/get-started/exa-mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.exa.ai/mcp",
+        "auth": "none"
+      },
+      "fields": [],
+      "skill_ids": []
+    },
+    {
+      "id": "temporal-docs",
+      "version": "1",
+      "name": "Temporal Docs",
+      "publisher": "Temporal",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/temporal-docs.png",
+      "description": "搜索 Temporal 官方文档和开发示例，查询工作流、活动和超时配置。",
+      "notice": "无需登录。查询和主动提交的反馈会发送给 Temporal。此连接不读取你的工作流实例。",
+      "homepage": "https://docs.temporal.io/with-ai",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://docs.temporal.io/api/mcp",
+        "auth": "none"
+      },
+      "fields": [],
+      "skill_ids": []
+    },
     {
       "id": "gamma-api",
       "version": "1",
@@ -191,6 +477,399 @@
         "auth": "none"
       },
       "fields": [],
+      "skill_ids": []
+    },
+    {
+      "id": "yuque",
+      "version": "1",
+      "name": "语雀",
+      "publisher": "语雀",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/yuque-skills.png",
+      "description": "搜索语雀知识库、阅读目录和文档，创建或更新文档。",
+      "notice": "使用语雀个人令牌直连官方 API。按需开放文档读写权限。配套技能中的本地 MCP 专用操作仍需单独配置。",
+      "homepage": "https://www.yuque.com/settings/tokens",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http_api",
+        "url": "https://www.yuque.com/api/v2",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "token",
+          "label": "语雀个人令牌",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "X-Auth-Token",
+          "help": "在语雀个人设置的 Token 页面创建。"
+        }
+      ],
+      "skill_ids": [
+        "yuque-skills"
+      ]
+    },
+    {
+      "id": "kling",
+      "version": "1",
+      "name": "可灵 AI（中国区）",
+      "publisher": "快手",
+      "category": "设计与创作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/kling-ai-cn.jpg",
+      "description": "生成和编辑图片、视频与音频，查询创作任务和剩余额度。",
+      "notice": "在浏览器登录可灵中国区账号并授权。生成和编辑会消耗账号额度。",
+      "homepage": "https://github.com/klingai-tech/claude-plugin-cn",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://klingai.com/mcp/plugin",
+        "auth": "oauth",
+        "scopes": [
+          "generation.create",
+          "generation.read",
+          "account.credit.read"
+        ]
+      },
+      "fields": [],
+      "skill_ids": [
+        "kling-ai-cn"
+      ]
+    },
+    {
+      "id": "elevenlabs",
+      "version": "1",
+      "name": "ElevenLabs",
+      "publisher": "ElevenLabs",
+      "category": "设计与创作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/elevenlabs-audio.png",
+      "description": "生成语音、查看历史记录，使用工作区开放的语音工具。",
+      "notice": "在浏览器授权 ElevenLabs。生成语音会消耗额度。配套技能如需运行 SDK 脚本，须另配 API Key。",
+      "homepage": "https://elevenlabs.io/mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://api.elevenlabs.io/v1/mcp",
+        "auth": "oauth",
+        "scopes": [
+          "text_to_speech",
+          "speech_history_read",
+          "user_read"
+        ],
+        "client_id": "https://aipp-helper.xiejingyang.com/oauth/elevenlabs.json",
+        "oauth_redirect_uri": "http://127.0.0.1:43871/oauth/callback"
+      },
+      "fields": [],
+      "skill_ids": [
+        "elevenlabs-audio"
+      ]
+    },
+    {
+      "id": "n8n",
+      "version": "1",
+      "name": "n8n",
+      "publisher": "n8n",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/n8n-workflows.jpg",
+      "description": "查找、检查和执行自己 n8n 实例中的工作流。",
+      "notice": "在 n8n 的实例级 MCP 设置中启用访问，复制服务地址与访问令牌。请核对域名，令牌直接发往填写的实例。执行工作流可能改变外部数据。",
+      "homepage": "https://docs.n8n.io/advanced-ai/accessing-n8n-mcp-server/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://instance.invalid/mcp-server/http",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "instance",
+          "kind": "n8n_url",
+          "required": true,
+          "label": "实例 MCP 地址",
+          "help": "粘贴以 /mcp-server/http 结尾的完整 HTTPS 地址，不含令牌、查询参数或片段。"
+        },
+        {
+          "key": "token",
+          "label": "MCP 访问令牌",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "填写同一实例生成的 MCP Access Token。"
+        }
+      ],
+      "skill_ids": [
+        "n8n-workflows"
+      ]
+    },
+    {
+      "id": "box",
+      "version": "1",
+      "name": "Box",
+      "publisher": "Box",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/box-tools.png",
+      "description": "搜索和整理 Box 云端文件，查阅文件内容和文件夹。",
+      "notice": "使用已开通 Box MCP 权限的 OAuth 访问令牌。令牌到期后需重新填写。企业管理员可能限制访问。",
+      "homepage": "https://developer.box.com/guides/box-mcp/setup",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.box.com",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "token",
+          "label": "Box OAuth Access Token",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "粘贴访问令牌本身，不含 Bearer 前缀。"
+        }
+      ],
+      "skill_ids": [
+        "box-tools"
+      ]
+    },
+    {
+      "id": "neon",
+      "version": "1",
+      "name": "Neon",
+      "publisher": "Neon",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/neon-postgres.png",
+      "description": "查看 Postgres 数据库结构、运行 SQL，管理 Neon 项目和分支。",
+      "notice": "在浏览器确认 Neon 权限。执行写入或修改结构前请核对项目和分支，建议先在开发分支验证。",
+      "homepage": "https://neon.com/docs/ai/neon-mcp-server",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.neon.tech/mcp",
+        "auth": "oauth",
+        "scopes": [
+          "read",
+          "write"
+        ]
+      },
+      "fields": [],
+      "skill_ids": [
+        "neon-postgres"
+      ]
+    },
+    {
+      "id": "drawio",
+      "version": "1",
+      "name": "draw.io",
+      "publisher": "JGraph",
+      "category": "设计与创作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/drawio.png",
+      "description": "绘制流程图和架构图，搜索图形并查阅绘图格式。",
+      "notice": "无需登录。图表内容会发送到 draw.io，交互式编辑取决于客户端支持。",
+      "homepage": "https://www.drawio.com/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.draw.io/mcp",
+        "auth": "none"
+      },
+      "fields": [],
+      "skill_ids": []
+    },
+    {
+      "id": "variflight",
+      "version": "1",
+      "name": "飞常准",
+      "publisher": "飞常准",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/variflight.ico",
+      "description": "查询航班动态、机场和出行信息。",
+      "notice": "在飞常准 AI 平台开通航空数据服务。调用范围和费用取决于密钥对应的套餐。",
+      "homepage": "https://ai.variflight.com/docs/aviation",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://ai.variflight.com/servers/aviation/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "token",
+          "label": "飞常准 API Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "X-API-Key"
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "flomo",
+      "version": "1",
+      "name": "flomo 浮墨笔记",
+      "publisher": "flomo",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/flomo.ico",
+      "description": "搜索和记录笔记，按主题整理想法和标签。",
+      "notice": "在浏览器授权 flomo。可读取的笔记与可执行的操作取决于账号权限。",
+      "homepage": "https://help.flomoapp.com/advance/mcp/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://flomoapp.com/mcp",
+        "auth": "oauth",
+        "scopes": [
+          "mcp"
+        ]
+      },
+      "fields": [],
+      "skill_ids": []
+    },
+    {
+      "id": "baidu-search",
+      "version": "1",
+      "name": "百度搜索",
+      "publisher": "百度智能云",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/baidu-search.ico",
+      "description": "用百度搜索网页、查询近期信息并查阅来源。",
+      "notice": "在百度智能云千帆开通百度搜索并创建 API Key。检索会消耗配额，超出套餐可能计费。",
+      "homepage": "https://cloud.baidu.com/doc/qianfan/s/nmweljpt3",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://qianfan.baidubce.com/v2/ai_search/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "token",
+          "label": "千帆 API Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer "
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "kdocs",
+      "version": "1",
+      "name": "金山文档（个人版）",
+      "publisher": "金山办公",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/kdocs.ico",
+      "description": "搜索和编辑个人金山文档、在线表格与多维表格。",
+      "notice": "请使用 WPS 个人账号获取访问令牌。工具可修改文件、分享和协作权限，请核对操作对象。",
+      "homepage": "https://www.kdocs.cn/latest",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp-center.wps.cn/skill_hub/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "token",
+          "label": "金山文档访问令牌",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "在金山文档个人版的 AI 接入设置中获取 Token，只粘贴令牌本身。"
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "tencent-meeting",
+      "version": "1",
+      "name": "腾讯会议",
+      "publisher": "腾讯",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/tencent-meeting.ico",
+      "description": "预约和查询会议，查看参会成员、录制、转写和智能纪要。",
+      "notice": "使用个人账号在腾讯会议 Skill 页面获取 Token。请仅粘贴 Token，预约、修改或取消前核对会议和参会人。",
+      "homepage": "https://meeting.tencent.com/ai-skill.html",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.meeting.tencent.com/mcp/wemeet-open/v1",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "token",
+          "label": "腾讯会议 Token",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "X-Tencent-Meeting-Token"
+        },
+        {
+          "key": "skill_version",
+          "label": "Skill 版本",
+          "kind": "text",
+          "header": "X-Skill-Version",
+          "default": "v1.0.1",
+          "required": true
+        }
+      ],
       "skill_ids": []
     }
   ]

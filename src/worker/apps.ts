@@ -8,22 +8,53 @@ import jianying from "./data/jianying-plugin.json";
 export const directoryPacks = [...plugins.entries, ...jianying.entries];
 
 const groups = [
-    ["productivity", "效率与协作", "Productivity", "feishu-cli notion airtable atlassian-rovo clickup dropbox gmail google-calendar google-drive granola linear monday-com outlook-calendar outlook-email sharepoint slack teams zoom"],
-    ["development", "开发工具", "Developer tools", "github simular-box build-ios-apps build-macos-apps build-web-apps circleci cloudflare coderabbit codex-security datadog expo lovable nvidia openai-developers plugin-eval sentry supabase superpowers temporal test-android-apps twilio-developer-kit vercel"],
-    ["creative", "设计与创作", "Design and media", "jianying douyin-cli runway gamma-api adobe canva chatcut creative-production figma game-studio higgsfield hyperframes magicpath product-design remotion"],
-    ["research", "数据与研究", "Data and research", "boltz-api-cli build-web-data-visualization consensus data-analytics life-science-research mixpanel-headless ngs-analysis posthog public-equity-investing zotero"],
+    ["productivity", "效率与协作", "Productivity", "feishu-cli notion tencent-docs todoist airtable atlassian-rovo clickup dropbox gmail google-calendar google-drive granola linear monday-com outlook-calendar outlook-email sharepoint slack teams zoom yuque box flomo kdocs tencent-meeting"],
+    ["development", "开发工具", "Developer tools", "github simular-box gitee microsoft-learn context7 temporal-docs build-ios-apps build-macos-apps build-web-apps circleci cloudflare coderabbit codex-security datadog expo lovable nvidia openai-developers plugin-eval sentry supabase superpowers temporal test-android-apps twilio-developer-kit vercel n8n neon"],
+    ["creative", "设计与创作", "Design and media", "jianying douyin-cli google-stitch runway gamma-api adobe canva chatcut creative-production figma game-studio higgsfield hyperframes magicpath product-design remotion kling elevenlabs drawio"],
+    ["research", "数据与研究", "Data and research", "amap boltz-api-cli build-web-data-visualization tavily exa consensus data-analytics life-science-research mixpanel-headless ngs-analysis posthog public-equity-investing zotero variflight baidu-search"],
     ["commerce", "商务与营销", "Commerce", "openai-ads-conversions shopify stripe"],
     ["other", "其他", "Other", ""],
 ] as const;
 const classification = new Map(groups.flatMap(g => g[3].split(" ").map(slug => [slug, g[0]] as const)));
-export function directory(local: boolean) {
-    const apps = local ? [...catalog.apps, ...localApps] : catalog.apps;
+export const queryEnabled = (c: Context) => c.req.query("mcp_query") === "1";
+function requiresQuery(app: {fields: readonly object[]}) {
+    return app.fields.some(field => "query_param" in field);
+}
+export const instanceEnabled = (c: Context) => c.req.query("mcp_instance") === "1";
+function requiresInstance(app: {fields: readonly {kind: string}[]}) {
+    return app.fields.some(field => field.kind === "n8n_url");
+}
+export function directory(local: boolean, query: boolean, instance: boolean) {
+    const apps = (local ? [...catalog.apps, ...localApps] : catalog.apps)
+        .filter(app => (query || !requiresQuery(app)) && (instance || !requiresInstance(app)));
     const connected = new Set(apps.map(a => a.plugin_source?.path));
     return {apps, packs: directoryPacks.filter(p => !connected.has(p.source.path))};
 }
 export const localEnabled = (c: Context) => c.req.query("local_mcp") === "1";
 const version = localApps.map(a => a.id + a.version).join(".") + "." + catalog.version + "." + plugins.revision.slice(0, 12) + "." + jianying.revision.slice(0, 12);
 const english: Record<string, string> = {
+    "yuque": "Search Yuque, read knowledge bases and create or update documents.",
+    "kling": "Generate images, video and audio with Kling AI in China. Check jobs and credits.",
+    "elevenlabs": "Generate speech and access your speech history.",
+    "n8n": "Search, inspect and run workflows on your n8n instance.",
+    "box": "Search Box content and manage cloud files and folders.",
+    "neon": "Inspect Postgres schemas, run SQL and manage Neon projects and branches.",
+    "drawio": "Create flowcharts and architecture diagrams, search shapes and look up formats.",
+    "variflight": "Look up flight status, airports and travel information.",
+    "flomo": "Search and capture notes and organize ideas by tag.",
+    "baidu-search": "Search the web with Baidu and review source links.",
+    "kdocs": "Search and edit personal KDocs documents, spreadsheets and databases.",
+    "tencent-meeting": "Schedule meetings, check participants and retrieve recordings, transcripts and minutes.",
+    "tencent-docs": "Search and read Tencent Docs, create documents, spreadsheets and presentations.",
+    "google-stitch": "Generate UI screens from text, edit designs and manage design systems.",
+    "gitee": "Search Gitee repositories, read code and manage issues and pull requests.",
+    "todoist": "Review daily tasks, add and complete tasks, and manage projects and due dates.",
+    "microsoft-learn": "Search Microsoft documentation, fetch full pages and find Azure and .NET code samples.",
+    "context7": "Look up documentation and code examples by library and version.",
+    "exa": "Search the web and retrieve page content with source links.",
+    "temporal-docs": "Look up Temporal documentation and examples for workflows, activities and timeouts.",
+    "tavily": "Search the web, extract page content, map links and crawl websites.",
+    amap: "Search places, look up addresses and plan routes with Amap.",
     jianying: "Find drafts, edit videos and subtitles, preview and export with Jianying Desktop.",
     notion: "Search, read, and edit pages in your Notion workspace.",
     github: "Explore repositories and manage issues and pull requests.",
@@ -33,12 +64,12 @@ const english: Record<string, string> = {
 };
 type Lang = "zh-CN" | "en";
 const lang = (c: Context): Lang => c.req.query("lang") === "en" ? "en" : "zh-CN";
-const byId = new Map(directory(true).apps.map(a => [a.id, a]));
+const byId = new Map(directory(true, true, true).apps.map(a => [a.id, a]));
 const sources = new Map(directoryPacks.map(p => [p.source.path,p]));
 
 export { classification, english, groups, headers, lang, version, type Lang };
-function index(language: Lang, nativeOnly: boolean, managedCli: boolean, local: boolean) {
-    const {apps, packs} = directory(local);
+function index(language: Lang, nativeOnly: boolean, managedCli: boolean, local: boolean, query: boolean, instance: boolean) {
+    const {apps, packs} = directory(local, query, instance);
     const native = apps.filter(app => managedCli || app.connection.transport !== "managed_cli").map(app => {
         const plugin = sources.get(app.plugin_source?.path ?? "");
         return {id:app.id, name:app.name, publisher:app.publisher, description:language === "en" ? english[app.id] ?? app.description : app.description,
@@ -51,7 +82,7 @@ function index(language: Lang, nativeOnly: boolean, managedCli: boolean, local: 
     const entries = [...native,...extra].map(p => ({...p, description:Array.from(p.description).slice(0,160).join(""),
         group:classification.get(p.id.replace(/^plugins\//,"")) ?? "other"}));
     const sections = groups.map(([id,zh,en]) => ({id,name:language === "en" ? en : zh,items:entries.filter(e=>e.group===id)})).filter(g=>g.items.length);
-    return {entries, sections, home:{version: local ? version + ".local" : version, categories:sections.map(g=>({id:g.id,name:g.name,total:g.items.length,items:g.items.slice(0,6)}))}};
+    return {entries, sections, home:{version: version + (local ? ".local" : "") + (query ? ".query" : "") + (instance ? ".instance" : ""), categories:sections.map(g=>({id:g.id,name:g.name,total:g.items.length,items:g.items.slice(0,6)}))}};
 }
 // Build only the language and client capability combinations actually requested.
 const indexes = new Map<string, ReturnType<typeof buildIndex>>();
@@ -60,16 +91,18 @@ function directoryIndex(c: Context) {
     const native = c.req.query("scope") === "native";
     const cli = c.req.query("managed_cli") === "1";
     const local = localEnabled(c);
-    const key = [language, native, cli, local].join("-");
+    const query = queryEnabled(c);
+    const instance = instanceEnabled(c);
+    const key = [language, native, cli, local, query, instance].join("-");
     let data = indexes.get(key);
     if (!data) {
-        data = buildIndex(language, native, cli, local);
+        data = buildIndex(language, native, cli, local, query, instance);
         indexes.set(key, data);
     }
     return {key, data};
 }
-function buildIndex(language: Lang, native: boolean, cli: boolean, local: boolean) {
-    const data = index(language, native, cli, local);
+function buildIndex(language: Lang, native: boolean, cli: boolean, local: boolean, query: boolean, instance: boolean) {
+    const data = index(language, native, cli, local, query, instance);
     const featured = new Set(data.home.categories.flatMap(g=>g.items.map(i=>i.id)));
     const legacyBody = JSON.stringify({...data.home,schema_version:1,apps:catalog.apps.filter(a=>featured.has(a.id) && a.connection.transport === "http")});
     const searchText = new Map(data.entries.map(e=>[e.id,(e.name+" "+e.description+" "+e.publisher).toLowerCase()]));
@@ -113,9 +146,31 @@ appsApi.get("/page", c => {
 });
 appsApi.get("/:id", async c => {
     const entry=byId.get(c.req.param("id"));
-    if (!entry || (entry.connection.transport === "local_mcp" && !localEnabled(c))) return c.json({error:"app_not_found"},404);
+    if (!entry || (requiresInstance(entry) && !instanceEnabled(c)) || (requiresQuery(entry) && !queryEnabled(c)) || (entry.connection.transport === "local_mcp" && !localEnabled(c))) return c.json({error:"app_not_found"},404);
     const language=lang(c);
     const englishNotices: Record<string,string> = {
+        "yuque": "Connect to the Yuque API with a personal token. Some skill workflows also require the local Yuque MCP server.",
+        "kling": "Authorize a mainland China Kling account in your browser. Generation and editing consume credits.",
+        "elevenlabs": "Authorize ElevenLabs in your browser. Speech generation consumes credits. SDK scripts require a separate API key.",
+        "n8n": "Enable instance-level MCP access. Verify the server domain before submitting your token. Running workflows can change external data.",
+        "box": "Use an OAuth access token authorized for Box MCP. Renew it when it expires. Your administrator may restrict access.",
+        "neon": "Authorize Neon in the browser. Check the project and branch before modifying data or schema.",
+        "drawio": "No sign-in required. Diagram content is sent to draw.io. Interactive editing depends on client support.",
+        "variflight": "Enable aviation data in VariFlight AI. Access and billing depend on your plan.",
+        "flomo": "Authorize flomo in your browser. Access depends on your account permissions.",
+        "baidu-search": "Enable Baidu Search in Qianfan and create an API key. Searches consume quota and may incur charges.",
+        "kdocs": "Use a personal WPS account token. Tools can change files, sharing and collaboration permissions.",
+        "tencent-meeting": "Get a personal token from Tencent Meeting. Verify the meeting and attendees before making changes.",
+        "tencent-docs": "Authorize read and write access in your browser. Available files and features depend on account permissions.",
+        "google-stitch": "Create an API key in Stitch settings. Design generation and edits use account credits.",
+        "gitee": "Use a Gitee personal access token with only the repository permissions you need.",
+        "todoist": "Sign in to Todoist in your browser to read and update tasks and projects.",
+        "microsoft-learn": "No sign-in required. Queries and documentation URLs are sent to Microsoft Learn.",
+        "context7": "Use a Context7 API key. Requests count against your account quota.",
+        "exa": "No sign-in required. Queries and URLs are sent to Exa. Anonymous use is rate limited.",
+        "temporal-docs": "No sign-in required. Queries and submitted feedback go to Temporal. This connection does not access your workflow instances.",
+        "tavily": "Queries and URLs are sent to Tavily and requests use account credits.",
+        amap:"Use a Web Service key from the Amap console. Requests consume your quota.",
         jianying:"Requires Windows x64 or macOS and Node.js 18.17.0+. Some features consume Jianying credits.",
         notion:"Authorize your workspace in the browser. Notion determines permissions, billing, and quotas.",
         github:"Connect with a personal access token. Its permissions and organization policies determine the available resources.",

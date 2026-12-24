@@ -1,0 +1,14 @@
+{
+  "get_user_meetings": "List my meetings",
+  "get_meeting": "Get meeting details",
+  "search_meetings": "Search meetings",
+  "schedule_meeting": "Schedule meeting",
+  "update_meeting": "Update meeting",
+  "cancel_meeting": "Cancel meeting",
+  "get_meeting_participants": "List participants",
+  "get_meeting_invitees": "List invitees",
+  "get_records_list": "List recordings",
+  "get_smart_minutes": "Get smart minutes",
+  "get_transcripts_details": "Get transcript details",
+  "search_transcripts": "Search transcripts"
+}

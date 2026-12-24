@@ -1,0 +1,7 @@
+{
+  "memo_create": "Create note",
+  "memo_search": "Search notes",
+  "memo_update": "Update note",
+  "memo_batch_get": "Read multiple notes",
+  "memo_recommended": "Find related notes"
+}

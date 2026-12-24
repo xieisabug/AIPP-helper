@@ -1,0 +1,20 @@
+{
+  "list_projects": "查看项目列表",
+  "get_project": "查看项目详情",
+  "create_project": "新建项目",
+  "update_project": "修改项目",
+  "delete_project": "删除项目",
+  "list_screens": "查看项目页面",
+  "get_screen": "读取界面设计",
+  "update_screen": "更新界面设计",
+  "download_file": "下载项目文件",
+  "generate_screen_from_text": "根据文字生成界面",
+  "edit_screens": "修改界面",
+  "generate_variants": "生成设计变体",
+  "upload_design_md": "上传设计文档",
+  "create_design_system": "创建设计系统",
+  "create_design_system_from_design_md": "从设计文档创建设计系统",
+  "update_design_system": "更新设计系统",
+  "list_design_systems": "查看设计系统列表",
+  "apply_design_system": "将设计系统应用到页面"
+}

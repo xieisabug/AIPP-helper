@@ -2,6 +2,25 @@
 
 本期覆盖 #290–293 的连接核心。用户明确暂不做账号级权限矩阵，复用助手服务器授权、工具开关及已有执行审核。Skill Server 为独立仓库 `AIPP-helper`，客户端不维护第二份外部应用列表。
 
+## 远程 MCP 查询参数凭据
+
+桌面端在 `/api/apps`、`/api/apps/page`、`/api/apps/:id` 和 `/api/v2` 首页及分页请求中声明 `mcp_query=1`。helper 按字段是否含 `query_param` 过滤整个条目。未声明能力时，搜索和首页不包含该应用，直取详情返回 404。目录版本和 ETag 区分能力组合，翻页时版本不一致返回 409。
+
+以[高德地图 MCP](https://lbs.amap.com/api/mcp-server/gettingstarted) 的连接字段为例，目录只发布以下声明。
+
+```json
+{
+  "connection": { "transport": "http", "auth": "fields", "url": "https://mcp.amap.com/mcp" },
+  "fields": [
+    { "key": "api_key", "label": "高德 Key", "kind": "password", "required": true, "secret": true, "query_param": "key" }
+  ]
+}
+```
+
+每个查询字段必须是秘密文本或密码字段，不允许默认值、请求头或前缀。参数名在条目内唯一，仅支持英文字母、数字和 `-._~`。端点必须是无用户信息、查询串和片段的公共 HTTPS 地址。普通配置只保存公共地址、字段定义、非秘密配置和凭据引用。参数名和值一起保存在加密连接凭据中，按连接身份及精确端点解析。
+
+验证连接、发现工具、调用和会话维护均由 Rust 在发送前编码参数。工具参数只进入 MCP 消息体。客户端不跟随重定向，在交给 MCP 库前清理响应中的原值及 URL 编码值。服务返回 HTTP 401 或 403 时提示重新填写凭据。服务商能读取请求地址，上架前需确认其日志处理方式。
+
 ## 数据来源与接口
 
 - `GET /api/apps` 返回 `{schema_version:1, version, apps:[...]}`；`GET /api/apps/:id` 返回 `{schema_version:1, app:{...}}` 单项详情。
@@ -95,3 +114,24 @@ Gamma · API Key 覆盖 [官方 REST 索引](https://developers.gamma.app/llms.t
 剪映使用 [官方指南](https://jianying.com/jianying-pc-mcp.md) 提供的 @capcut/jianying-mcp。已验证版本 0.8.116 的 Windows x64 工具发现。旧版能力包 plugins/jianying 仍按官方指南用 npx 启动 latest。新版可选安装同包内的 jianying-create，不自动创建第二个连接。配套 Skill 原始 ZIP 的 SHA-256 为 7cc83570ab0bddc57e4daa9faa030208e6210faa443d67edbf0692f4e47777a0。剪映草稿验证为用户主动发起的 list_projects 查询，可能唤起剪映客户端。
 
 发布前运行 `node --test tests/*.test.mjs` 和 `npm run build`，同时验证新旧客户端各自只显示一个条目。保持旧能力包的独立来源与下载地址可用。
+
+## 应用与现有技能库的关联
+
+原生应用通过 `skill_ids` 引用 `/api/skills` 中的库 ID。用户可在应用详情查看并选择安装。v2 的原生卡片显示关联库数量。带来源的能力包沿用包内技能计数和安装机制。
+
+| 应用 | 技能库 | 接入方式 |
+| --- | --- | --- |
+| Google Stitch | stitch-design-md | 沿用原 API Key 连接 |
+| Microsoft Learn | microsoft-docs | 沿用免登录连接 |
+| 语雀 | yuque-skills | 个人令牌绑定 X-Auth-Token，调用[语雀 API](https://github.com/yuque/yuque-mcp-server/blob/main/src/services/yuque-client.ts)。支持 10 项文档与知识库操作，不能替代所有本地 MCP 功能 |
+| 可灵 AI（中国区） | kling-ai-cn | [中国区 MCP](https://github.com/klingai-tech/claude-plugin-cn)，浏览器授权 |
+| ElevenLabs | elevenlabs-audio | [托管 MCP](https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp)。以公开的 /oauth/elevenlabs.json 作为 OAuth 客户端标识，使用固定本机回调和 PKCE。修改回调须同步更新元数据。SDK 脚本另配密钥 |
+| n8n | n8n-workflows | [实例级 MCP](https://docs.n8n.io/advanced-ai/accessing-n8n-mcp-server/)，地址和令牌由用户提供 |
+| Box | box-tools | [Box MCP](https://developer.box.com/guides/box-mcp/setup) 的 OAuth 访问令牌，需手动续期。与 Simular Box 分开 |
+| Neon | neon-postgres | [Neon MCP](https://neon.com/docs/ai/neon-mcp-server)，浏览器授权 |
+
+n8n 仅对声明 `mcp_instance=1` 的客户端提供。目录中的 `instance.invalid` 是保留占位域名。桌面端根据必填的 `n8n_url` 校验实例 HTTPS 地址，在创建凭据和保存连接前绑定实际目标。实例地址和令牌都不经 helper。高德沿用独立的 `mcp_query=1`。两个开关分别影响 v1/v2 首页、列表版本和详情可见性。
+
+其他应用使用服务商 MCP。draw.io 免登录，[flomo](https://help.flomoapp.com/advance/mcp/) 使用浏览器授权，[飞常准](https://ai.variflight.com/docs/aviation) 使用 X-API-Key，[百度搜索](https://cloud.baidu.com/doc/qianfan/s/nmweljpt3) 与[个人金山文档](https://bbs.wps.cn/topic/85760) 使用 Bearer，[腾讯会议](https://meeting.tencent.com/support/topic/2233/index.html) 使用 X-Tencent-Meeting-Token 和 X-Skill-Version。工具摘要只对已知工具名提供翻译，客户端连接后从服务端获取实际工具列表。能获取列表不代表账号授权成功。
+
+语雀回归数据在 `tests/fixtures/yuque-cases.json`，按 Gamma 的 AIPP_HTTP_APP_CONTRACT 流程校验请求路径、参数、正文和错误脱敏。发布前检查旧客户端看不到 n8n 和高德，支持对应标记的客户端能查到各自的详情。对照完整目录检查所有关联库 ID、图标和 ElevenLabs 公开元数据。

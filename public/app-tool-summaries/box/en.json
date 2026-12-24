@@ -1,0 +1,10 @@
+{
+  "search_files_keyword": "Search files by keyword",
+  "get_file_content": "Read file content",
+  "get_file_details": "Get file details",
+  "get_folder_details": "Get folder details",
+  "create_folder": "Create folder",
+  "copy_file": "Copy file",
+  "move_file": "Move file",
+  "get_file_preview": "Preview file"
+}

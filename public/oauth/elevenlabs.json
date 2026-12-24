@@ -1,0 +1,16 @@
+{
+  "client_id": "https://aipp-helper.xiejingyang.com/oauth/elevenlabs.json",
+  "client_name": "AIPP",
+  "client_uri": "https://aipp-helper.xiejingyang.com/",
+  "redirect_uris": [
+    "http://127.0.0.1:43871/oauth/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none"
+}

@@ -1,0 +1,14 @@
+{
+  "search_space_file": "搜索空间内的文档",
+  "query_space_node": "查看空间目录",
+  "get_content": "读取文档正文",
+  "create_smartcanvas_by_markdown": "用 Markdown 创建智能文档",
+  "create_excel_by_markdown": "创建在线表格",
+  "create_slide_by_markdown": "创建演示文稿",
+  "batch_update_sheet_range": "批量更新表格区域",
+  "create_mind_by_markdown": "创建思维导图",
+  "create_flowchart_by_mermaid": "从流程图代码创建图表",
+  "create_word_by_markdown": "创建文字文档",
+  "create_space_node": "新建空间节点",
+  "delete_space_node": "删除空间节点"
+}

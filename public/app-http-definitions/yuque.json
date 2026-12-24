@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "key_url": "https://www.yuque.com/settings/tokens",
+  "probe": "yuque_get_user",
+  "tools": [
+    {
+      "name": "yuque_get_user",
+      "description": "查看当前语雀用户，获取登录名。",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "method": "GET",
+      "path": "/user"
+    },
+    {
+      "name": "yuque_search",
+      "description": "按关键词搜索语雀内容。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "搜索关键词。"
+          },
+          "type": {
+            "type": "string",
+            "description": "检索类型，如 doc。"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "q"
+        ]
+      },
+      "method": "GET",
+      "path": "/search",
+      "query": [
+        "q",
+        "type",
+        "page"
+      ]
+    },
+    {
+      "name": "yuque_list_books",
+      "description": "列出指定语雀用户名下的知识库。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "login": {
+            "type": "string",
+            "description": "用户登录名。"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "login"
+        ]
+      },
+      "method": "GET",
+      "path": "/users/{login}/repos",
+      "query": [
+        "offset",
+        "limit"
+      ]
+    },
+    {
+      "name": "yuque_get_book",
+      "description": "查看语雀知识库详情。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "repo_id": {
+            "type": "string",
+            "description": "知识库数字 ID，以字符串传入。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "repo_id"
+        ]
+      },
+      "method": "GET",
+      "path": "/repos/{repo_id}"
+    },
+    {
+      "name": "yuque_get_toc",
+      "description": "获取知识库目录。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "repo_id": {
+            "type": "string",
+            "description": "知识库数字 ID，以字符串传入。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "repo_id"
+        ]
+      },
+      "method": "GET",
+      "path": "/repos/{repo_id}/toc"
+    },
+    {
+      "name": "yuque_list_docs",
+      "description": "分页列出语雀知识库中的文档。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "repo_id": {
+            "type": "string",
+            "description": "知识库数字 ID，以字符串传入。"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "repo_id"
+        ]
+      },
+      "method": "GET",
+      "path": "/repos/{repo_id}/docs",
+      "query": [
+        "offset",
+        "limit"
+      ]
+    },
+    {
+      "name": "yuque_get_doc",
+      "description": "读取语雀文档正文。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "repo_id": {
+            "type": "string",
+            "description": "知识库数字 ID，以字符串传入。"
+          },
+          "doc_id": {
+            "type": "string",
+            "description": "文档数字 ID，以字符串传入。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "repo_id",
+          "doc_id"
+        ]
+      },
+      "method": "GET",
+      "path": "/repos/{repo_id}/docs/{doc_id}"
+    },
+    {
+      "name": "yuque_list_doc_versions",
+      "description": "列出语雀文档历史版本。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "description": "文档数字 ID，以字符串传入。"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "doc_id"
+        ]
+      },
+      "method": "GET",
+      "path": "/doc_versions",
+      "query": [
+        "doc_id"
+      ]
+    },
+    {
+      "name": "yuque_create_doc",
+      "description": "在指定语雀知识库创建 Markdown 文档。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "repo_id": {
+            "type": "string",
+            "description": "知识库数字 ID，以字符串传入。"
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "文档标题。"
+              },
+              "body": {
+                "type": "string",
+                "description": "完整 Markdown 正文。"
+              },
+              "format": {
+                "type": "string",
+                "enum": [
+                  "markdown"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "title",
+              "format",
+              "body"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "repo_id",
+          "body"
+        ]
+      },
+      "method": "POST",
+      "path": "/repos/{repo_id}/docs",
+      "body": "json"
+    },
+    {
+      "name": "yuque_update_doc",
+      "description": "替换语雀文档全文，先核对当前正文和目标文档 ID。",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "repo_id": {
+            "type": "string",
+            "description": "知识库数字 ID，以字符串传入。"
+          },
+          "doc_id": {
+            "type": "string",
+            "description": "文档数字 ID，以字符串传入。"
+          },
+          "body": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "文档标题。"
+              },
+              "body": {
+                "type": "string",
+                "description": "完整 Markdown 正文。"
+              },
+              "format": {
+                "type": "string",
+                "enum": [
+                  "markdown"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "format",
+              "body"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "repo_id",
+          "doc_id",
+          "body"
+        ]
+      },
+      "method": "PUT",
+      "path": "/repos/{repo_id}/docs/{doc_id}",
+      "body": "json"
+    }
+  ]
+}

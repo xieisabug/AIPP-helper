@@ -1,0 +1,12 @@
+{
+  "yuque_get_user": "查看当前用户",
+  "yuque_search": "搜索知识库内容",
+  "yuque_list_books": "列出知识库",
+  "yuque_get_book": "查看知识库信息",
+  "yuque_get_toc": "读取目录",
+  "yuque_list_docs": "列出文档",
+  "yuque_get_doc": "阅读文档",
+  "yuque_list_doc_versions": "查看文档历史",
+  "yuque_create_doc": "创建文档",
+  "yuque_update_doc": "替换文档正文"
+}

@@ -4,8 +4,7 @@ const google = "https://docs.cloud.google.com/gemini/platform/";
 const day = 86_400_000;
 const key = "https://aipp-helper.xiejingyang.com/api/models/vertex/v1";
 
-// Keep the Google checks independent of project IDs and credentials. Express
-// is a separate compatibility list, not every Gemini model in a project.
+// Keep the Google checks independent of project IDs and credentials.
 async function page(path: string) {
     const response = await fetch(google + path + "?hl=en", { signal: AbortSignal.timeout(6000) });
     if (!response.ok) throw new Error(`Google ${path} HTTP ${response.status}`);
@@ -35,16 +34,14 @@ function retiredModels(html: string, now: number) {
 }
 
 async function googleModels(now: number) {
-    const [locations, claude, express, versions] = await Promise.all([
+    const [locations, claude, versions] = await Promise.all([
         page("resources/locations"), page("models/partner-models/claude/use-claude"),
-        page("models/start/express-mode"), page("models/model-versions"),
+        page("models/model-versions"),
     ]);
-    const table = express.match(/<h2\b[^>]*id="models"[^>]*>[\s\S]*?<table\b[^>]*>([\s\S]*?)<\/table>/i)?.[1] ?? "";
     const gemini = /<code\b[^>]*>\(?(gemini-[a-z0-9.-]+)\)?<\/code>/gi;
     return {
         gemini: ids(locations, gemini, "locations"),
         claude: ids(claude, /\buse\s+<code\b[^>]*>(claude-[a-z0-9.-]+)<\/code>/gi, "Claude"),
-        express: ids(table, gemini, "Express"),
         retired: retiredModels(versions, now),
     };
 }
@@ -65,7 +62,7 @@ export async function refreshVertex(rows: Record<string, CatalogModel>) {
             || !(official.gemini.has(code) || official.claude.has(code))) continue;
         const input = model.modalities.input ?? [];
         models.push({
-            code, name: model.name?.trim() || code, express: official.express.has(code),
+            code, name: model.name?.trim() || code, express: isApiKeyCandidate(code),
             vision_support: input.includes("image"), audio_support: input.includes("audio"),
             video_support: input.includes("video"),
         });
@@ -80,9 +77,18 @@ export async function refreshVertex(rows: Record<string, CatalogModel>) {
     return data;
 }
 
+// AIPP 1.10.1 requires this flag to list API Key candidates. It does not verify access.
+function isApiKeyCandidate(code: string) {
+    return code.startsWith("gemini-");
+}
+
 export async function getVertex(refresh: () => Promise<unknown>) {
     const cached = await caches.default.match(key);
     const data = await cached?.json<Awaited<ReturnType<typeof refreshVertex>>>();
+    // Normalize pre-deployment flags on both cache hits and stale fallback.
+    if (data) {
+        for (const model of data.models) model.express = isApiKeyCandidate(model.code);
+    }
     if (data && Date.now() - data.updated_at < day) return Response.json(data);
     try {
         return Response.json(await refresh());

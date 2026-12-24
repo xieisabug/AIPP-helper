@@ -1,0 +1,14 @@
+{
+  "list_files": "列出文件",
+  "search_files": "搜索文件",
+  "search_folders": "搜索文件夹",
+  "get_file_info": "查看文件详情",
+  "get_file_link": "获取文件链接",
+  "create_file_with_content": "创建并写入文件",
+  "create_folder": "新建文件夹",
+  "copy_file": "复制文件",
+  "sheet.get_range_data": "读取单元格区域",
+  "dbsheet.records_search": "搜索多维表记录",
+  "dbsheet.create_records": "添加多维表记录",
+  "create_document_comment": "添加文档评论"
+}

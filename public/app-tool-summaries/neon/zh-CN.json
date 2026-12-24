@@ -1,0 +1,12 @@
+{
+  "list_projects": "查看项目列表",
+  "describe_project": "查看项目详情",
+  "create_branch": "创建数据库分支",
+  "describe_branch": "查看分支详情",
+  "get_database_tables": "列出数据表",
+  "describe_table_schema": "查看表结构",
+  "run_sql": "执行SQL",
+  "run_sql_transaction": "执行事务",
+  "explain_sql_statement": "查看查询计划",
+  "list_slow_queries": "查找慢查询"
+}

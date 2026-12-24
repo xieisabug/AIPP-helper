@@ -1,0 +1,14 @@
+{
+  "search_space_file": "Search workspace files",
+  "query_space_node": "Inspect workspace folders",
+  "get_content": "Read document content",
+  "create_smartcanvas_by_markdown": "Create a smart document from Markdown",
+  "create_excel_by_markdown": "Create a spreadsheet",
+  "create_slide_by_markdown": "Create a presentation",
+  "batch_update_sheet_range": "Update spreadsheet ranges",
+  "create_mind_by_markdown": "Create a mind map",
+  "create_flowchart_by_mermaid": "Create a flowchart from Mermaid",
+  "create_word_by_markdown": "Create a text document",
+  "create_space_node": "Create a workspace item",
+  "delete_space_node": "Delete a workspace item"
+}

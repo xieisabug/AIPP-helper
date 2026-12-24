@@ -1,0 +1,9 @@
+{
+  "find-tasks": "查找待办任务",
+  "find-tasks-by-date": "按日期查询任务",
+  "add-tasks": "创建任务",
+  "update-tasks": "修改任务",
+  "complete-tasks": "完成任务",
+  "find-projects": "查找项目",
+  "add-projects": "创建项目"
+}

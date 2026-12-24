@@ -1,0 +1,10 @@
+{
+  "search_files_keyword": "按关键词搜索文件",
+  "get_file_content": "读取文件内容",
+  "get_file_details": "查看文件详情",
+  "get_folder_details": "查看文件夹详情",
+  "create_folder": "创建文件夹",
+  "copy_file": "复制文件",
+  "move_file": "移动文件",
+  "get_file_preview": "预览文件"
+}

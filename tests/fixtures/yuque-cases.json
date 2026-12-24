@@ -1,0 +1,13 @@
+[
+  {"tool": "yuque_get_user", "args": {}, "wire": "GET /user", "reply": {"data": {"id": 42}}},
+  {"tool": "yuque_search", "args": {"q": "release notes", "type": "doc", "page": 1}, "wire": "GET /search?q=release+notes&type=doc&page=1", "reply": {"data": {"id": 42}}},
+  {"tool": "yuque_list_books", "args": {"login": "demo", "limit": 10}, "wire": "GET /users/demo/repos?limit=10", "reply": {"data": {"id": 42}}},
+  {"tool": "yuque_get_book", "args": {"repo_id": "12"}, "wire": "GET /repos/12", "reply": {"data": {"id": 42}}},
+  {"tool": "yuque_get_toc", "args": {"repo_id": "12"}, "wire": "GET /repos/12/toc", "reply": {"data": {"id": 42}}},
+  {"tool": "yuque_list_docs", "args": {"repo_id": "12", "offset": 1, "limit": 2}, "wire": "GET /repos/12/docs?offset=1&limit=2", "reply": {"data": {"id": 42}}},
+  {"tool": "yuque_get_doc", "args": {"repo_id": "12", "doc_id": "34"}, "wire": "GET /repos/12/docs/34", "reply": {"data": {"id": 42}}},
+  {"tool": "yuque_list_doc_versions", "args": {"doc_id": "34"}, "wire": "GET /doc_versions?doc_id=34", "reply": {"data": {"id": 42}}},
+  {"tool": "yuque_create_doc", "args": {"repo_id": "12", "body": {"title": "示例", "format": "markdown", "body": "文本"}}, "wire": "POST /repos/12/docs", "reply": {"data": {"id": 42}}},
+  {"tool": "yuque_update_doc", "args": {"repo_id": "12", "doc_id": "34", "body": {"format": "markdown", "body": "内容"}}, "wire": "PUT /repos/12/docs/34", "reply": {"data": {"id": 42}}},
+  {"tool": "yuque_get_user", "args": {}, "wire": "GET /user", "reply": {"message": "bad mock-secret"}, "status": 401}
+]

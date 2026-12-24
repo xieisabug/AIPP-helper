@@ -1,0 +1,14 @@
+{
+  "get_user_meetings": "列出我的会议",
+  "get_meeting": "查看会议详情",
+  "search_meetings": "搜索会议",
+  "schedule_meeting": "预约会议",
+  "update_meeting": "修改会议",
+  "cancel_meeting": "取消会议",
+  "get_meeting_participants": "查询参会人",
+  "get_meeting_invitees": "查看受邀人",
+  "get_records_list": "查看录制列表",
+  "get_smart_minutes": "获取智能纪要",
+  "get_transcripts_details": "查看转写详情",
+  "search_transcripts": "搜索转写内容"
+}

@@ -133,5 +133,99 @@
   "taste-skill": {
     "taste-copywriting": "撰写和精简网站及界面文案",
     "taste-skill": "设计、搭建或评审网页和数据看板，包含排版、图形与布局指导"
+  },
+  "humanizer": {
+    "humanizer": "识别模板化表达，按原文语气改写并复核含义"
+  },
+  "yuque-skills": {
+    "smart-search": "从知识库检索原文，给出带出处的回答",
+    "knowledge-capture": "将讨论、决策和排障过程整理成文档",
+    "changes-digest": "按已发布的版本汇总文档改动",
+    "ymd-syntax": "编写语雀 Markdown 表格、提示块和卡片",
+    "kb-health": "检查过期文档和目录遗漏",
+    "notes-inbox": "记录小记并按主题归纳"
+  },
+  "kling-ai-cn": {
+    "kling-ai": "按创作目标选择工作流程并核对素材",
+    "kling-ai-generate-image": "编写绘图提示词，准备生图和改图参数",
+    "kling-ai-generate-video": "设计分镜、运镜和视频生成参数",
+    "kling-ai-generate-audio": "设计旁白、音效和音乐的生成方案"
+  },
+  "baidu-ai-map": {
+    "baidu-ai-map": "搜索周边地点、查询天气、转换地址和规划路线"
+  },
+  "handoff": {
+    "handoff": "提炼继续任务所需的背景，生成交接文件"
+  },
+  "stitch-design-md": {
+    "design-md": "分析现有页面，归纳设计系统并编写 DESIGN.md"
+  },
+  "elevenlabs-audio": {
+    "text-to-speech": "将脚本合成为语音旁白",
+    "speech-to-text": "将录音转成带时间信息的文字",
+    "dubbing": "把音视频对白翻译并配音",
+    "sound-effects": "根据文字描述生成环境声和音效"
+  },
+  "volcengine-mediakit": {
+    "byted-mediakit-shared": "检查运行环境、选择处理方式并查询任务状态",
+    "byted-mediakit-video": "分析视频、提取字幕和检测画质",
+    "byted-mediakit-audio": "定位语音片段、转换音频格式和分离人声",
+    "byted-mediakit-image": "分析和处理图片",
+    "byted-mediakit-editing": "剪辑、拼接视频并添加转场"
+  },
+  "notion-cli": {
+    "notion-cli": "用 ntn 调用 Notion API 并管理文件和 Workers"
+  },
+  "box-tools": {
+    "box-cli": "用 Box 命令行工具查询和批量管理文件",
+    "box-mcp": "配置 Box MCP，检查授权和可用工具"
+  },
+  "metabase-learning": {
+    "metabase-learning": "按学习进度讲解数据分析和仪表盘制作"
+  },
+  "n8n-workflows": {
+    "n8n-agents-official": "配置 AI 助手和工具调用",
+    "n8n-ai-nodes-official": "选择并配置 AI 节点",
+    "n8n-binary-and-data-official": "处理二进制文件和数据结构",
+    "n8n-code-nodes-official": "在代码节点中转换数据",
+    "n8n-credentials-and-security-official": "管理凭据和访问范围",
+    "n8n-data-tables-official": "设计数据表并处理增删改查",
+    "n8n-debugging-official": "根据执行记录排查错误",
+    "n8n-error-handling-official": "配置失败分支和错误通知",
+    "n8n-expressions-official": "编写表达式并引用上游数据",
+    "n8n-extending-mcp-official": "把工作流开放为 MCP 工具",
+    "n8n-loops-official": "设置循环、分批处理和退出条件",
+    "n8n-node-configuration-official": "核对节点参数和连接关系",
+    "n8n-subworkflows-official": "拆分并调用子工作流",
+    "n8n-workflow-lifecycle-official": "规划、测试和发布工作流",
+    "using-n8n-skills-official": "按任务选择 n8n 技能和工具"
+  },
+  "gh-fix-ci": {
+    "gh-fix-ci": "定位 GitHub Actions 的失败步骤和相关日志"
+  },
+  "karpathy-guidelines": {
+    "karpathy-guidelines": "先核对需求，再实施和验证范围明确的代码改动"
+  },
+  "microsoft-docs": {
+    "microsoft-docs": "搜索并阅读微软技术文档，核对接口和适用版本"
+  },
+  "mongodb-atlas-design": {
+    "mongodb-schema-design": "根据读写场景选择内嵌文档或关联集合",
+    "mongodb-query-optimizer": "分析查询计划，优化索引和查询条件"
+  },
+  "firebase-basics": {
+    "firebase-basics": "准备 Firebase CLI 并初始化项目",
+    "firebase-auth-basics": "为应用配置登录和身份认证",
+    "firebase-firestore": "设计 Firestore 数据结构、索引和访问规则"
+  },
+  "neon-postgres": {
+    "neon": "选择 Neon 服务和接入方式",
+    "neon-postgres": "管理 Postgres 分支、连接和数据库结构"
+  },
+  "postman-api-discovery": {
+    "api-discovery": "在 Postman 中查找接口、依赖关系和负责人"
+  },
+  "azure-diagnostics": {
+    "azure-diagnostics": "结合资源健康状态、指标和日志排查 Azure 运行问题"
   }
 }

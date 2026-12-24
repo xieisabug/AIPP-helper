@@ -1,0 +1,20 @@
+{
+  "list_projects": "List projects",
+  "get_project": "Get project details",
+  "create_project": "Create a project",
+  "update_project": "Update a project",
+  "delete_project": "Delete a project",
+  "list_screens": "List screens",
+  "get_screen": "Get screen details",
+  "update_screen": "Update a screen",
+  "download_file": "Download a project file",
+  "generate_screen_from_text": "Generate a screen from text",
+  "edit_screens": "Edit screens",
+  "generate_variants": "Generate design variants",
+  "upload_design_md": "Upload a design document",
+  "create_design_system": "Create a design system",
+  "create_design_system_from_design_md": "Create a design system from a document",
+  "update_design_system": "Update a design system",
+  "list_design_systems": "List design systems",
+  "apply_design_system": "Apply a design system"
+}

@@ -1,0 +1,7 @@
+{
+  "memo_create": "新建笔记",
+  "memo_search": "搜索笔记",
+  "memo_update": "修改笔记",
+  "memo_batch_get": "批量读取笔记",
+  "memo_recommended": "查找相关笔记"
+}

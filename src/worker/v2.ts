@@ -1,9 +1,9 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import translations from "./data/plugin-descriptions.zh-CN.json";
 import skillContents from "./data/skill-contents.json";
 import store from "./data/store.json";
 import { skills } from "./data/skills";
-import { classification, directory, directoryPacks, localEnabled, english, groups, headers, lang, version as directoryVersion, type Lang } from "./apps";
+import { classification, directory, directoryPacks, localEnabled, queryEnabled, instanceEnabled, english, groups, headers, lang, version as directoryVersion, type Lang } from "./apps";
 
 /**
  * v2 directory for the client's capabilities page: native apps, agent-plugin packs and official
@@ -65,8 +65,8 @@ function finish(draft: Draft, tab: Tab, fallbackDate: string | null = null): Car
         featured_rank: rank[tab].get(draft.id) ?? null, published_at: publishedAt[draft.id] ?? fallbackDate};
 }
 
-function build(language: Lang, local: boolean): Card[] {
-    const entries = directory(local);
+function build(language: Lang, local: boolean, query: boolean, instance: boolean): Card[] {
+    const entries = directory(local, query, instance);
     const apps = entries.apps.map(app => {
         const plugin = sources.get(app.plugin_source?.path ?? "");
         return finish({id: app.id, kind: "app", name: app.name, publisher: app.publisher,
@@ -137,29 +137,40 @@ function home(language: Lang, byId: Map<string, Card>, lists: Lists) {
     return {schema_version: 2, version, featured, topics, rankings, tabs};
 }
 
-// Immutable release data: index and serialize both languages once per Worker isolate.
-const indexes = new Map((["zh-CN", "en"] as Lang[]).flatMap(language => [false,true].map(local => {
-    const all = build(language, local);
+function buildIndex(language: Lang, local: boolean, query: boolean, instance: boolean) {
+    const all = build(language, local, query, instance);
     const byId = new Map(all.map(card => [card.id, card]));
     const lists = Object.fromEntries(TABS.map(tab => {
         const items = all.filter(card => card.tab === tab);
         return [tab, {recommended: order(items, "recommended"), newest: order(items, "newest")}];
     })) as Lists;
     const searchText = new Map(all.map(card => [card.id, `${card.name} ${card.description} ${card.publisher}`.toLowerCase()]));
-    return [language + local, {lists, searchText, body: JSON.stringify({...home(language, byId, lists), version: local ? version + ".local" : version})}] as const;
-})));
+    const requestedVersion = version + (local ? ".local" : "") + (query ? ".query" : "") + (instance ? ".instance" : "");
+    return {lists, searchText, requestedVersion, body: JSON.stringify({...home(language, byId, lists), version: requestedVersion})};
+}
+const indexes = new Map<string, ReturnType<typeof buildIndex>>();
+function index(c: Context) {
+    const language = lang(c), local = localEnabled(c), query = queryEnabled(c), instance = instanceEnabled(c);
+    const key = [language, local, query, instance].join("-");
+    let data = indexes.get(key);
+    if (!data) {
+        data = buildIndex(language, local, query, instance);
+        indexes.set(key, data);
+    }
+    return {key, data};
+}
 const categoryIds = new Set(groups.map(g => g[0] as string));
 
 export const v2Api = new Hono<{Bindings: {ASSETS: Fetcher}}>();
 v2Api.get("/home", c => {
-    const key = lang(c) + localEnabled(c);
+    const {key, data} = index(c);
     if (headers(c, `${version}:home:${key}`)) return c.body(null, 304);
     c.header("Content-Type", "application/json; charset=utf-8");
-    return c.body(indexes.get(key)!.body);
+    return c.body(data.body);
 });
 for (const tab of TABS) v2Api.get("/" + tab, c => {
-    const data = indexes.get(lang(c) + localEnabled(c))!;
-    const requestedVersion = localEnabled(c) ? version + ".local" : version;
+    const {data} = index(c);
+    const {requestedVersion} = data;
     const sort = (c.req.query("sort") ?? "recommended") as Sort;
     const category = c.req.query("category") ?? "", q = (c.req.query("q") ?? "").trim().toLowerCase();
     const offset = Number(c.req.query("cursor") ?? 0);

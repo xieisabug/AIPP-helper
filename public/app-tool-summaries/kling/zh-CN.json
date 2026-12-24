@@ -1,0 +1,10 @@
+{
+  "query_membership_and_credits": "查询会员和额度",
+  "text_to_image": "文字生成图片",
+  "image_to_image": "参考图片生成",
+  "text_to_video": "文字生成视频",
+  "image_to_video": "图片生成视频",
+  "video_edit": "编辑视频",
+  "text_to_audio": "文字生成音频",
+  "query_tasks": "查看生成任务"
+}

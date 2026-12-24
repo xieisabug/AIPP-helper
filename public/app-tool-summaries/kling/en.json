@@ -1,0 +1,10 @@
+{
+  "query_membership_and_credits": "Check membership and credits",
+  "text_to_image": "Generate image from text",
+  "image_to_image": "Generate image from reference",
+  "text_to_video": "Generate video from text",
+  "image_to_video": "Animate image",
+  "video_edit": "Edit video",
+  "text_to_audio": "Generate audio from text",
+  "query_tasks": "Check generation status"
+}

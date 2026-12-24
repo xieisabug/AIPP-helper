@@ -1,0 +1,12 @@
+{
+  "yuque_get_user": "Get current user",
+  "yuque_search": "Search Yuque",
+  "yuque_list_books": "List knowledge bases",
+  "yuque_get_book": "Get knowledge base details",
+  "yuque_get_toc": "Read table of contents",
+  "yuque_list_docs": "List documents",
+  "yuque_get_doc": "Read document",
+  "yuque_list_doc_versions": "List document versions",
+  "yuque_create_doc": "Create document",
+  "yuque_update_doc": "Replace document content"
+}

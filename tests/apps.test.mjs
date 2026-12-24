@@ -75,7 +75,21 @@ test('existing Skills and plugin catalog endpoints remain available', async () =
 test('application manifests contain no secret defaults or executable hooks', async () => {
     const catalog = JSON.parse(await readFile('src/worker/data/apps.json', 'utf8'));
     for (const app of catalog.apps) {
-        assert.equal(new URL(app.connection.url).protocol, 'https:');
+        const endpoint = new URL(app.connection.url);
+        assert.equal(endpoint.protocol, 'https:');
+        assert.equal(endpoint.username + endpoint.password, '');
+        assert.doesNotMatch(app.connection.url, /[?#]/);
+        const params = new Set();
+        for (const field of app.fields) {
+            if (!('query_param' in field)) continue;
+            assert.equal(app.connection.transport, 'http');
+            assert.equal(app.connection.auth, 'fields');
+            assert.ok(field.secret && !field.prefix && field.header == null);
+            assert.ok(['text', 'password'].includes(field.kind));
+            assert.match(field.query_param, /^[A-Za-z0-9._~-]+$/);
+            assert.ok(!params.has(field.query_param));
+            params.add(field.query_param);
+        }
         assert.ok(['http', 'http_api', 'managed_cli'].includes(app.connection.transport));
         assert.equal(app.connection.command, undefined);
         assert.ok(app.platforms.length);
@@ -103,7 +117,7 @@ test('home previews are bounded and pages cover the directory exactly once', asy
         assert.deepEqual(all.slice(0,6),group.items);
         for(const item of all){assert.ok(!ids.has(item.id));ids.add(item.id);}
     }
-    assert.equal(ids.size,66);
+    assert.equal(ids.size,86);
     const search=await (await worker.request(base+'/page?q=zotero')).json();
     assert.ok(search.items.some(e=>e.name.toLowerCase()==='zotero'));
     assert.equal((await worker.request(base+'/page?version=stale')).status,409);
@@ -276,4 +290,183 @@ test('local MCP clients receive one pinned Jianying app and a separate companion
     assert.match(spec.version, /^\d+\.\d+\.\d+$/);
     assert.match(spec.integrity, /^sha512-[a-zA-Z0-9+/]{86}==$/);
     assert.deepEqual(spec.targets, ['windows-x86_64','macos-x86_64','macos-aarch64']);
+});
+
+test('query credentials require explicit support on both directories and direct detail', async () => {
+    const base = 'https://helper.example/api';
+    const get = path => worker.request(base + path, {}, env);
+    for (const local of ['0', '1']) {
+        const flags = '?local_mcp=' + local;
+        for (const [home, page] of [['/apps', '/apps/page'], ['/v2/home', '/v2/apps']]) {
+            const oldHome = await get(home + flags);
+            const newHome = await get(home + flags + '&mcp_query=1');
+            assert.notEqual(oldHome.headers.get('etag'), newHome.headers.get('etag'));
+            const old = await oldHome.json(), current = await newHome.json();
+            assert.ok(!JSON.stringify(old).includes('高德地图'));
+            assert.notEqual(old.version, current.version);
+            const search = page + flags + '&q=amap';
+            assert.deepEqual((await (await get(search)).json()).items, []);
+            const results = await (await get(search + '&mcp_query=1&version=' + current.version)).json();
+            assert.deepEqual(results.items.map(item => item.id), ['amap']);
+            assert.equal((await get(search + '&version=' + current.version)).status, 409);
+        }
+    }
+    assert.equal((await get('/apps/amap')).status, 404);
+    assert.equal((await get('/apps/amap?local_mcp=1&mcp_query=0')).status, 404);
+    const {app} = await (await get('/apps/amap?mcp_query=1')).json();
+    assert.deepEqual(app.connection, {transport:'http', url:'https://mcp.amap.com/mcp', auth:'fields'});
+    assert.equal(app.fields[0].query_param, 'key');
+    assert.equal(app.fields[0].header, undefined);
+    assert.ok(app.fields[0].secret && app.fields[0].required);
+});
+
+test('new remote applications expose the right connection, icon and localized tool names', async () => {
+    const recipes = [
+        ['tencent-docs', 'productivity', 'https://docs.qq.com/openapi/mcp', ['docs:read', 'docs:write']],
+        ['google-stitch', 'creative', 'https://stitch.googleapis.com/mcp', 'X-Goog-Api-Key'],
+        ['gitee', 'development', 'https://api.gitee.com/mcp', 'Authorization'],
+        ['todoist', 'productivity', 'https://ai.todoist.net/mcp', ['data:read_write']],
+        ['microsoft-learn', 'development', 'https://learn.microsoft.com/api/mcp', null],
+        ['context7', 'development', 'https://mcp.context7.com/mcp', 'Authorization'],
+        ['exa', 'research', 'https://mcp.exa.ai/mcp', null],
+        ['temporal-docs', 'development', 'https://docs.temporal.io/api/mcp', null],
+        ['tavily', 'research', 'https://mcp.tavily.com/mcp/', 'Authorization'],
+    ];
+    const base = 'https://helper.example/api';
+    const get = async path => (await worker.request(base + path, {}, env)).json();
+    for (const [id, category, url, auth] of recipes) {
+        const { app } = await get('/apps/' + id);
+        const { items } = await get('/v2/apps?local_mcp=1&category=' + category + '&q=' + encodeURIComponent(app.name));
+        assert.equal(items.filter(item => item.id === id).length, 1, id);
+        assert.equal(app.connection.transport, 'http');
+        assert.equal(app.connection.url, url);
+        if (typeof auth === 'string') {
+            assert.equal(app.connection.auth, 'fields');
+            assert.equal(app.fields.length, 1);
+            const [field] = app.fields;
+            assert.ok(field.secret && field.required && field.kind === 'password');
+            assert.equal(field.header, auth);
+            assert.equal(field.prefix ?? '', auth === 'Authorization' ? 'Bearer ' : '');
+        } else {
+            assert.equal(app.connection.auth, auth ? 'oauth' : 'none');
+            assert.deepEqual(app.fields, []);
+            if (auth) assert.deepEqual(app.connection.scopes, auth);
+        }
+        assert.equal(app.icon, 'https://aipp-helper.xiejingyang.com/agent-plugin-icons/' + id + '.png');
+        const icon = await readFile('public' + new URL(app.icon).pathname);
+        assert.equal(icon.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+        const english = (await get('/apps/' + id + '?lang=en')).app;
+        assert.notEqual(english.description, app.description);
+        assert.ok(Object.keys(app.tool_summaries).length > 0);
+        assert.deepEqual(Object.keys(english.tool_summaries), Object.keys(app.tool_summaries));
+    }
+});
+
+test('skill cards resolve to pinned repositories and only the intended Grill Me pair', async () => {
+    const all = await (await worker.request('https://helper.example/api/skills')).json();
+    for (const [id, repo] of Object.entries({
+        'obsidian-skills': 'obsidianmd/obsidian-skills',
+        'weread-skills': 'Tencent/WeChatReading',
+        'grill-me': 'mattpocock/skills',
+        'marketing-skills': 'coreyhaines31/marketingskills',
+    })) {
+        const skill = all.find(s => s.id === id);
+        assert.equal(skill.source.repo, repo);
+        assert.match(skill.source.ref, /^[0-9a-f]{40}$/);
+        const result = await worker.request('https://helper.example/api/v2/skills?q=' + encodeURIComponent(skill.name));
+        assert.equal((await result.json()).items.filter(card => card.id === id && card.category !== 'other').length, 1);
+    }
+    assert.deepEqual(all.find(s => s.id === 'grill-me').dirs, ['grill-me', 'grilling'].map(to => ({
+        from: 'skills/productivity/' + to, to,
+    })));
+    assert.deepEqual(all.find(s => s.id === 'weread-skills').dirs, [{ from: 'skills', to: 'weread-skills' }]);
+});
+
+test('native store apps link existing skill libraries without duplicating them', async () => {
+    const base = 'https://helper.example/api';
+    const pairs = {
+        'google-stitch': 'stitch-design-md', 'microsoft-learn': 'microsoft-docs',
+        yuque: 'yuque-skills', kling: 'kling-ai-cn', elevenlabs: 'elevenlabs-audio',
+        n8n: 'n8n-workflows', box: 'box-tools', neon: 'neon-postgres',
+    };
+    const skills = await (await worker.request(base + '/skills')).json();
+    for (const [id, library] of Object.entries(pairs)) {
+        const {app} = await (await worker.request(base + '/apps/' + id + '?mcp_instance=1', {}, env)).json();
+        assert.deepEqual(app.skill_ids, [library]);
+        assert.equal(skills.filter(s => s.id === library).length, 1);
+        assert.ok(!app.plugin_source);
+    }
+    const simular = await (await worker.request(base + '/apps/simular-box', {}, env)).json();
+    assert.ok(!simular.app.skill_ids.includes('box-tools'));
+});
+
+test('instance URLs require explicit support in both indexes, pagination and detail', async () => {
+    const get = path => worker.request('https://helper.example/api/' + path, {}, env);
+    for (const path of ['apps/page', 'v2/apps']) {
+        const query = path + '?mcp_query=1&local_mcp=1&q=n8n';
+        const old = await (await get(query)).json();
+        assert.equal(old.items.length, 0);
+        const page = await (await get(query + '&mcp_instance=1')).json();
+        assert.deepEqual(page.items.map(item => item.id), ['n8n']);
+        assert.notEqual(page.version, old.version);
+        assert.equal((await get(query + '&version=' + page.version)).status, 409);
+        assert.equal((await get(query + '&mcp_instance=1&version=' + old.version)).status, 409);
+    }
+    assert.equal((await get('apps/n8n?mcp_query=1')).status, 404);
+    const {app} = await (await get('apps/n8n?mcp_instance=1')).json();
+    const [url, token] = app.fields;
+    assert.ok(url.required && url.kind === 'n8n_url' && !url.header && !url.default);
+    assert.ok(token.secret && token.required && token.header === 'Authorization');
+    assert.equal(token.prefix, 'Bearer ');
+});
+
+test('application credentials, OAuth metadata, local icons and HTTP tool contracts', async () => {
+    const urls = {
+        kling: 'https://klingai.com/mcp/plugin',
+        elevenlabs: 'https://api.elevenlabs.io/v1/mcp',
+        box: 'https://mcp.box.com',
+        neon: 'https://mcp.neon.tech/mcp',
+        yuque: 'https://www.yuque.com/api/v2',
+        drawio: 'https://mcp.draw.io/mcp',
+        variflight: 'https://ai.variflight.com/servers/aviation/mcp',
+        flomo: 'https://flomoapp.com/mcp',
+        'baidu-search': 'https://qianfan.baidubce.com/v2/ai_search/mcp',
+        kdocs: 'https://mcp-center.wps.cn/skill_hub/mcp',
+        'tencent-meeting': 'https://mcp.meeting.tencent.com/mcp/wemeet-open/v1',
+    };
+    const headers = {box: 'Authorization', yuque: 'X-Auth-Token', variflight: 'X-API-Key',
+        'baidu-search': 'Authorization', kdocs: 'Authorization', 'tencent-meeting': 'X-Tencent-Meeting-Token'};
+    for (const [id, url] of Object.entries(urls)) {
+        const entry = async lang => (await (await worker.request('https://helper.example/api/apps/' + id + '?lang=' + lang, {}, env)).json()).app;
+        const app = await entry('zh-CN'), en = await entry('en');
+        assert.equal(app.connection.url, url);
+        assert.notEqual(app.description, en.description);
+        assert.notEqual(app.notice, en.notice);
+        assert.deepEqual(Object.keys(app.tool_summaries), Object.keys(en.tool_summaries));
+        assert.ok((await readFile('public' + new URL(app.icon).pathname)).length > 128);
+        if (headers[id]) {
+            const field = app.fields.find(f => f.secret);
+            assert.equal(field.header, headers[id]);
+            assert.equal(field.prefix ?? '', headers[id] === 'Authorization' ? 'Bearer ' : '');
+            assert.equal(app.connection.auth, 'fields');
+        } else {
+            assert.equal(app.connection.auth, id === 'drawio' ? 'none' : 'oauth');
+            assert.deepEqual(app.fields, []);
+        }
+        if (id === 'elevenlabs') {
+            const client = JSON.parse(await readFile('public' + new URL(app.connection.client_id).pathname, 'utf8'));
+            assert.equal(client.client_id, app.connection.client_id);
+            assert.deepEqual(client.redirect_uris, [app.connection.oauth_redirect_uri]);
+            assert.equal(client.token_endpoint_auth_method, 'none');
+        }
+        if (id === 'yuque') {
+            const api = app.connection.http_api;
+            assert.equal(api.probe, 'yuque_get_user');
+            assert.equal(api.tools.find(t => t.name === api.probe).path, '/user');
+            const cases = JSON.parse(await readFile('tests/fixtures/yuque-cases.json', 'utf8'));
+            assert.deepEqual(new Set(api.tools.map(t => t.name)), new Set(cases.map(c => c.tool)));
+            assert.deepEqual(Object.keys(app.tool_summaries), api.tools.map(t => t.name));
+        }
+        if (id === 'tencent-meeting') assert.ok(app.fields.some(f => f.header === 'X-Skill-Version' && f.default));
+    }
 });

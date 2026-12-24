@@ -1,0 +1,7 @@
+{
+  "searchFlightsByDepArr": "按起降地查询航班",
+  "searchFlightsByNumber": "查询指定航班动态",
+  "getFlightTransferInfo": "查询中转航班",
+  "searchFlightItineraries": "比较航班行程",
+  "getFlightPriceByCities": "查询城市间票价"
+}

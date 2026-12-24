@@ -152,7 +152,8 @@ test('editorial config only references published items', async () => {
     for (const entry of [...store.featured, ...store.topics]) for (const ref of entry.icons) assert.ok(tabOf.has(ref), ref);
     for (const topic of store.topics) assert.ok(categories.has(topic.target.category));
     for (const tab of ['apps', 'skills']) for (const id of store.rank[tab]) assert.equal(tabOf.get(id), tab, id);
-    for (const [id, date] of Object.entries(store.published_at)) { assert.ok(tabOf.has(id), id); assert.match(date, /^\d{4}-\d{2}-\d{2}$/); }
+    const published = new Set([...tabOf.keys(), ...(await collect('apps', '&local_mcp=1&mcp_query=1&mcp_instance=1')).map(card => card.id)]);
+    for (const [id, date] of Object.entries(store.published_at)) { assert.ok(published.has(id), id); assert.match(date, /^\d{4}-\d{2}-\d{2}$/); }
     const official = (await (await worker.request('https://helper.example/api/skills')).json()).map(s => s.id);
     assert.deepEqual(Object.keys(store.skills).sort(), [...official].sort());
     for (const meta of Object.values(store.skills)) assert.ok(categories.has(meta.category));
@@ -226,4 +227,20 @@ test('every discoverable item has a local brand asset and official skills have u
     }
     const home = await get('/home');
     for (const slide of home.featured) assert.deepEqual(slide.icons, []);
+});
+
+test('skill details list exactly the directories installed by explicit GitHub recipes', async () => {
+    const catalog = await (await worker.request('https://helper.example/api/skills')).json();
+    const cards = new Map((await collect('skills')).map(card => [card.id, card]));
+    const targets = new Set();
+    for (const skill of catalog) {
+        if (!skill.dirs?.length || skill.source.type !== 'github') continue;
+        const card = cards.get(skill.id);
+        assert.match(skill.source.ref, /^[a-f0-9]{40}$/, skill.id);
+        assert.deepEqual(Object.keys(card.skill_contents).sort(), skill.dirs.map(d => d.to).sort(), skill.id);
+        for (const dir of skill.dirs) {
+            assert.ok(!targets.has(dir.to), dir.to);
+            targets.add(dir.to);
+        }
+    }
 });

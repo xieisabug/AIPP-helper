@@ -1,0 +1,7 @@
+{
+  "searchFlightsByDepArr": "Search by airport pair",
+  "searchFlightsByNumber": "Check flight status",
+  "getFlightTransferInfo": "Find connecting flights",
+  "searchFlightItineraries": "Compare itineraries",
+  "getFlightPriceByCities": "Find fares by city pair"
+}

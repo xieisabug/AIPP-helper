@@ -1,0 +1,7 @@
+{
+  "search_workflows": "查找工作流",
+  "get_workflow_details": "查看工作流详情",
+  "execute_workflow": "执行工作流",
+  "get_workflow_execution": "查看执行结果",
+  "get_workflow_history": "查看工作流历史"
+}

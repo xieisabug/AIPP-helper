@@ -1,0 +1,9 @@
+{
+  "find-tasks": "Find tasks",
+  "find-tasks-by-date": "Find tasks by date",
+  "add-tasks": "Add tasks",
+  "update-tasks": "Update tasks",
+  "complete-tasks": "Complete tasks",
+  "find-projects": "Find projects",
+  "add-projects": "Add projects"
+}

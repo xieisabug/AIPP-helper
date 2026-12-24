@@ -1,0 +1,14 @@
+{
+  "list_files": "List files",
+  "search_files": "Search files",
+  "search_folders": "Search folders",
+  "get_file_info": "Get file details",
+  "get_file_link": "Get file link",
+  "create_file_with_content": "Create file with content",
+  "create_folder": "Create folder",
+  "copy_file": "Copy file",
+  "sheet.get_range_data": "Read spreadsheet range",
+  "dbsheet.records_search": "Search database records",
+  "dbsheet.create_records": "Create database records",
+  "create_document_comment": "Add document comment"
+}

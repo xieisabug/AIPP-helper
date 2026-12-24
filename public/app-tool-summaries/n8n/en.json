@@ -1,0 +1,7 @@
+{
+  "search_workflows": "Search workflows",
+  "get_workflow_details": "Get workflow details",
+  "execute_workflow": "Run workflow",
+  "get_workflow_execution": "Inspect execution",
+  "get_workflow_history": "Get workflow history"
+}

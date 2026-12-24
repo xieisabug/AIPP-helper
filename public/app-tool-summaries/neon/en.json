@@ -1,0 +1,12 @@
+{
+  "list_projects": "List projects",
+  "describe_project": "Describe project",
+  "create_branch": "Create branch",
+  "describe_branch": "Describe branch",
+  "get_database_tables": "List tables",
+  "describe_table_schema": "Describe table schema",
+  "run_sql": "Run SQL",
+  "run_sql_transaction": "Run SQL transaction",
+  "explain_sql_statement": "Explain SQL statement",
+  "list_slow_queries": "List slow queries"
+}
