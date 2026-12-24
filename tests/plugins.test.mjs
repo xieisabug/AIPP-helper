@@ -44,6 +44,16 @@ test('plugins appear once the client meets minAippVersion', async () => {
     assert.ok((await list(undefined, '?aippVersion=1.6.2')).some((p) => p.code === 'office-preview-plugin'));
 });
 
+test('Christmas theme requires the input decoration and send event introduced in AIPP 1.11', async () => {
+    const code = 'crayon-christmas-theme-plugin';
+    assert.equal(versionOf(await forVersion('1.10.2'), code), undefined);
+    const theme = (await forVersion('1.11.0')).find(plugin => plugin.code === code);
+    assert.equal(theme.version, '1.0.0');
+    assert.equal(theme.minAippVersion, '1.11.0');
+    assert.ok(theme.source.url.includes('/plugin-crayon-christmas-theme-plugin-v1.0.0/'));
+    assert.equal(theme.previewImages.length, 1);
+});
+
 test('each client sees every plugin at most once', async () => {
     for (const version of ['1.2.0', '1.4.0', '1.6.4', '99.0.0']) {
         const codes = (await forVersion(version)).map((p) => p.code);

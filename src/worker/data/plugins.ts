@@ -206,6 +206,20 @@ const officePreviewPlugin = makePlugin({
     previewImages: ["https://aipp-helper.xiejingyang.com/plugin-previews/office-preview-plugin-0.2.0-1.webp"],
 });
 
+const crayonChristmasPlugin = makePlugin({
+    code: "crayon-christmas-theme-plugin",
+    name: "蜡笔圣诞",
+    description: "奶油色画纸与手绘丝带圣诞树。雪落在树上，积满后滑落，发送消息时吹散输入框上的雪。适用于浅色模式。",
+    pluginTypes: ["themeType", "interfaceType"],
+    permissions: [],
+    tags: ["official", "theme", "interface"],
+    minAippVersion: "1.11.0",
+    version: "1.0.0",
+    releaseTag: "plugin-crayon-christmas-theme-plugin-v1.0.0",
+    sha256: "sha256:1a2bcc096ded368553962c50026359fa9a062e8a3adba0a0ea55e9f1b690bb98",
+    previewImages: ["https://aipp-helper.xiejingyang.com/plugin-previews/crayon-christmas-theme-plugin-1.0.0-1.webp"],
+});
+
 /**
  * Every published release. A code may appear more than once; `pluginsForClient` serves each
  * client the newest release it can run. `official-plugins.json` is the CI output of the latest
@@ -215,4 +229,5 @@ export const plugins: Plugin[] = [
     ...legacyPlugins,
     ...(officialRelease as Plugin[]),
     officePreviewPlugin,
+    crayonChristmasPlugin,
 ];
