@@ -209,15 +209,15 @@ const officePreviewPlugin = makePlugin({
 const crayonChristmasPlugin = makePlugin({
     code: "crayon-christmas-theme-plugin",
     name: "蜡笔圣诞",
-    description: "奶油画纸与冬夜黑卡纸双模式手绘丝带圣诞树，搭配蜡笔画笔质感的输入框与发送按钮。雪落在树上，积满后滑落，发送消息时吹散输入框上的雪。支持浅色与深色模式。",
+    description: "奶油画纸与冬夜黑卡纸双模式手绘丝带圣诞树，全界面手绘蜡笔边框、进度条、输入框与发送按钮，雪落在树上积满后滑落，发送消息时吹散积雪。支持浅色与深色模式。",
     pluginTypes: ["themeType", "interfaceType"],
     permissions: [],
     tags: ["official", "theme", "interface"],
     minAippVersion: "1.11.0",
-    version: "1.2.0",
-    releaseTag: "plugin-crayon-christmas-theme-plugin-v1.2.0",
-    sha256: "sha256:25488155825a8b7188aa192f67c42ba92aca0af5022a9fbb184d810b3d3c1f7b",
-    previewImages: ["https://aipp-helper.xiejingyang.com/plugin-previews/crayon-christmas-theme-plugin-1.2.0-1.webp"],
+    version: "1.3.0",
+    releaseTag: "plugin-crayon-christmas-theme-plugin-v1.3.0",
+    sha256: "sha256:204f15e3a63b6138189fb2d247b8d73a8177f9c8b584f34d1234727617ea68d4",
+    previewImages: ["https://aipp-helper.xiejingyang.com/plugin-previews/crayon-christmas-theme-plugin-1.3.0-1.webp"],
 });
 
 /**
