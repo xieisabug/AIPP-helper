@@ -214,10 +214,10 @@ const crayonChristmasPlugin = makePlugin({
     permissions: [],
     tags: ["official", "theme", "interface"],
     minAippVersion: "1.11.0",
-    version: "1.3.0",
-    releaseTag: "plugin-crayon-christmas-theme-plugin-v1.3.0",
-    sha256: "sha256:204f15e3a63b6138189fb2d247b8d73a8177f9c8b584f34d1234727617ea68d4",
-    previewImages: ["https://aipp-helper.xiejingyang.com/plugin-previews/crayon-christmas-theme-plugin-1.3.0-1.webp"],
+    version: "1.3.1",
+    releaseTag: "plugin-crayon-christmas-theme-plugin-v1.3.1",
+    sha256: "sha256:67ef2e127eea853adf8c775b7cb67fd865dd2927d9ff1662cf63e26168fcc5db",
+    previewImages: ["https://aipp-helper.xiejingyang.com/plugin-previews/crayon-christmas-theme-plugin-1.3.1-1.webp"],
 });
 
 /**
