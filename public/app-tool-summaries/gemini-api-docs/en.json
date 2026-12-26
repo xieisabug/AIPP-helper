@@ -1,0 +1,4 @@
+{
+  "gemini_search_docs": "Search official Gemini API and SDK documentation",
+  "gemini_get_doc": "Read a full documentation page by chunk_id"
+}

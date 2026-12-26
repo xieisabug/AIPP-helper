@@ -1,0 +1,4 @@
+{
+  "gemini_search_docs": "搜索 Gemini API 和 SDK 的官方文档",
+  "gemini_get_doc": "按 chunk_id 读取完整文档"
+}

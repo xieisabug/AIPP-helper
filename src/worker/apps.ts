@@ -9,9 +9,9 @@ export const directoryPacks = [...plugins.entries, ...jianying.entries];
 
 const groups = [
     ["productivity", "效率与协作", "Productivity", "feishu-cli notion tencent-docs todoist airtable atlassian-rovo clickup dropbox gmail google-calendar google-drive granola linear monday-com outlook-calendar outlook-email sharepoint slack teams zoom yuque box flomo kdocs tencent-meeting"],
-    ["development", "开发工具", "Developer tools", "github simular-box gitee microsoft-learn context7 temporal-docs build-ios-apps build-macos-apps build-web-apps circleci cloudflare coderabbit codex-security datadog expo lovable nvidia openai-developers plugin-eval sentry supabase superpowers temporal test-android-apps twilio-developer-kit vercel n8n neon"],
+    ["development", "开发工具", "Developer tools", "github simular-box gitee microsoft-learn context7 temporal-docs build-ios-apps build-macos-apps build-web-apps circleci cloudflare coderabbit codex-security datadog expo lovable nvidia openai-developers plugin-eval sentry supabase superpowers temporal test-android-apps twilio-developer-kit vercel n8n neon gemini-api-docs google-developer-knowledge"],
     ["creative", "设计与创作", "Design and media", "jianying douyin-cli google-stitch runway gamma-api adobe canva chatcut creative-production figma game-studio higgsfield hyperframes magicpath product-design remotion kling elevenlabs drawio"],
-    ["research", "数据与研究", "Data and research", "amap boltz-api-cli build-web-data-visualization tavily exa consensus data-analytics life-science-research mixpanel-headless ngs-analysis posthog public-equity-investing zotero variflight baidu-search"],
+    ["research", "数据与研究", "Data and research", "amap boltz-api-cli build-web-data-visualization tavily exa consensus data-analytics life-science-research mixpanel-headless ngs-analysis posthog public-equity-investing zotero variflight baidu-search perplexity tencent-map"],
     ["commerce", "商务与营销", "Commerce", "openai-ads-conversions shopify stripe"],
     ["other", "其他", "Other", ""],
 ] as const;
@@ -61,6 +61,10 @@ const english: Record<string, string> = {
     "simular-box": "Give your AI a cloud Linux desktop to use Chrome and desktop apps, run commands, and work with files.",
     "gamma-api": "Generate images, PPTX and PDF files and manage your Gamma workspace with your own API key.",
     runway: "Generate images and videos with Runway in your conversation.",
+    "gemini-api-docs": "Search current Gemini API and SDK documentation, including models, parameters and code examples.",
+    "google-developer-knowledge": "Search and read official Google Cloud, Android, Firebase and Flutter developer documentation.",
+    perplexity: "Search the web, run research and review sources with Perplexity.",
+    "tencent-map": "Search places, geocode addresses, plan routes and check weather with Tencent Map.",
 };
 type Lang = "zh-CN" | "en";
 const lang = (c: Context): Lang => c.req.query("lang") === "en" ? "en" : "zh-CN";
@@ -176,7 +180,11 @@ appsApi.get("/:id", async c => {
         github:"Connect with a personal access token. Its permissions and organization policies determine the available resources.",
         "simular-box": "Sign in to Simular in your browser. Watch or take over at box.simular.ai/box. Model calls use account credits. After 14 consecutive days asleep, the computer, files and saves are deleted.",
         "gamma-api": "Generating and editing consume workspace credits. Deleting a Gamma requires workspace admin access.",
-        runway:"Sign in to Runway in your browser. Generations, retries and regenerations consume credits."
+        runway:"Sign in to Runway in your browser. Generations, retries and regenerations consume credits.",
+        "gemini-api-docs":"No sign-in required. Queries are sent to the public Gemini API documentation service, which rate limits anonymous use. This connection reads docs only and does not call Gemini models.",
+        "google-developer-knowledge":"No sign-in required. Searches and document requests are sent to Google and anonymous use is rate limited. answer_query requires a Google Cloud project and credentials.",
+        perplexity:"Connect with a Perplexity API key. Queries consume API credits and are billed by usage; a Perplexity subscription does not include API credits.",
+        "tencent-map":"Use a Tencent Location Service key with the WebServiceAPI permission enabled. Requests consume the key quota."
     };
     const localCli = entry.connection.transport === "managed_cli" && c.req.query("cli_local") === "1";
     const cliArgs = entry.connection.transport === "managed_cli" && c.req.query("cli_args") === "1";

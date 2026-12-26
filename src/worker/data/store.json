@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-26.1",
+  "revision": "2026-12-26.2",
   "featured": [
     {
       "type": "skill",
@@ -59,6 +59,10 @@
     "skills": ["aipp-skills", "plugins/superpowers", "anthropics-skills", "vercel-labs-skills-find-skills", "remotion-dev-skills", "plugins/product-design"]
   },
   "published_at": {
+    "gemini-api-docs": "2026-12-26",
+    "google-developer-knowledge": "2026-12-26",
+    "perplexity": "2026-12-26",
+    "tencent-map": "2026-12-26",
     "amap": "2026-12-23",
     "yuque": "2026-12-23",
     "kling": "2026-12-23",
@@ -99,6 +103,15 @@
     "plugins/lovable": "lovable.svg"
   },
   "skills": {
+    "gemini-api-skills": {"category": "development", "publisher": "Google Gemini", "icon": "gemini-api-docs.png", "examples": ["用 Gemini API 写一段支持图片输入和结构化输出的 Python 示例，并核对当前模型名。", "把现有的 generateContent 调用迁移到 Gemini API 当前推荐写法。"]},
+    "google-developer-docs": {"category": "development", "publisher": "Google", "icon": "google-developer-knowledge.png", "examples": ["查一下 Cloud Run 挂载 Filestore 的 gcloud 命令和 IAM 权限要求。", "搜索 Android exported activity 的官方说明并给出引用。"]},
+    "emil-design-eng": {"category": "development", "publisher": "Emil Kowalski", "icon": "emil-design-eng.png", "examples": ["审查这个下拉菜单的弹出方向和关闭动画，给出改进建议。", "给按钮加上按压和悬停反馈，说明缓动和时长选择。"]},
+    "animation-performance": {"category": "development", "publisher": "Emil Kowalski", "icon": "animation-performance.png", "examples": ["这个列表滚动时动画掉帧，帮我定位原因并给出优化方案。", "检查这段动画用了哪些属性，判断是否只触发合成。"]},
+    "domain-modeling": {"category": "development", "publisher": "Matt Pocock", "icon": "domain-modeling.png", "examples": ["梳理项目里 status 和 run 两个概念的边界，写进 GLOSSARY。", "把这个架构决定整理成一条 ADR。"]},
+    "research-visuals": {"category": "creative", "publisher": "Google Gemini", "icon": "research-visuals.svg", "examples": ["把这 5 个数据点做成带坐标轴和单位标注的 SVG 图表。", "为这份研究报告生成 2 张示意图，保持文字和标签可核对。"]},
+    "gemini-frontend-design": {"category": "creative", "publisher": "Google Gemini", "icon": "gemini-frontend-design.svg", "examples": ["为这个产品设计一个落地页首屏，给出布局、配色和排版方案。", "重新设计这个仪表盘界面，让信息层级更清楚。"]},
+    "shadcn": {"category": "development", "publisher": "shadcn", "icon": "shadcn.png", "examples": ["给这个 React 项目初始化 shadcn/ui 并添加一个登录表单。", "检查项目里的 shadcn 组件用法，修一下对话框的样式问题。"]},
+    "open-code-review-delegate": {"category": "development", "publisher": "Alibaba", "icon": "open-code-review-delegate.png", "examples": ["用委派模式审查当前分支的改动，列出缺陷和影响范围。", "对比 main 和当前分支，生成一份代码审查报告。"]},
     "transitions-dev": {"category": "creative", "publisher": "Jakubantalik", "icon": "transitions-dev.png", "examples": ["给这个下拉菜单加上从触发按钮展开的过渡，并保留 prefers-reduced-motion 降级。", "检查项目里写死的过渡时长，替换成统一的动效变量。"]},
     "cinetic-studio": {"category": "creative", "publisher": "Leonxlnx", "icon": "cinetic-studio.png", "examples": ["为这个新功能做一支 20 秒的发布短片，交付成片、配乐说明和可修改的源码。", "检查这段导出视频的节奏和字幕，标出需要修改的时间点。"]},
     "agent-sprite-forge": {"category": "creative", "publisher": "0x0funky", "icon": "agent-sprite-forge.svg", "examples": ["把这个角色设定做成可用的像素待机、行走和攻击动画，导出 Godot 可用的序列帧。", "根据这段地形描述生成一张俯视角地图，带碰撞区域和可预览的 HTML 页面。"]},

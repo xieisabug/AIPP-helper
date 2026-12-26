@@ -1,4 +1,36 @@
 {
+  "gemini-api-skills": {
+    "gemini-api-dev": "开发调用 Gemini API 的代码，覆盖文本、多模态、图像、视频、语音与结构化输出",
+    "gemini-api-cli": "用 Gemini CLI 命令行调用 Gemini 模型与工具",
+    "gemini-embeddings-rag": "构建 Gemini Embeddings 与文件检索 RAG",
+    "gemini-live-api-dev": "开发 Gemini Live 实时语音与视频接口",
+    "gemini-omni-flash-api": "使用 Gemini Omni Flash 生成视频和音频素材",
+    "genie-4-live-world": "接入 Genie 4 实时交互世界生成"
+  },
+  "google-developer-docs": {
+    "retrieving-developer-knowledge": "搜索并读取 Google 官方开发者文档，给出带引用的技术解答"
+  },
+  "emil-design-eng": {
+    "emil-design-eng": "打磨界面交互细节，包括按压反馈、弹层、提示与过渡"
+  },
+  "animation-performance": {
+    "animation-performance": "定位并修复网页动画掉帧与卡顿，选择合成友好的动画属性"
+  },
+  "domain-modeling": {
+    "domain-modeling": "维护项目术语表与架构决策记录，澄清领域模型边界"
+  },
+  "research-visuals": {
+    "research-visuals": "为研究报告生成精确的 HTML/SVG 图表、示意图和地图"
+  },
+  "gemini-frontend-design": {
+    "gemini-frontend-design": "设计并实现有明确视觉风格的网站和 Web 应用"
+  },
+  "shadcn": {
+    "shadcn": "使用 shadcn CLI 添加、调试和组合 UI 组件，维护设计系统"
+  },
+  "open-code-review-delegate": {
+    "open-code-review-delegate": "用 ocr CLI 选定审查范围，由宿主模型审阅改动并解释影响"
+  },
   "aipp-skills": {
     "building-aipp-artifacts": "制作并发布可交互的 Artifact、图表和小工具",
     "developing-aipp-plugins": "开发、安装与调试 AIPP 插件",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-23.3",
+  "version": "2026-12-26.1",
   "apps": [
     {
       "id": "tencent-docs",
@@ -60,7 +60,9 @@
           "help": "在 Stitch 的 Settings → API Keys 中创建。"
         }
       ],
-      "skill_ids": ["stitch-design-md"]
+      "skill_ids": [
+        "stitch-design-md"
+      ]
     },
     {
       "id": "gitee",
@@ -143,7 +145,9 @@
         "auth": "none"
       },
       "fields": [],
-      "skill_ids": ["microsoft-docs"]
+      "skill_ids": [
+        "microsoft-docs"
+      ]
     },
     {
       "id": "context7",
@@ -223,7 +227,11 @@
       "description": "搜索地点、查询地址和规划出行路线。",
       "notice": "使用高德开放平台的 Web 服务 Key。调用会消耗该 Key 的配额。",
       "homepage": "https://lbs.amap.com/api/mcp-server/gettingstarted",
-      "platforms": ["windows", "macos", "linux"],
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "connection": {
         "transport": "http",
         "url": "https://mcp.amap.com/mcp",
@@ -402,12 +410,18 @@
       "category": "创意工具",
       "homepage": "https://mcp.runwayml.com/",
       "notice": "通过浏览器登录 Runway。生成图片或视频会消耗当前 Runway 账号的积分，重试和重新生成也会单独计费。",
-      "platforms": ["windows", "macos", "linux"],
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "connection": {
         "transport": "http",
         "url": "https://mcp.runwayml.com/mcp",
         "auth": "oauth",
-        "scopes": ["api:read_write"]
+        "scopes": [
+          "api:read_write"
+        ]
       },
       "fields": [],
       "skill_ids": []
@@ -422,16 +436,27 @@
       "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/388ca3dba9866edd98fab9dd300ab5be8b3478b8fc7ba4b72620af3a65229873.png",
       "homepage": "https://box.simular.ai/",
       "notice": "连接时在浏览器登录 Simular。可在 box.simular.ai/box 查看或接管桌面。模型调用消耗账号积分，电脑连续休眠 14 天后会连同文件和存档一起删除。",
-      "platforms": ["windows", "macos", "linux"],
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
       "connection": {
         "transport": "http",
         "url": "https://mcp.box.simular.ai/mcp",
         "auth": "oauth",
-        "scopes": ["boxes", "connect"]
+        "scopes": [
+          "boxes",
+          "connect"
+        ]
       },
       "fields": [],
       "skill_ids": [],
-      "plugin_source": {"repo": "simular-ai/box-plugin", "git_ref": "main", "path": "openai"}
+      "plugin_source": {
+        "repo": "simular-ai/box-plugin",
+        "git_ref": "main",
+        "path": "openai"
+      }
     },
     {
       "id": "feishu-cli",
@@ -868,6 +893,123 @@
           "header": "X-Skill-Version",
           "default": "v1.0.1",
           "required": true
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "gemini-api-docs",
+      "version": "1",
+      "name": "Gemini API 文档",
+      "publisher": "Google Gemini",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/gemini-api-docs.png",
+      "description": "查询 Gemini API 与 SDK 的官方文档，包括模型、参数和代码示例。",
+      "notice": "无需登录即可查询公开文档，匿名访问有频率限制。此连接只查文档，不调用 Gemini 模型；实际调用 API 需另行配置密钥与配额。",
+      "homepage": "https://aistudio.google.com/docs/coding-agents",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://gemini-api-docs-mcp.dev/",
+        "auth": "none"
+      },
+      "fields": [],
+      "skill_ids": [
+        "gemini-api-skills"
+      ]
+    },
+    {
+      "id": "google-developer-knowledge",
+      "version": "1",
+      "name": "Google 开发者知识库",
+      "publisher": "Google",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/google-developer-knowledge.png",
+      "description": "搜索并获取 Google Cloud、Android、Firebase、Flutter 等官方开发文档。",
+      "notice": "无需密钥即可搜索和读取文档，匿名使用有频率限制；answer_query 需要 Google Cloud 项目和凭据。",
+      "homepage": "https://developers.google.com/knowledge/mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://developerknowledge.googleapis.com/mcp",
+        "auth": "none"
+      },
+      "fields": [],
+      "skill_ids": [
+        "google-developer-docs"
+      ]
+    },
+    {
+      "id": "perplexity",
+      "version": "1",
+      "name": "Perplexity",
+      "publisher": "Perplexity",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/perplexity.png",
+      "description": "用 Perplexity 实时搜索网页、开展研究并查阅来源。",
+      "notice": "使用 Perplexity API Key 连接，查询会消耗 API 额度并按量计费；Perplexity 订阅不等同于 API 额度。",
+      "homepage": "https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://api.perplexity.ai/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "Perplexity API Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "在 Perplexity API 控制台创建 API Key，仅填写密钥值。"
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "tencent-map",
+      "version": "1",
+      "name": "腾讯地图",
+      "publisher": "腾讯位置服务",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/tencent-map.ico",
+      "description": "搜索地点、解析地址、规划路线并查询天气。",
+      "notice": "使用腾讯位置服务 WebServiceAPI Key。调用会消耗该 Key 的配额；请在控制台为 Key 开启 WebServiceAPI 功能。",
+      "homepage": "https://lbs.qq.com/service/MCPServer/MCPServerGuide/overview",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.map.qq.com/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "腾讯位置服务 Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "query_param": "key",
+          "help": "在腾讯位置服务控制台创建 Key，并勾选 WebServiceAPI 权限。"
         }
       ],
       "skill_ids": []

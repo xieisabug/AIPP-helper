@@ -1,0 +1,5 @@
+{
+  "search_documents": "搜索 Google 官方开发者文档",
+  "get_documents": "按名称读取完整文档",
+  "answer_query": "基于官方文档回答问题（需 Google Cloud 项目）"
+}

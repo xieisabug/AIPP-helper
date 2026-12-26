@@ -1,0 +1,5 @@
+{
+  "search_documents": "Search official Google developer documentation",
+  "get_documents": "Read full documents by name",
+  "answer_query": "Answer questions from official documentation (requires a Google Cloud project)"
+}

@@ -218,6 +218,83 @@ test('Transitions.dev, Cinetic Studio and Agent Sprite Forge are listed with pin
     }
 });
 
+test('Gemini API Docs, Google Developer Knowledge, Perplexity and Tencent Map are listed with verified endpoints', async () => {
+    const env = { ASSETS: { fetch: async request => { try { return new Response(await readFile('public' + new URL(request.url).pathname)); } catch { return new Response('', { status: 404 }); } } } };
+    const cards = await collect('apps', '&local_mcp=1&mcp_query=1');
+    const get = async path => (await worker.request('https://helper.example/api' + path, {}, env)).json();
+    const expected = {
+        'gemini-api-docs': { category: 'development', url: 'https://gemini-api-docs-mcp.dev/', auth: 'none', icon: 'gemini-api-docs.png', skills: ['gemini-api-skills'] },
+        'google-developer-knowledge': { category: 'development', url: 'https://developerknowledge.googleapis.com/mcp', auth: 'none', icon: 'google-developer-knowledge.png', skills: ['google-developer-docs'] },
+        'perplexity': { category: 'research', url: 'https://api.perplexity.ai/mcp', auth: 'fields', icon: 'perplexity.png', skills: [] },
+        'tencent-map': { category: 'research', url: 'https://mcp.map.qq.com/mcp', auth: 'fields', icon: 'tencent-map.ico', skills: [] },
+    };
+    for (const [id, spec] of Object.entries(expected)) {
+        const card = cards.find(entry => entry.id === id);
+        assert.equal(card?.kind, 'app', id);
+        assert.equal(card.category, spec.category, id);
+        assert.equal(card.published_at, '2026-12-26', id);
+        assert.equal(card.icon, 'https://aipp-helper.xiejingyang.com/agent-plugin-icons/' + spec.icon, id);
+        assert.ok((await readFile('public' + new URL(card.icon).pathname)).length, id);
+        const { app } = await get('/apps/' + id + '?mcp_query=1');
+        assert.equal(app.connection.transport, 'http', id);
+        assert.equal(app.connection.url, spec.url, id);
+        assert.equal(app.connection.auth, spec.auth, id);
+        assert.deepEqual(app.skill_ids, spec.skills, id);
+        if (spec.auth === 'fields') {
+            const [field] = app.fields;
+            assert.equal(app.fields.length, 1, id);
+            assert.ok(field.secret && field.required && field.kind === 'password', id);
+            if (id === 'perplexity') {
+                assert.equal(field.header, 'Authorization', id);
+                assert.equal(field.prefix, 'Bearer ', id);
+            } else {
+                assert.equal(field.query_param, 'key', id);
+                assert.equal(field.header, undefined, id);
+            }
+        } else {
+            assert.deepEqual(app.fields, [], id);
+        }
+        const english = (await get('/apps/' + id + '?lang=en&mcp_query=1')).app;
+        assert.notEqual(english.description, app.description, id);
+    }
+    assert.equal((await worker.request('https://helper.example/api/apps/tencent-map', {}, env)).status, 404);
+    const skillCatalog = await (await worker.request('https://helper.example/api/skills')).json();
+    for (const [id, repo] of [['gemini-api-skills', 'google-gemini/gemini-skills'], ['google-developer-docs', 'google/skills']]) {
+        const recipe = skillCatalog.find(skill => skill.id === id);
+        assert.equal(recipe.source.repo, repo, id);
+        assert.match(recipe.source.ref, /^[0-9a-f]{40}$/, id);
+    }
+});
+
+test('Emil, Domain Modeling, Demolab, shadcn and Open Code Review skills are listed with pinned sources', async () => {
+    const cards = await collect('skills', '&local_mcp=1');
+    const catalog = await (await worker.request('https://helper.example/api/skills')).json();
+    const expected = {
+        'gemini-api-skills': { repo: 'google-gemini/gemini-skills', category: 'development', dirs: ['gemini-api-dev', 'gemini-api-cli', 'gemini-embeddings-rag', 'gemini-live-api-dev', 'gemini-omni-flash-api', 'genie-4-live-world'].map(to => ({ from: 'skills/' + to, to })) },
+        'google-developer-docs': { repo: 'google/skills', category: 'development', dirs: [{ from: 'skills/developers/retrieving-developer-knowledge', to: 'retrieving-developer-knowledge' }] },
+        'emil-design-eng': { repo: 'emilkowalski/skills', category: 'development', dirs: [{ from: 'skills/emil-design-eng', to: 'emil-design-eng' }] },
+        'animation-performance': { repo: 'emilkowalski/skills', category: 'development', dirs: [{ from: 'skills/animation-performance', to: 'animation-performance' }] },
+        'domain-modeling': { repo: 'mattpocock/skills', category: 'development', dirs: [{ from: 'skills/engineering/domain-modeling', to: 'domain-modeling' }] },
+        'research-visuals': { repo: 'google-gemini/demolab', category: 'creative', dirs: [{ from: 'skills/research-visuals', to: 'research-visuals' }] },
+        'gemini-frontend-design': { repo: 'google-gemini/demolab', category: 'creative', dirs: [{ from: 'skills/gemini-frontend-design', to: 'gemini-frontend-design' }] },
+        'shadcn': { repo: 'shadcn-ui/ui', category: 'development', dirs: [{ from: 'skills/shadcn', to: 'shadcn' }] },
+        'open-code-review-delegate': { repo: 'alibaba/open-code-review', category: 'development', dirs: [{ from: 'skills/open-code-review-delegate', to: 'open-code-review-delegate' }] },
+    };
+    for (const [id, spec] of Object.entries(expected)) {
+        const card = cards.find(entry => entry.id === id);
+        assert.equal(card?.kind, 'skill', id);
+        assert.equal(card.category, spec.category, id);
+        assert.equal(card.published_at, '2026-12-26', id);
+        const recipe = catalog.find(skill => skill.id === id);
+        assert.equal(recipe.source.type, 'github', id);
+        assert.equal(recipe.source.repo, spec.repo, id);
+        assert.match(recipe.source.ref, /^[0-9a-f]{40}$/, id);
+        assert.deepEqual(recipe.dirs, spec.dirs, id);
+        assert.deepEqual(Object.keys(card.skill_contents).sort(), spec.dirs.map(d => d.to).sort(), id);
+        assert.ok(card.examples.length > 0, id);
+    }
+});
+
 test('skill icons load from helper assets in the directory and Papercraft carousel', async () => {
     const ids = ['papercraft', 'obsidian-skills', 'weread-skills', 'grill-me', 'marketing-skills'];
     const cards = await collect('skills', '&local_mcp=1');
