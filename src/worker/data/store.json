@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-23.4",
+  "revision": "2026-12-26.1",
   "featured": [
     {
       "type": "skill",
@@ -99,6 +99,9 @@
     "plugins/lovable": "lovable.svg"
   },
   "skills": {
+    "transitions-dev": {"category": "creative", "publisher": "Jakubantalik", "icon": "transitions-dev.png", "examples": ["给这个下拉菜单加上从触发按钮展开的过渡，并保留 prefers-reduced-motion 降级。", "检查项目里写死的过渡时长，替换成统一的动效变量。"]},
+    "cinetic-studio": {"category": "creative", "publisher": "Leonxlnx", "icon": "cinetic-studio.png", "examples": ["为这个新功能做一支 20 秒的发布短片，交付成片、配乐说明和可修改的源码。", "检查这段导出视频的节奏和字幕，标出需要修改的时间点。"]},
+    "agent-sprite-forge": {"category": "creative", "publisher": "0x0funky", "icon": "agent-sprite-forge.svg", "examples": ["把这个角色设定做成可用的像素待机、行走和攻击动画，导出 Godot 可用的序列帧。", "根据这段地形描述生成一张俯视角地图，带碰撞区域和可预览的 HTML 页面。"]},
     "humanizer": {"category": "productivity", "publisher": "Siqi Chen", "icon": "humanizer.png", "examples": ["润色这封英文产品更新邮件，保留所有日期、限制条件和原有语气。"]},
     "yuque-skills": {"category": "productivity", "publisher": "语雀", "icon": "yuque-skills.png", "examples": ["对比这周发布的文档版本，列出接口变化并附原文链接。"]},
     "kling-ai-cn": {"category": "creative", "publisher": "可灵 AI", "icon": "kling-ai-cn.jpg", "examples": ["帮我把这段产品介绍拆成三个镜头，先写提示词和运镜方案。"]},

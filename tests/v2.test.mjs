@@ -180,6 +180,44 @@ test('Papercraft is a searchable creative skill with a single complete installat
     assert.deepEqual(recipe.dirs, [{ from: 'skills/papercraft', to: 'papercraft' }]);
 });
 
+test('Transitions.dev, Cinetic Studio and Agent Sprite Forge are listed with pinned sources and complete directories', async () => {
+    const cards = await collect('skills', '&local_mcp=1');
+    const catalog = await (await worker.request('https://helper.example/api/skills')).json();
+    const expected = {
+        'transitions-dev': {
+            repo: 'Jakubantalik/transitions.dev',
+            dirs: [{ from: 'skills/transitions-dev', to: 'transitions-dev' }],
+        },
+        'cinetic-studio': {
+            repo: 'Leonxlnx/cinetic',
+            dirs: [{ from: 'skills/cinetic-studio', to: 'cinetic-studio' }],
+        },
+        'agent-sprite-forge': {
+            repo: '0x0funky/agent-sprite-forge',
+            dirs: [
+                { from: 'skills/generate2dsprite', to: 'generate2dsprite' },
+                { from: 'skills/video2dsprite', to: 'video2dsprite' },
+                { from: 'skills/generate2dmap', to: 'generate2dmap' },
+                { from: 'skills/generate2dmedia', to: 'generate2dmedia' },
+                { from: 'skills/codeart2d', to: 'codeart2d' },
+            ],
+        },
+    };
+    for (const [id, spec] of Object.entries(expected)) {
+        const card = cards.find(entry => entry.id === id);
+        assert.equal(card?.kind, 'skill', id);
+        assert.equal(card.category, 'creative', id);
+        assert.equal(card.published_at, '2026-12-26', id);
+        const recipe = catalog.find(skill => skill.id === id);
+        assert.equal(recipe.source.type, 'github', id);
+        assert.equal(recipe.source.repo, spec.repo, id);
+        assert.match(recipe.source.ref, /^[0-9a-f]{40}$/, id);
+        assert.deepEqual(recipe.dirs, spec.dirs, id);
+        assert.deepEqual(Object.keys(card.skill_contents).sort(), spec.dirs.map(d => d.to).sort(), id);
+        assert.ok(card.examples.length > 0, id);
+    }
+});
+
 test('skill icons load from helper assets in the directory and Papercraft carousel', async () => {
     const ids = ['papercraft', 'obsidian-skills', 'weread-skills', 'grill-me', 'marketing-skills'];
     const cards = await collect('skills', '&local_mcp=1');

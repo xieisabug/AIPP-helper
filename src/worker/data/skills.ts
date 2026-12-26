@@ -17,6 +17,48 @@ export interface Skill {
 
 export const skills: Skill[] = [
     {
+        id: "transitions-dev",
+        name: "Transitions.dev",
+        description: "为界面添加 CSS 过渡动效的配方库：51 条免费 t-* 片段自带 prefers-reduced-motion 保护，可按 review、apply、refine 审计和改造项目。Pro 片段需订阅；许可禁止把库本身重新打包发布。",
+        version: "2026-12-26",
+        source: {
+            type: "github",
+            repo: "Jakubantalik/transitions.dev",
+            ref: "fbd2aee22cc504cd8e33a604e1d05efa34719b1b",
+        },
+        dirs: [{ from: "skills/transitions-dev", to: "transitions-dev" }],
+    },
+    {
+        id: "cinetic-studio",
+        name: "Cinetic Studio",
+        description: "用代码制作可编辑短片的动效设计技能，覆盖分镜、排版、配乐、剪辑和导出检查，产出影片与可重建源码。需 Python 3.10+、FFmpeg（libx264 与 ffprobe）及多项 pip 依赖；音效素材的许可需另行核对。",
+        version: "2026-12-26",
+        source: {
+            type: "github",
+            repo: "Leonxlnx/cinetic",
+            ref: "3f7836b6b7b49f09c4b9768d8930b1ca8004164b",
+        },
+        dirs: [{ from: "skills/cinetic-studio", to: "cinetic-studio" }],
+    },
+    {
+        id: "agent-sprite-forge",
+        name: "Agent Sprite Forge",
+        description: "制作 2D 游戏像素角色、动作、地图和道具素材，导出序列帧、图集或 Godot/Aseprite 资源。需 Python 3.10+、numpy/Pillow/scipy、FFmpeg 5.1+；生图生视频需服务商 API Key（计费）或本地 Codex/Grok/Antigravity CLI，版权按服务商条款。",
+        version: "2026-12-26",
+        source: {
+            type: "github",
+            repo: "0x0funky/agent-sprite-forge",
+            ref: "dfdb45086a2a660443215f5780d73c1b0bae401a",
+        },
+        dirs: [
+            { from: "skills/generate2dsprite", to: "generate2dsprite" },
+            { from: "skills/video2dsprite", to: "video2dsprite" },
+            { from: "skills/generate2dmap", to: "generate2dmap" },
+            { from: "skills/generate2dmedia", to: "generate2dmedia" },
+            { from: "skills/codeart2d", to: "codeart2d" },
+        ],
+    },
+    {
         id: "papercraft",
         name: "Papercraft",
         description: "制作立体纸艺风格的网页、互动场景、游戏和动画。附 2D、3D 模板与示例。用配套脚本导出视频需另备 Python、Playwright、Chrome 和 FFmpeg（含 ffprobe）。",

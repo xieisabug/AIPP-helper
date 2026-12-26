@@ -227,5 +227,18 @@
   },
   "azure-diagnostics": {
     "azure-diagnostics": "结合资源健康状态、指标和日志排查 Azure 运行问题"
+  },
+  "transitions-dev": {
+    "transitions-dev": "为网页界面添加 CSS 过渡动效，按需审计并改造现有项目"
+  },
+  "cinetic-studio": {
+    "cinetic-studio": "编写分镜与排版，制作动效短片并完成配乐、剪辑和导出检查"
+  },
+  "agent-sprite-forge": {
+    "generate2dsprite": "生成角色、道具和特效的母图与序列帧，并导出引擎资源",
+    "video2dsprite": "用母图生成每个动作的视频并转成对齐的序列帧",
+    "generate2dmap": "生成俯视或横版地图、瓦片和视差背景，检查碰撞与可达性",
+    "generate2dmedia": "统一管理生图与图生视频的调用路由、API Key 和花费记录",
+    "codeart2d": "在明确要求时用代码绘制像素、矢量、地图和视差素材"
   }
 }
