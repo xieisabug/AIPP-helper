@@ -17,6 +17,17 @@ export interface Skill {
 
 export const skills: Skill[] = [
     {
+        id: "tencent-news",
+        name: "腾讯新闻",
+        description: "腾讯新闻综合信息服务：新闻搜索与热榜、较真事实查证、天气与预警、体育赛事赛程比分和高考志愿数据；需要安装 tencent-news-cli 并配置腾讯新闻 API Key。",
+        version: "2026-12-26",
+        source: {
+            type: "zip",
+            url: "https://mat1.gtimg.com/qqcdn/qqnews/cli/hub/tencent-news.zip",
+        },
+        dirs: [{ from: "tencent-news", to: "tencent-news" }],
+    },
+    {
         id: "firecrawl-search",
         name: "Firecrawl Search",
         description: "用 Firecrawl 搜索网页、提取相关摘要，并按需抓取页面内容或发现数据接口；需要 Firecrawl CLI 或 API Key 与额度。",

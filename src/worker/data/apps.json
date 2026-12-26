@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-26.2",
+  "version": "2026-12-26.3",
   "apps": [
     {
       "id": "tencent-docs",
@@ -1195,6 +1195,61 @@
       "skill_ids": [
         "email-best-practices"
       ]
+    },
+    {
+      "id": "miro",
+      "version": "1",
+      "name": "Miro",
+      "publisher": "Miro",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/miro.png",
+      "description": "在 Miro 白板中搜索和查看看板内容，并创建或更新便签、图形与文档。",
+      "notice": "在浏览器中授权 Miro 账号，可访问的看板和可执行的操作取决于账号权限。写入工具会修改看板内容，执行前请确认。",
+      "homepage": "https://developers.miro.com/docs/miro-mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.miro.com/",
+        "auth": "oauth",
+        "scopes": [
+          "boards:read",
+          "boards:write",
+          "openid",
+          "email"
+        ]
+      },
+      "fields": [],
+      "skill_ids": []
+    },
+    {
+      "id": "gitlab",
+      "version": "1",
+      "name": "GitLab",
+      "publisher": "GitLab",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/gitlab.png",
+      "description": "查看和操作 GitLab 项目、议题、合并请求、代码与流水线。",
+      "notice": "在浏览器中授权 GitLab 账号，可访问的项目和操作取决于账号权限；授权过期后可能需要重新连接。写入操作会影响项目，执行前请确认。",
+      "homepage": "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://gitlab.com/api/v4/mcp",
+        "auth": "oauth",
+        "scopes": [
+          "mcp"
+        ]
+      },
+      "fields": [],
+      "skill_ids": []
     }
   ]
 }

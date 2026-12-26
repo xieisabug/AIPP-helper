@@ -8,8 +8,8 @@ import jianying from "./data/jianying-plugin.json";
 export const directoryPacks = [...plugins.entries, ...jianying.entries];
 
 const groups = [
-    ["productivity", "效率与协作", "Productivity", "feishu-cli notion tencent-docs todoist airtable atlassian-rovo clickup dropbox gmail google-calendar google-drive granola linear monday-com outlook-calendar outlook-email sharepoint slack teams zoom yuque box flomo kdocs tencent-meeting resend"],
-    ["development", "开发工具", "Developer tools", "github simular-box gitee microsoft-learn context7 temporal-docs build-ios-apps build-macos-apps build-web-apps circleci cloudflare coderabbit codex-security datadog expo lovable nvidia openai-developers plugin-eval sentry supabase superpowers temporal test-android-apps twilio-developer-kit vercel n8n neon gemini-api-docs google-developer-knowledge huggingface appwrite"],
+    ["productivity", "效率与协作", "Productivity", "feishu-cli notion tencent-docs todoist airtable atlassian-rovo clickup dropbox gmail google-calendar google-drive granola linear monday-com outlook-calendar outlook-email sharepoint slack teams zoom yuque box flomo kdocs tencent-meeting resend miro"],
+    ["development", "开发工具", "Developer tools", "github simular-box gitee microsoft-learn context7 temporal-docs build-ios-apps build-macos-apps build-web-apps circleci cloudflare coderabbit codex-security datadog expo lovable nvidia openai-developers plugin-eval sentry supabase superpowers temporal test-android-apps twilio-developer-kit vercel n8n neon gemini-api-docs google-developer-knowledge huggingface appwrite gitlab"],
     ["creative", "设计与创作", "Design and media", "jianying douyin-cli google-stitch runway gamma-api adobe canva chatcut creative-production figma game-studio higgsfield hyperframes magicpath product-design remotion kling elevenlabs drawio assemblyai"],
     ["research", "数据与研究", "Data and research", "amap boltz-api-cli build-web-data-visualization tavily exa consensus data-analytics life-science-research mixpanel-headless ngs-analysis posthog public-equity-investing zotero variflight baidu-search perplexity tencent-map firecrawl eastmoney-miaoxiang"],
     ["commerce", "商务与营销", "Commerce", "openai-ads-conversions shopify stripe"],
@@ -71,6 +71,8 @@ const english: Record<string, string> = {
     "eastmoney-miaoxiang": "Look up securities, funds, quotes and research reports with Eastmoney Miaoxiang.",
     assemblyai: "Transcribe audio, summarize it and answer questions about transcripts.",
     resend: "Inspect email history and send or manage emails you authorize.",
+    miro: "Search and read Miro boards, and create or update sticky notes, shapes and documents.",
+    gitlab: "Browse and manage GitLab projects, issues, merge requests, code and pipelines.",
 };
 type Lang = "zh-CN" | "en";
 const lang = (c: Context): Lang => c.req.query("lang") === "en" ? "en" : "zh-CN";
@@ -196,7 +198,9 @@ appsApi.get("/:id", async c => {
         appwrite:"Authorize your Appwrite account in the browser. Available projects and actions depend on the project and role you choose. Write tools change project data.",
         "eastmoney-miaoxiang":"Connect with an Eastmoney Miaoxiang em_api_key. Available tools depend on your account. Content is for research only and does not place trades.",
         assemblyai:"Connect with an AssemblyAI API key. Transcription and summaries are billed by usage. Audio must be reachable by a public URL.",
-        resend:"Connect with a Resend API key. Sending email has external side effects and is billed by usage. Verify recipients and sending domains first."
+        resend:"Connect with a Resend API key. Sending email has external side effects and is billed by usage. Verify recipients and sending domains first.",
+        miro:"Authorize your Miro account in the browser. Available boards and actions depend on your account permissions. Write tools change board content.",
+        gitlab:"Authorize your GitLab account in the browser. Available projects and actions depend on your account permissions; you may need to reconnect when the authorization expires. Write tools change project data."
     };
     const localCli = entry.connection.transport === "managed_cli" && c.req.query("cli_local") === "1";
     const cliArgs = entry.connection.transport === "managed_cli" && c.req.query("cli_args") === "1";

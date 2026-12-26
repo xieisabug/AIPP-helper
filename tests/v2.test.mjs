@@ -366,6 +366,46 @@ test('Firecrawl, Hugging Face, Resend, ui-ux-pro-max, Agent Browser and Wenku sk
     }
 });
 
+test('Miro and GitLab are listed with OAuth endpoints and Tencent News is listed as a zip skill', async () => {
+    const cards = await collect('apps', '&local_mcp=1&mcp_query=1');
+    const get = async path => (await worker.request('https://helper.example/api' + path, {}, env)).json();
+    const expected = {
+        miro: { category: 'productivity', url: 'https://mcp.miro.com/', scopes: ['boards:read', 'boards:write', 'openid', 'email'], icon: 'miro.png' },
+        gitlab: { category: 'development', url: 'https://gitlab.com/api/v4/mcp', scopes: ['mcp'], icon: 'gitlab.png' },
+    };
+    for (const [id, spec] of Object.entries(expected)) {
+        const card = cards.find(entry => entry.id === id);
+        assert.equal(card?.kind, 'app', id);
+        assert.equal(card.category, spec.category, id);
+        assert.equal(card.published_at, '2026-12-26', id);
+        assert.equal(card.icon, 'https://aipp-helper.xiejingyang.com/agent-plugin-icons/' + spec.icon, id);
+        assert.ok((await readFile('public' + new URL(card.icon).pathname)).length, id);
+        const { app } = await get('/apps/' + id);
+        assert.equal(app.connection.transport, 'http', id);
+        assert.equal(app.connection.url, spec.url, id);
+        assert.equal(app.connection.auth, 'oauth', id);
+        assert.deepEqual(app.connection.scopes, spec.scopes, id);
+        assert.deepEqual(app.fields, [], id);
+        assert.deepEqual(app.skill_ids, [], id);
+        const english = (await get('/apps/' + id + '?lang=en')).app;
+        assert.notEqual(english.description, app.description, id);
+        assert.notEqual(english.notice, app.notice, id);
+    }
+    const skillCards = await collect('skills', '&local_mcp=1');
+    const card = skillCards.find(entry => entry.id === 'tencent-news');
+    assert.equal(card?.kind, 'skill');
+    assert.equal(card.category, 'research');
+    assert.equal(card.published_at, '2026-12-26');
+    assert.equal(card.icon, 'https://aipp-helper.xiejingyang.com/agent-plugin-icons/tencent-news.png');
+    assert.ok((await readFile('public' + new URL(card.icon).pathname)).length);
+    assert.ok(card.examples.length > 0);
+    const catalog = await (await worker.request('https://helper.example/api/skills')).json();
+    const recipe = catalog.find(skill => skill.id === 'tencent-news');
+    assert.deepEqual(recipe.source, { type: 'zip', url: 'https://mat1.gtimg.com/qqcdn/qqnews/cli/hub/tencent-news.zip' });
+    assert.deepEqual(recipe.dirs, [{ from: 'tencent-news', to: 'tencent-news' }]);
+    assert.deepEqual(Object.keys(card.skill_contents), ['tencent-news']);
+});
+
 test('skill icons load from helper assets in the directory and Papercraft carousel', async () => {
     const ids = ['papercraft', 'obsidian-skills', 'weread-skills', 'grill-me', 'marketing-skills'];
     const cards = await collect('skills', '&local_mcp=1');

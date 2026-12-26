@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-26.3",
+  "revision": "2026-12-26.4",
   "featured": [
     {
       "type": "skill",
@@ -59,6 +59,8 @@
     "skills": ["aipp-skills", "plugins/superpowers", "anthropics-skills", "vercel-labs-skills-find-skills", "remotion-dev-skills", "plugins/product-design"]
   },
   "published_at": {
+    "miro": "2026-12-26",
+    "gitlab": "2026-12-26",
     "firecrawl": "2026-12-26",
     "huggingface": "2026-12-26",
     "appwrite": "2026-12-26",
@@ -109,6 +111,7 @@
     "plugins/lovable": "lovable.svg"
   },
   "skills": {
+    "tencent-news": {"category": "research", "publisher": "腾讯新闻", "icon": "tencent-news.png", "examples": ["今天有什么热点新闻？", "帮我汇总下24小时内科技、财经领域的新闻", "帮我核实下，碱性食物可以抗癌吗？"]},
     "firecrawl-search": {"category": "research", "publisher": "Firecrawl", "icon": "firecrawl.png", "examples": ["搜索最近的网页文章，整理成带来源链接的摘要。", "抓取这个页面并转换成结构化数据。"]},
     "huggingface-papers": {"category": "research", "publisher": "Hugging Face", "icon": "huggingface.png", "examples": ["总结这篇 arXiv 论文，并列出关联的模型和数据集。", "查询这个 Hugging Face 论文页的作者和代码仓库。"]},
     "email-best-practices": {"category": "productivity", "publisher": "Resend", "icon": "resend.png", "examples": ["检查这封营销邮件的主题、正文和退订链接是否合规。", "为什么邮件会进垃圾箱？帮我检查 SPF、DKIM 和 DMARC 配置。"]},

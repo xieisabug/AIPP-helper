@@ -1,4 +1,7 @@
 {
+  "tencent-news": {
+    "tencent-news": "查询腾讯新闻、事实查证、天气、体育赛程和高考志愿数据"
+  },
   "firecrawl-search": {
     "firecrawl-search": "搜索网页并提取页面内容，发现数据接口和工作流"
   },
