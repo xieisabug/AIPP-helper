@@ -17,6 +17,78 @@ export interface Skill {
 
 export const skills: Skill[] = [
     {
+        id: "firecrawl-search",
+        name: "Firecrawl Search",
+        description: "用 Firecrawl 搜索网页、提取相关摘要，并按需抓取页面内容或发现数据接口；需要 Firecrawl CLI 或 API Key 与额度。",
+        version: "2026-12-26",
+        source: {
+            type: "github",
+            repo: "firecrawl/skills",
+            ref: "8c54cb496df8e44d3559efa6141b2fb342e3ae12",
+        },
+        dirs: [{ from: "skills/core/firecrawl-search", to: "firecrawl-search" }],
+    },
+    {
+        id: "huggingface-papers",
+        name: "Hugging Face Papers",
+        description: "查询和阅读 Hugging Face 论文页，并通过论文 API 获取作者、关联模型与数据集、代码仓库等结构化元数据。",
+        version: "2026-12-26",
+        source: {
+            type: "github",
+            repo: "huggingface/skills",
+            ref: "a36995947892afcd42e27f168c9d9962f54ff273",
+        },
+        dirs: [{ from: "skills/huggingface-papers", to: "huggingface-papers" }],
+    },
+    {
+        id: "email-best-practices",
+        name: "Email Best Practices",
+        description: "检查邮件内容、投递质量、SPF/DKIM/DMARC 认证、合规和发信设置，帮助写出更可靠的邮件；纯指南，不需要发信 API。",
+        version: "2026-12-26",
+        source: {
+            type: "github",
+            repo: "resend/resend-skills",
+            ref: "293d255481a8fb8133f8c7b5365f67088d419097",
+        },
+        dirs: [{ from: "skills/email-best-practices", to: "email-best-practices" }],
+    },
+    {
+        id: "ui-ux-pro-max",
+        name: "UI/UX Pro Max",
+        description: "本地可检索的 UI/UX 设计知识库：风格、产品配色、字体搭配、UX 准则、图标和 23 种技术栈规则，配合 Python 脚本为界面设计提供建议。",
+        version: "2026-12-26",
+        source: {
+            type: "github",
+            repo: "nextlevelbuilder/ui-ux-pro-max-skill",
+            ref: "90e9891cddb678badb49465bb1ebf26bdb868f07",
+        },
+        dirs: [{ from: ".claude/skills/ui-ux-pro-max", to: "ui-ux-pro-max" }],
+    },
+    {
+        id: "agent-browser",
+        name: "Agent Browser",
+        description: "用命令行浏览器执行网页导航、截图、表单填写和 UI 测试；需要安装 agent-browser CLI 与浏览器，真实提交操作需先确认。",
+        version: "2026-12-26",
+        source: {
+            type: "github",
+            repo: "vercel-labs/agent-browser",
+            ref: "e461e8e92fc8b90d1952259f52b0351045ee6594",
+        },
+        dirs: [{ from: "skills/agent-browser", to: "agent-browser" }],
+    },
+    {
+        id: "baidu-wenku-aippt-personal",
+        name: "百度文库 AI PPT",
+        description: "为个人用户根据一句话生成 AI PPT，支持多种风格、场景和配色；通过 bdpan aippt 命令实现，需要百度文库账号和官方脚本依赖。",
+        version: "2026-12-26",
+        source: {
+            type: "github",
+            repo: "baidu-netdisk/bdpan-storage",
+            ref: "68cf5c7ba3246036ca350af96d4123de459c22b3",
+        },
+        dirs: [{ from: "skills/baidu-wenku-aippt-personal", to: "baidu-wenku-aippt-personal" }],
+    },
+    {
         id: "gemini-api-skills",
         name: "Gemini API Skills",
         description: "Google Gemini 官方技能集：覆盖 Gemini API 的文本、多模态、图像与视频生成、语音和实时接口开发，以及 API CLI、Embeddings/RAG 与 Genie 实时世界。查询最新模型与参数可配合 Gemini API 文档 MCP；实际调用模型需自备 API Key 和配额。",

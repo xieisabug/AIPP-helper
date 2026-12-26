@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-26.1",
+  "version": "2026-12-26.2",
   "apps": [
     {
       "id": "tencent-docs",
@@ -1013,6 +1013,188 @@
         }
       ],
       "skill_ids": []
+    },
+    {
+      "id": "firecrawl",
+      "version": "1",
+      "name": "Firecrawl",
+      "publisher": "Firecrawl",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/firecrawl.png",
+      "description": "搜索网页、抓取页面并转换成结构化数据。",
+      "notice": "无需密钥即可使用，匿名访问有频率限制和额度；更高额度需在 Firecrawl 配置 API Key。请只抓取你有权访问的内容。",
+      "homepage": "https://docs.firecrawl.dev/mcp-server",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.firecrawl.dev/v2/mcp",
+        "auth": "none"
+      },
+      "fields": [],
+      "skill_ids": [
+        "firecrawl-search"
+      ]
+    },
+    {
+      "id": "huggingface",
+      "version": "1",
+      "name": "Hugging Face Hub",
+      "publisher": "Hugging Face",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/huggingface.png",
+      "description": "查找模型、数据集、论文和 Spaces，并读取相关元数据。",
+      "notice": "无需登录即可搜索公开内容，匿名访问有频率限制；登录后可访问更多工具。模型下载、推理和运行 Spaces 按 Hugging Face 的许可与费用执行。",
+      "homepage": "https://huggingface.co/docs/hub/hf-mcp-server",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://huggingface.co/mcp",
+        "auth": "none"
+      },
+      "fields": [],
+      "skill_ids": [
+        "huggingface-papers"
+      ]
+    },
+    {
+      "id": "appwrite",
+      "version": "1",
+      "name": "Appwrite",
+      "publisher": "Appwrite",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/appwrite.png",
+      "description": "管理 Appwrite 项目的数据库、存储、函数和用户等资源。",
+      "notice": "在浏览器中授权 Appwrite 账号，可访问的项目和功能取决于所选项目与角色。写入工具会修改项目数据，执行前请确认。",
+      "homepage": "https://appwrite.io/docs/tooling/ai/mcp-servers",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.appwrite.io/",
+        "auth": "oauth",
+        "scopes": [
+          "openid",
+          "profile",
+          "email",
+          "project:all"
+        ]
+      },
+      "fields": [],
+      "skill_ids": []
+    },
+    {
+      "id": "eastmoney-miaoxiang",
+      "version": "1",
+      "name": "东方财富妙想",
+      "publisher": "东方财富",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/eastmoney.png",
+      "description": "查询证券、基金资料、行情和研报，管理部分自选股。",
+      "notice": "使用东方财富妙想 em_api_key 连接，可用工具和权限取决于账号。内容仅供资料研究，不构成投资建议，也不会自动交易。",
+      "homepage": "https://github.com/ai-eastmoney/EastmoneyMCP",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mxapi.eastmoney.com/mxds/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "妙想 API Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "em_api_key",
+          "help": "在东方财富妙想开放平台获取密钥，仅填写密钥值。"
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "assemblyai",
+      "version": "1",
+      "name": "AssemblyAI",
+      "publisher": "AssemblyAI",
+      "category": "设计与创作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/assemblyai.png",
+      "description": "转录音频、生成摘要和行动项，并基于转录内容问答。",
+      "notice": "使用 AssemblyAI API Key 连接，转录和摘要按用量计费；待处理的音频需要可公开访问的 URL。",
+      "homepage": "https://www.assemblyai.com/docs/mcp-server",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.assemblyai.com/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "AssemblyAI API Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "在 AssemblyAI 控制台获取 API Key，仅填写密钥值。"
+        }
+      ],
+      "skill_ids": []
+    },
+    {
+      "id": "resend",
+      "version": "1",
+      "name": "Resend",
+      "publisher": "Resend",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/resend.png",
+      "description": "查询邮件记录，并按授权发送和管理邮件。",
+      "notice": "使用 Resend API Key 连接，发送邮件会产生外部影响并按量计费；请确认收件人和发信域名后再发送。",
+      "homepage": "https://github.com/resend/resend-mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.resend.com/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "Resend API Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "在 Resend 控制台创建 API Key，仅填写密钥值。"
+        }
+      ],
+      "skill_ids": [
+        "email-best-practices"
+      ]
     }
   ]
 }

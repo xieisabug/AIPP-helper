@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-26.2",
+  "revision": "2026-12-26.3",
   "featured": [
     {
       "type": "skill",
@@ -59,6 +59,12 @@
     "skills": ["aipp-skills", "plugins/superpowers", "anthropics-skills", "vercel-labs-skills-find-skills", "remotion-dev-skills", "plugins/product-design"]
   },
   "published_at": {
+    "firecrawl": "2026-12-26",
+    "huggingface": "2026-12-26",
+    "appwrite": "2026-12-26",
+    "eastmoney-miaoxiang": "2026-12-26",
+    "assemblyai": "2026-12-26",
+    "resend": "2026-12-26",
     "gemini-api-docs": "2026-12-26",
     "google-developer-knowledge": "2026-12-26",
     "perplexity": "2026-12-26",
@@ -103,6 +109,12 @@
     "plugins/lovable": "lovable.svg"
   },
   "skills": {
+    "firecrawl-search": {"category": "research", "publisher": "Firecrawl", "icon": "firecrawl.png", "examples": ["搜索最近的网页文章，整理成带来源链接的摘要。", "抓取这个页面并转换成结构化数据。"]},
+    "huggingface-papers": {"category": "research", "publisher": "Hugging Face", "icon": "huggingface.png", "examples": ["总结这篇 arXiv 论文，并列出关联的模型和数据集。", "查询这个 Hugging Face 论文页的作者和代码仓库。"]},
+    "email-best-practices": {"category": "productivity", "publisher": "Resend", "icon": "resend.png", "examples": ["检查这封营销邮件的主题、正文和退订链接是否合规。", "为什么邮件会进垃圾箱？帮我检查 SPF、DKIM 和 DMARC 配置。"]},
+    "ui-ux-pro-max": {"category": "creative", "publisher": "NextLevelBuilder", "icon": "ui-ux-pro-max.png", "examples": ["为这个 SaaS 仪表盘挑选合适的风格、配色和字体搭配。", "检查这个页面的 UX 问题，按优先级列出改进建议。"]},
+    "agent-browser": {"category": "development", "publisher": "Vercel Labs", "icon": "agent-browser.png", "examples": ["打开这个本地页面，截图并检查表单提交是否正常。", "用浏览器走一遍注册流程，记录每一步的界面状态。"]},
+    "baidu-wenku-aippt-personal": {"category": "creative", "publisher": "百度文库", "icon": "baidu-wenku-aippt.png", "examples": ["用这个主题生成一份 10 页的 AI PPT，风格简洁商务。", "把这份大纲交给百度文库 AI PPT 生成演示文稿。"]},
     "gemini-api-skills": {"category": "development", "publisher": "Google Gemini", "icon": "gemini-api-docs.png", "examples": ["用 Gemini API 写一段支持图片输入和结构化输出的 Python 示例，并核对当前模型名。", "把现有的 generateContent 调用迁移到 Gemini API 当前推荐写法。"]},
     "google-developer-docs": {"category": "development", "publisher": "Google", "icon": "google-developer-knowledge.png", "examples": ["查一下 Cloud Run 挂载 Filestore 的 gcloud 命令和 IAM 权限要求。", "搜索 Android exported activity 的官方说明并给出引用。"]},
     "emil-design-eng": {"category": "development", "publisher": "Emil Kowalski", "icon": "emil-design-eng.png", "examples": ["审查这个下拉菜单的弹出方向和关闭动画，给出改进建议。", "给按钮加上按压和悬停反馈，说明缓动和时长选择。"]},

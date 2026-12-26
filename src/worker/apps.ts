@@ -8,10 +8,10 @@ import jianying from "./data/jianying-plugin.json";
 export const directoryPacks = [...plugins.entries, ...jianying.entries];
 
 const groups = [
-    ["productivity", "效率与协作", "Productivity", "feishu-cli notion tencent-docs todoist airtable atlassian-rovo clickup dropbox gmail google-calendar google-drive granola linear monday-com outlook-calendar outlook-email sharepoint slack teams zoom yuque box flomo kdocs tencent-meeting"],
-    ["development", "开发工具", "Developer tools", "github simular-box gitee microsoft-learn context7 temporal-docs build-ios-apps build-macos-apps build-web-apps circleci cloudflare coderabbit codex-security datadog expo lovable nvidia openai-developers plugin-eval sentry supabase superpowers temporal test-android-apps twilio-developer-kit vercel n8n neon gemini-api-docs google-developer-knowledge"],
-    ["creative", "设计与创作", "Design and media", "jianying douyin-cli google-stitch runway gamma-api adobe canva chatcut creative-production figma game-studio higgsfield hyperframes magicpath product-design remotion kling elevenlabs drawio"],
-    ["research", "数据与研究", "Data and research", "amap boltz-api-cli build-web-data-visualization tavily exa consensus data-analytics life-science-research mixpanel-headless ngs-analysis posthog public-equity-investing zotero variflight baidu-search perplexity tencent-map"],
+    ["productivity", "效率与协作", "Productivity", "feishu-cli notion tencent-docs todoist airtable atlassian-rovo clickup dropbox gmail google-calendar google-drive granola linear monday-com outlook-calendar outlook-email sharepoint slack teams zoom yuque box flomo kdocs tencent-meeting resend"],
+    ["development", "开发工具", "Developer tools", "github simular-box gitee microsoft-learn context7 temporal-docs build-ios-apps build-macos-apps build-web-apps circleci cloudflare coderabbit codex-security datadog expo lovable nvidia openai-developers plugin-eval sentry supabase superpowers temporal test-android-apps twilio-developer-kit vercel n8n neon gemini-api-docs google-developer-knowledge huggingface appwrite"],
+    ["creative", "设计与创作", "Design and media", "jianying douyin-cli google-stitch runway gamma-api adobe canva chatcut creative-production figma game-studio higgsfield hyperframes magicpath product-design remotion kling elevenlabs drawio assemblyai"],
+    ["research", "数据与研究", "Data and research", "amap boltz-api-cli build-web-data-visualization tavily exa consensus data-analytics life-science-research mixpanel-headless ngs-analysis posthog public-equity-investing zotero variflight baidu-search perplexity tencent-map firecrawl eastmoney-miaoxiang"],
     ["commerce", "商务与营销", "Commerce", "openai-ads-conversions shopify stripe"],
     ["other", "其他", "Other", ""],
 ] as const;
@@ -65,6 +65,12 @@ const english: Record<string, string> = {
     "google-developer-knowledge": "Search and read official Google Cloud, Android, Firebase and Flutter developer documentation.",
     perplexity: "Search the web, run research and review sources with Perplexity.",
     "tencent-map": "Search places, geocode addresses, plan routes and check weather with Tencent Map.",
+    firecrawl: "Search the web, scrape pages and turn them into structured data.",
+    huggingface: "Find models, datasets, papers and Spaces and read their metadata.",
+    appwrite: "Manage databases, storage, functions and users in your Appwrite projects.",
+    "eastmoney-miaoxiang": "Look up securities, funds, quotes and research reports with Eastmoney Miaoxiang.",
+    assemblyai: "Transcribe audio, summarize it and answer questions about transcripts.",
+    resend: "Inspect email history and send or manage emails you authorize.",
 };
 type Lang = "zh-CN" | "en";
 const lang = (c: Context): Lang => c.req.query("lang") === "en" ? "en" : "zh-CN";
@@ -184,7 +190,13 @@ appsApi.get("/:id", async c => {
         "gemini-api-docs":"No sign-in required. Queries are sent to the public Gemini API documentation service, which rate limits anonymous use. This connection reads docs only and does not call Gemini models.",
         "google-developer-knowledge":"No sign-in required. Searches and document requests are sent to Google and anonymous use is rate limited. answer_query requires a Google Cloud project and credentials.",
         perplexity:"Connect with a Perplexity API key. Queries consume API credits and are billed by usage; a Perplexity subscription does not include API credits.",
-        "tencent-map":"Use a Tencent Location Service key with the WebServiceAPI permission enabled. Requests consume the key quota."
+        "tencent-map":"Use a Tencent Location Service key with the WebServiceAPI permission enabled. Requests consume the key quota.",
+        firecrawl:"No sign-in required for anonymous use, which is rate limited and has a lower quota. Scrape only content you are allowed to access.",
+        huggingface:"No sign-in required to search public content, with anonymous rate limits. Model downloads, inference and Spaces follow Hugging Face licenses and billing.",
+        appwrite:"Authorize your Appwrite account in the browser. Available projects and actions depend on the project and role you choose. Write tools change project data.",
+        "eastmoney-miaoxiang":"Connect with an Eastmoney Miaoxiang em_api_key. Available tools depend on your account. Content is for research only and does not place trades.",
+        assemblyai:"Connect with an AssemblyAI API key. Transcription and summaries are billed by usage. Audio must be reachable by a public URL.",
+        resend:"Connect with a Resend API key. Sending email has external side effects and is billed by usage. Verify recipients and sending domains first."
     };
     const localCli = entry.connection.transport === "managed_cli" && c.req.query("cli_local") === "1";
     const cliArgs = entry.connection.transport === "managed_cli" && c.req.query("cli_args") === "1";

@@ -8,6 +8,7 @@ const { default: worker } = await import(`data:text/javascript;base64,${Buffer.f
 const store = JSON.parse(await readFile('src/worker/data/store.json', 'utf8'));
 const base = 'https://helper.example/api/v2';
 const get = async path => (await worker.request(base + path)).json();
+const env = { ASSETS: { fetch: async request => { try { return new Response(await readFile('public' + new URL(request.url).pathname)); } catch { return new Response('', { status: 404 }); } } } };
 async function collect(tab, query = '') {
     const items = [];
     let cursor = 0;
@@ -219,7 +220,6 @@ test('Transitions.dev, Cinetic Studio and Agent Sprite Forge are listed with pin
 });
 
 test('Gemini API Docs, Google Developer Knowledge, Perplexity and Tencent Map are listed with verified endpoints', async () => {
-    const env = { ASSETS: { fetch: async request => { try { return new Response(await readFile('public' + new URL(request.url).pathname)); } catch { return new Response('', { status: 404 }); } } } };
     const cards = await collect('apps', '&local_mcp=1&mcp_query=1');
     const get = async path => (await worker.request('https://helper.example/api' + path, {}, env)).json();
     const expected = {
@@ -279,6 +279,77 @@ test('Emil, Domain Modeling, Demolab, shadcn and Open Code Review skills are lis
         'gemini-frontend-design': { repo: 'google-gemini/demolab', category: 'creative', dirs: [{ from: 'skills/gemini-frontend-design', to: 'gemini-frontend-design' }] },
         'shadcn': { repo: 'shadcn-ui/ui', category: 'development', dirs: [{ from: 'skills/shadcn', to: 'shadcn' }] },
         'open-code-review-delegate': { repo: 'alibaba/open-code-review', category: 'development', dirs: [{ from: 'skills/open-code-review-delegate', to: 'open-code-review-delegate' }] },
+    };
+    for (const [id, spec] of Object.entries(expected)) {
+        const card = cards.find(entry => entry.id === id);
+        assert.equal(card?.kind, 'skill', id);
+        assert.equal(card.category, spec.category, id);
+        assert.equal(card.published_at, '2026-12-26', id);
+        const recipe = catalog.find(skill => skill.id === id);
+        assert.equal(recipe.source.type, 'github', id);
+        assert.equal(recipe.source.repo, spec.repo, id);
+        assert.match(recipe.source.ref, /^[0-9a-f]{40}$/, id);
+        assert.deepEqual(recipe.dirs, spec.dirs, id);
+        assert.deepEqual(Object.keys(card.skill_contents).sort(), spec.dirs.map(d => d.to).sort(), id);
+        assert.ok(card.examples.length > 0, id);
+    }
+});
+
+test('Firecrawl, Hugging Face, Appwrite, Eastmoney, AssemblyAI and Resend are listed with verified endpoints', async () => {
+    const cards = await collect('apps', '&local_mcp=1&mcp_query=1');
+    const get = async path => (await worker.request('https://helper.example/api' + path, {}, env)).json();
+    const expected = {
+        firecrawl: { category: 'research', url: 'https://mcp.firecrawl.dev/v2/mcp', auth: 'none', icon: 'firecrawl.png', skills: ['firecrawl-search'] },
+        huggingface: { category: 'development', url: 'https://huggingface.co/mcp', auth: 'none', icon: 'huggingface.png', skills: ['huggingface-papers'] },
+        appwrite: { category: 'development', url: 'https://mcp.appwrite.io/', auth: 'oauth', icon: 'appwrite.png', skills: [] },
+        'eastmoney-miaoxiang': { category: 'research', url: 'https://mxapi.eastmoney.com/mxds/mcp', auth: 'fields', icon: 'eastmoney.png', skills: [] },
+        assemblyai: { category: 'creative', url: 'https://mcp.assemblyai.com/mcp', auth: 'fields', icon: 'assemblyai.png', skills: [] },
+        resend: { category: 'productivity', url: 'https://mcp.resend.com/mcp', auth: 'fields', icon: 'resend.png', skills: ['email-best-practices'] },
+    };
+    for (const [id, spec] of Object.entries(expected)) {
+        const card = cards.find(entry => entry.id === id);
+        assert.equal(card?.kind, 'app', id);
+        assert.equal(card.category, spec.category, id);
+        assert.equal(card.published_at, '2026-12-26', id);
+        assert.equal(card.icon, 'https://aipp-helper.xiejingyang.com/agent-plugin-icons/' + spec.icon, id);
+        assert.ok((await readFile('public' + new URL(card.icon).pathname)).length, id);
+        const { app } = await get('/apps/' + id);
+        assert.equal(app.connection.transport, 'http', id);
+        assert.equal(app.connection.url, spec.url, id);
+        assert.equal(app.connection.auth, spec.auth, id);
+        assert.deepEqual(app.skill_ids, spec.skills, id);
+        if (spec.auth === 'fields') {
+            const [field] = app.fields;
+            assert.equal(app.fields.length, 1, id);
+            assert.ok(field.secret && field.required && field.kind === 'password', id);
+            if (id === 'eastmoney-miaoxiang') {
+                assert.equal(field.header, 'em_api_key', id);
+                assert.equal(field.prefix, undefined, id);
+            } else {
+                assert.equal(field.header, 'Authorization', id);
+                assert.equal(field.prefix, 'Bearer ', id);
+            }
+        } else if (spec.auth === 'oauth') {
+            assert.deepEqual(app.fields, [], id);
+            assert.deepEqual(app.connection.scopes, ['openid', 'profile', 'email', 'project:all'], id);
+        } else {
+            assert.deepEqual(app.fields, [], id);
+        }
+        const english = (await get('/apps/' + id + '?lang=en')).app;
+        assert.notEqual(english.description, app.description, id);
+    }
+});
+
+test('Firecrawl, Hugging Face, Resend, ui-ux-pro-max, Agent Browser and Wenku skills are listed with pinned sources', async () => {
+    const cards = await collect('skills', '&local_mcp=1');
+    const catalog = await (await worker.request('https://helper.example/api/skills')).json();
+    const expected = {
+        'firecrawl-search': { repo: 'firecrawl/skills', category: 'research', dirs: [{ from: 'skills/core/firecrawl-search', to: 'firecrawl-search' }] },
+        'huggingface-papers': { repo: 'huggingface/skills', category: 'research', dirs: [{ from: 'skills/huggingface-papers', to: 'huggingface-papers' }] },
+        'email-best-practices': { repo: 'resend/resend-skills', category: 'productivity', dirs: [{ from: 'skills/email-best-practices', to: 'email-best-practices' }] },
+        'ui-ux-pro-max': { repo: 'nextlevelbuilder/ui-ux-pro-max-skill', category: 'creative', dirs: [{ from: '.claude/skills/ui-ux-pro-max', to: 'ui-ux-pro-max' }] },
+        'agent-browser': { repo: 'vercel-labs/agent-browser', category: 'development', dirs: [{ from: 'skills/agent-browser', to: 'agent-browser' }] },
+        'baidu-wenku-aippt-personal': { repo: 'baidu-netdisk/bdpan-storage', category: 'creative', dirs: [{ from: 'skills/baidu-wenku-aippt-personal', to: 'baidu-wenku-aippt-personal' }] },
     };
     for (const [id, spec] of Object.entries(expected)) {
         const card = cards.find(entry => entry.id === id);

@@ -1,4 +1,22 @@
 {
+  "firecrawl-search": {
+    "firecrawl-search": "搜索网页并提取页面内容，发现数据接口和工作流"
+  },
+  "huggingface-papers": {
+    "huggingface-papers": "查询 Hugging Face 论文页与作者、模型、数据集等元数据"
+  },
+  "email-best-practices": {
+    "email-best-practices": "检查邮件内容、投递、认证与合规设置"
+  },
+  "ui-ux-pro-max": {
+    "ui-ux-pro-max": "检索本地设计知识库，为界面风格、配色和交互提供建议"
+  },
+  "agent-browser": {
+    "agent-browser": "用命令行浏览器导航网页、截图、填表和测试界面"
+  },
+  "baidu-wenku-aippt-personal": {
+    "baidu-wenku-aippt-personal": "根据主题一句话生成 AI PPT"
+  },
   "gemini-api-skills": {
     "gemini-api-dev": "开发调用 Gemini API 的代码，覆盖文本、多模态、图像、视频、语音与结构化输出",
     "gemini-api-cli": "用 Gemini CLI 命令行调用 Gemini 模型与工具",
