@@ -88,7 +88,8 @@ type ModelCatalog = { providers: Catalog; models: Record<string, { name?: string
 
 const officialEndpoints: Record<string, string[]> = {
     openai: ["https://api.openai.com/v1"], anthropic: ["https://api.anthropic.com", "https://api.anthropic.com/v1"],
-    google: ["https://generativelanguage.googleapis.com/v1beta"], deepseek: ["https://api.deepseek.com/v1"],
+    google: ["https://generativelanguage.googleapis.com/v1beta"], deepseek: ["https://api.deepseek.com/v1", "https://api.deepseek.com"],
+    groq: ["https://api.groq.com/openai/v1"], xai: ["https://api.x.ai/v1"],
     cohere: ["https://api.cohere.ai/v1"],
 };
 
@@ -166,6 +167,10 @@ export function recommendationCatalog({models, providers}: ModelCatalog, supplem
             const model = m.canonical_model_id ?? (Object.hasOwn(models, id + "/" + code) ? id + "/" + code : undefined);
             return [code, { model, input: m.cost?.input, output: m.cost?.output, tools: m.tool_call,
                 chat: (!m.type || m.type === "chat") && (!m.modalities?.output || m.modalities.output.includes("text")),
+                // Prices use "input" and "output". Input modalities belong to this specific offer.
+                inputs: Array.isArray(m.modalities?.input)
+                    ? m.modalities.input.filter(type => ["text", "image", "audio", "video", "pdf"].includes(type))
+                    : undefined,
                 endpoint: m.provider?.api }];
         }));
         return [id, {endpoints, models: entries}];

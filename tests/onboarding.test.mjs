@@ -20,7 +20,7 @@ test('serves a compatible preset, caches model aliases, and refreshes them on sc
             "deepseek-v6-flash-preview": {name: "V6 Flash Preview", release_date:"2028-01-01"},
             "deepseek-v5-flash": {name: "V5 Flash", release_date:"2027-01-01"},
             "deepseek-v4-pro": {name: "V4 Pro"},
-        } : { 'deepseek-flash': { canonical_model_id:'deepseek/base', cost:{input:0.15,output:0.6}, name: 'DeepSeek Flash Example', limit: {context: 65536, input: 62000, output: 4096} } } },
+        } : { 'deepseek-flash': { canonical_model_id:'deepseek/base', modalities:{input:['text','image'],output:['text','audio']}, cost:{input:0.15,output:0.6}, name: 'DeepSeek Flash Example', limit: {context: 65536, input: 62000, output: 4096} } } },
         relay: { models: {
             'private-label': { id: 'private-label', base_model: 'deepseek/deepseek-flash' },
             'another-alias': { name: 'DeepSeek Flash Example' },
@@ -41,6 +41,8 @@ test('serves a compatible preset, caches model aliases, and refreshes them on sc
         assert.equal(data.schema_version, 1);
         assert.equal(data.recommendation_catalog.providers.deepseek.models["deepseek-flash"].model, "deepseek/base");
         assert.equal(data.recommendation_catalog.providers.deepseek.models["deepseek-flash"].input, 0.15);
+        assert.deepEqual(data.recommendation_catalog.providers.deepseek.models["deepseek-flash"].inputs, ["text","image"]);
+        assert.ok(data.recommendation_catalog.providers.deepseek.endpoints.includes("https://api.deepseek.com"));
         const scores = data.recommendation_catalog.benchmarks["deepseek/base"];
         assert.deepEqual(scores.map(row => row.score), [80,63,70]);
         assert.equal(data.recommendation_catalog.independent_benchmarks["deepseek/base"][0].lowerBetter, true);
@@ -57,6 +59,7 @@ test('serves a compatible preset, caches model aliases, and refreshes them on sc
         const updated = await (await worker.request(url, { headers })).json();
         assert.deepEqual(Object.values(updated.recommended_provider.models), Array(3).fill("deepseek-v5-flash"));
         assert.ok(updated.model_ranking.main[0].aliases.includes("deepseek-v5-flash"));
+        assert.equal(updated.recommendation_catalog.providers.deepseek.models["deepseek-v5-flash"].inputs, undefined);
         assert.equal(fetch.mock.callCount(), 2);
     } finally { globalThis.caches = original; }
 });
