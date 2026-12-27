@@ -1,3 +1,7 @@
+import guides from "./app-guides.json";
+import contents from "./skill-contents.json";
+import { availableApp } from "./availability";
+
 export interface Skill {
     id: string;
     name: string;
@@ -15,7 +19,18 @@ export interface Skill {
     }[];
 }
 
+// Explicit directories keep the installer from selecting sibling skills.
+const appGuides: Skill[] = Object.entries(guides)
+    .filter(([id]) => availableApp(id.slice("aipp-".length), true))
+    .map(([id, guide]) => ({
+        id, name: guide.name, version: "2026-12-27",
+        description: Object.values(contents[id as keyof typeof contents])[0] + "。需连接对应的 AIPP 应用。",
+        source: { type: "zip" as const, url: "https://aipp-helper.xiejingyang.com/app-guides/" + guide.archive },
+        dirs: [{ from: id, to: id }],
+    }));
+
 export const skills: Skill[] = [
+    ...appGuides,
     {
         id: "tencent-news",
         name: "腾讯新闻",

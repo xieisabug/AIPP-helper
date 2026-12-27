@@ -293,5 +293,95 @@
     "generate2dmap": "生成俯视或横版地图、瓦片和视差背景，检查碰撞与可达性",
     "generate2dmedia": "统一管理生图与图生视频的调用路由、API Key 和花费记录",
     "codeart2d": "在明确要求时用代码绘制像素、矢量、地图和视差素材"
+  },
+  "aipp-tencent-docs": {
+    "aipp-tencent-docs": "在腾讯文档定位文件，提取段落和表格依据"
+  },
+  "aipp-gitee": {
+    "aipp-gitee": "用 Gitee 的目录和源码追踪功能实现"
+  },
+  "aipp-todoist": {
+    "aipp-todoist": "在 Todoist 汇总逾期、今日和即将到期的事项"
+  },
+  "aipp-context7": {
+    "aipp-context7": "用 Context7 查找指定库及版本的文档示例"
+  },
+  "aipp-tavily": {
+    "aipp-tavily": "通过 Tavily 搜索并核实近期网页来源"
+  },
+  "aipp-drawio": {
+    "aipp-drawio": "用 draw.io 生成可继续编辑的流程图和架构图"
+  },
+  "aipp-flomo": {
+    "aipp-flomo": "在 flomo 搜索笔记并按主题回顾想法"
+  },
+  "aipp-assemblyai": {
+    "aipp-assemblyai": "从 AssemblyAI 现有转录提取要点、原话和时间码"
+  },
+  "aipp-miro": {
+    "aipp-miro": "从 Miro 画板、便签与连接线提取产品需求"
+  },
+  "aipp-lexiang": {
+    "aipp-lexiang": "从乐享知识库核实制度、流程并附原文链接"
+  },
+  "aipp-pixso": {
+    "aipp-pixso": "将 Pixso 选中图层还原为有尺寸依据的页面"
+  },
+  "aipp-comfy-cloud": {
+    "aipp-comfy-cloud": "在 Comfy Cloud 搜索适合创作需求的模板并核实输入"
+  },
+  "aipp-fireflies": {
+    "aipp-fireflies": "从 Fireflies.ai 转录找出决议、负责人和原话时间点"
+  },
+  "aipp-mapbox": {
+    "aipp-mapbox": "用 Mapbox 实际地点和路网比较出行方案"
+  },
+  "aipp-redis-docs": {
+    "aipp-redis-docs": "按 Redis 版本检索官方命令文档和参数变更"
+  },
+  "aipp-make": {
+    "aipp-make": "在 Make 查看场景连接与最近失败的执行"
+  },
+  "aipp-semrush": {
+    "aipp-semrush": "按地区在 Semrush 比较关键词、意图和竞争难度"
+  },
+  "aipp-yunxiao": {
+    "aipp-yunxiao": "从云效汇总待审合并请求、工作项和失败流水线"
+  },
+  "aipp-cloudbase": {
+    "aipp-cloudbase": "在腾讯云 CloudBase 定位云函数异常及环境差异"
+  },
+  "aipp-hubspot": {
+    "aipp-hubspot": "从 HubSpot 的客户、公司和商机记录生成会前简报"
+  },
+  "aipp-amplitude": {
+    "aipp-amplitude": "比较 Amplitude 用户分组、事件路径和漏斗转化"
+  },
+  "aipp-webflow": {
+    "aipp-webflow": "检查 Webflow 页面和 CMS 链接并整理修复建议"
+  },
+  "aipp-grafana-cloud": {
+    "aipp-grafana-cloud": "在 Grafana Cloud 将告警关联到指标和仪表板"
+  },
+  "aipp-honeycomb": {
+    "aipp-honeycomb": "用 Honeycomb 查询定位慢请求及关联服务"
+  },
+  "aipp-new-relic": {
+    "aipp-new-relic": "从 New Relic 查找事务耗时和错误率异常"
+  },
+  "aipp-descript": {
+    "aipp-descript": "从 Descript 云项目导出已有字幕并整理章节"
+  },
+  "aipp-zapier": {
+    "aipp-zapier": "定位 Zapier 缺少的应用动作和登录授权"
+  },
+  "aipp-adobe-developers": {
+    "aipp-adobe-developers": "核对 Adobe Developer Console 项目、接口和 SDK 文档"
+  },
+  "aipp-netlify": {
+    "aipp-netlify": "从 Netlify 部署记录定位构建失败的步骤"
+  },
+  "aipp-postman": {
+    "aipp-postman": "用 Postman 远程连接查看工作区的集合和请求定义"
   }
 }

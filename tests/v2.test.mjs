@@ -74,7 +74,8 @@ test('apps and skills tabs cover the v1 directory plus official Skills exactly o
         v1.push(...page.items); cursor = page.next_cursor;
     } while (cursor !== null);
     const official = (await (await worker.request('https://helper.example/api/skills')).json()).map(s => s.id);
-    assert.deepEqual([...ids].sort(), [...v1.map(i => i.id), ...official].sort());
+    const extendedOnly = ['aipp-make', 'aipp-adobe-developers', 'aipp-hubspot', 'aipp-lexiang'];
+    assert.deepEqual([...ids].sort(), [...v1.map(i => i.id), ...official.filter(id => !extendedOnly.includes(id))].sort());
     assert.ok(apps.every(card => card.tab === 'apps' && !skillOnly(card)));
     assert.ok(skills.every(card => card.tab === 'skills' && (card.kind === 'skill' || skillOnly(card))));
     assert.ok(skills.some(card => card.id === 'plugins/adobe'));
@@ -153,10 +154,10 @@ test('editorial config only references published items', async () => {
     for (const entry of [...store.featured, ...store.topics]) for (const ref of entry.icons) assert.ok(tabOf.has(ref), ref);
     for (const topic of store.topics) assert.ok(categories.has(topic.target.category));
     for (const tab of ['apps', 'skills']) for (const id of store.rank[tab]) assert.equal(tabOf.get(id), tab, id);
-    const published = new Set([...tabOf.keys(), ...(await collect('apps', '&local_mcp=1&mcp_query=1&mcp_instance=1')).map(card => card.id)]);
-    for (const [id, date] of Object.entries(store.published_at)) { assert.ok(published.has(id), id); assert.match(date, /^\d{4}-\d{2}-\d{2}$/); }
+    const published = new Set([...tabOf.keys(), ...(await collect('apps', '&local_mcp=1&mcp_query=1&mcp_instance=1&mcp_oauth_ext=1')).map(card => card.id)]);
+    for (const [id, date] of Object.entries(store.published_at)) { assert.equal(published.has(id), !["redis-docs","new-relic"].includes(id), id); assert.match(date, /^\d{4}-\d{2}-\d{2}$/); }
     const official = (await (await worker.request('https://helper.example/api/skills')).json()).map(s => s.id);
-    assert.deepEqual(Object.keys(store.skills).sort(), [...official].sort());
+    assert.deepEqual(Object.keys(store.skills).sort(), [...official, "aipp-redis-docs", "aipp-new-relic"].sort());
     for (const meta of Object.values(store.skills)) assert.ok(categories.has(meta.category));
 });
 
@@ -303,7 +304,7 @@ test('Firecrawl, Hugging Face, Appwrite, Eastmoney, AssemblyAI and Resend are li
         huggingface: { category: 'development', url: 'https://huggingface.co/mcp', auth: 'none', icon: 'huggingface.png', skills: ['huggingface-papers'] },
         appwrite: { category: 'development', url: 'https://mcp.appwrite.io/', auth: 'oauth', icon: 'appwrite.png', skills: [] },
         'eastmoney-miaoxiang': { category: 'research', url: 'https://mxapi.eastmoney.com/mxds/mcp', auth: 'fields', icon: 'eastmoney.png', skills: [] },
-        assemblyai: { category: 'creative', url: 'https://mcp.assemblyai.com/mcp', auth: 'fields', icon: 'assemblyai.png', skills: [] },
+        assemblyai: { category: 'creative', url: 'https://mcp.assemblyai.com/mcp', auth: 'fields', icon: 'assemblyai.png', skills: ['aipp-assemblyai'] },
         resend: { category: 'productivity', url: 'https://mcp.resend.com/mcp', auth: 'fields', icon: 'resend.png', skills: ['email-best-practices'] },
     };
     for (const [id, spec] of Object.entries(expected)) {
@@ -386,7 +387,7 @@ test('Miro and GitLab are listed with OAuth endpoints and Tencent News is listed
         assert.equal(app.connection.auth, 'oauth', id);
         assert.deepEqual(app.connection.scopes, spec.scopes, id);
         assert.deepEqual(app.fields, [], id);
-        assert.deepEqual(app.skill_ids, [], id);
+        assert.deepEqual(app.skill_ids, id === 'miro' ? ['aipp-miro'] : [], id);
         const english = (await get('/apps/' + id + '?lang=en')).app;
         assert.notEqual(english.description, app.description, id);
         assert.notEqual(english.notice, app.notice, id);
@@ -469,4 +470,78 @@ test('skill details list exactly the directories installed by explicit GitHub re
             targets.add(dir.to);
         }
     }
+});
+
+const allRemoteFlags = '&local_mcp=1&mcp_query=1&mcp_instance=1&mcp_oauth_ext=1';
+
+test('remote guides are small single-file archives tied to the displayed service and icon', async () => {
+    const apps = await collect('apps', allRemoteFlags);
+    const cards = await collect('skills', allRemoteFlags);
+    const recipes = await (await worker.request('https://helper.example/api/skills')).json();
+    const guides = JSON.parse(await readFile('src/worker/data/app-guides.json', 'utf8'));
+    for (const [id, guide] of Object.entries(guides)) {
+        const appId = id.slice('aipp-'.length);
+        const recipe = recipes.find(s => s.id === id);
+        if (['new-relic', 'redis-docs'].includes(appId)) {
+            assert.ok(!recipe && !cards.some(c => c.id === id) && !apps.some(c => c.id === appId));
+            assert.equal((await worker.request('https://helper.example/api/apps/' + appId + '?lang=en' + allRemoteFlags, {}, env)).status, 404);
+            continue;
+        }
+        const card = cards.find(c => c.id === id);
+        const app = apps.find(a => a.id === appId);
+        assert.ok(app && card && recipe, id);
+        assert.equal(card.publisher, 'AIPP');
+        assert.equal(card.icon, app.icon);
+        assert.ok((await readFile('public' + new URL(app.icon).pathname)).length > 128);
+        assert.equal(card.category, app.category);
+        const detail = await (await worker.request('https://helper.example/api/apps/' + appId + '?lang=en' + allRemoteFlags, {}, env)).json();
+        assert.ok(detail.app.skill_ids.includes(id));
+        assert.equal(detail.app.connection.transport, 'http');
+        assert.deepEqual(recipe.dirs, [{from: id, to: id}]);
+        assert.equal(recipe.source.url, 'https://aipp-helper.xiejingyang.com/app-guides/' + guide.archive);
+        const zip = await readFile('public' + new URL(recipe.source.url).pathname);
+        const source = await readFile('app-guides/' + id + '.md', 'utf8');
+        assert.ok(zip.length < 8192);
+        assert.equal(zip.readUInt32LE(0), 0x04034b50);
+        assert.equal(zip.readUInt16LE(8), 0); // Stored, no compression
+        const end = 30 + zip.readUInt16LE(26);
+        assert.equal(zip.subarray(30, end).toString(), 'guides/' + id + '/SKILL.md');
+        assert.equal(zip.subarray(end + zip.readUInt16LE(28), end + zip.readUInt16LE(28) + zip.readUInt32LE(18)).toString(), source.replaceAll('\r\n', '\n'));
+        assert.equal(zip.readUInt16LE(zip.length - 12), 1); // Single central directory entry
+    }
+});
+
+test('extended OAuth recipes and their guides are hidden on incompatible clients', async () => {
+    const flags = '&mcp_query=1&mcp_instance=1&local_mcp=1';
+    const before = await collect('apps', flags);
+    const current = await collect('apps', allRemoteFlags);
+    const oldSkills = await collect('skills', flags);
+    const details = async id => (await (await worker.request('https://helper.example/api/apps/' + id + '?lang=zh-CN' + allRemoteFlags, {}, env)).json()).app;
+    for (const id of ['make', 'adobe-developers', 'metabase', 'hubspot']) {
+        assert.ok(current.some(c => c.id === id));
+        assert.ok(!before.some(c => c.id === id));
+        assert.ok(!oldSkills.some(c => c.id === 'aipp-' + id));
+        assert.equal((await worker.request('https://helper.example/api/apps/' + id + '?lang=en' + flags, {}, env)).status, 404);
+        const app = await details(id);
+        assert.equal(app.connection.auth, 'oauth');
+        if (id === 'metabase') {
+            assert.equal(app.fields[0].kind, 'metabase_url');
+            assert.deepEqual(app.skill_ids, ['metabase-learning']);
+        } else if (id === 'hubspot') {
+            assert.equal(app.connection.oauth_client_auth, 'client_secret_post');
+            assert.ok(app.fields[1].secret && app.fields[1].required && !app.fields[1].default);
+        } else {
+            assert.equal(app.connection.oauth_client_auth, 'dcr_client_secret_post');
+            assert.deepEqual(app.fields, []);
+        }
+    }
+    for (const prefix of ['https://helper.example/api/apps/page', base + '/apps', base + '/skills']) {
+        const url = prefix + '?lang=zh-CN' + flags;
+        const v = (await (await worker.request(url)).json()).version;
+        assert.equal((await worker.request(url + '&mcp_oauth_ext=1&version=' + v)).status, 409);
+    }
+    const lexiang = await details('lexiang');
+    assert.deepEqual(lexiang.fields.map(f => [f.secret, f.query_param, f.header]), [[true, 'company_from', undefined], [true, undefined, 'Authorization']]);
+    assert.equal((await details('mapbox')).fields[0].prefix, 'Bearer ');
+    assert.equal((await details('postman')).connection.url, 'https://mcp.postman.com/minimal');
 });

@@ -1,0 +1,112 @@
+{
+  "lexiang": {
+    "category": "productivity",
+    "en": "Search Tencent Lexiang knowledge bases and read documents.",
+    "notice": "Enter the company identifier and token separately. Access follows your account."
+  },
+  "pixso": {
+    "category": "creative",
+    "en": "Inspect design files, components and layout specifications.",
+    "notice": "Authorize in your browser. Some features require a developer or full seat."
+  },
+  "comfy-cloud": {
+    "category": "creative",
+    "en": "Find image and video workflows and inspect job results.",
+    "notice": "Sign in to Comfy Cloud. Generation may consume credits. No local ComfyUI required."
+  },
+  "fireflies": {
+    "category": "productivity",
+    "en": "Search meeting transcripts, decisions and action items.",
+    "notice": "Enter a Fireflies API key from Developer Settings. Plan limits apply."
+  },
+  "mapbox": {
+    "category": "research",
+    "en": "Find places and compare routes and travel times.",
+    "notice": "Supply a Mapbox access token. Locations are sent to Mapbox and usage may be billed."
+  },
+  "redis-docs": {
+    "category": "development",
+    "en": "Search Redis documentation for commands and version differences.",
+    "notice": "Public documentation only. No database connection or credentials required."
+  },
+  "make": {
+    "category": "productivity",
+    "en": "Inspect automation scenarios, connections and failed runs.",
+    "notice": "Select your organization and permissions. Running scenarios may trigger external actions and charges."
+  },
+  "semrush": {
+    "category": "commerce",
+    "en": "Research keywords, competitors and search trends.",
+    "notice": "Requires a plan with API access. Queries use your quota."
+  },
+  "yunxiao": {
+    "category": "development",
+    "en": "Review Yunxiao repositories, pull requests, work items and pipelines.",
+    "notice": "Use a personal access token for the central service only. Regional domains are not supported here."
+  },
+  "cloudbase": {
+    "category": "development",
+    "en": "Inspect CloudBase environments, databases and functions.",
+    "notice": "Authorize the mainland China service. Resource changes and deployments may incur charges."
+  },
+  "hubspot": {
+    "category": "commerce",
+    "en": "Look up CRM records and prepare customer briefs.",
+    "notice": "Create a HubSpot MCP connector with redirect URI http://127.0.0.1:42761/oauth/callback and enter its credentials."
+  },
+  "amplitude": {
+    "category": "research",
+    "en": "Compare events, user journeys and conversion funnels.",
+    "notice": "Read access for US data residency only. Check your project region before signing in."
+  },
+  "webflow": {
+    "category": "creative",
+    "en": "Inspect site pages, CMS content and links.",
+    "notice": "Choose allowed sites. Publishing changes can affect live content."
+  },
+  "grafana-cloud": {
+    "category": "development",
+    "en": "Review dashboards, metrics and alerts.",
+    "notice": "Grafana Cloud only. Read and query access may expose logs and business data."
+  },
+  "honeycomb": {
+    "category": "development",
+    "en": "Investigate slow requests and errors by service and time.",
+    "notice": "Read access depends on dataset permissions and query limits."
+  },
+  "new-relic": {
+    "category": "development",
+    "en": "Investigate service latency and errors.",
+    "notice": "US region only. Enable MCP API keys and use a least-privileged user key."
+  },
+  "descript": {
+    "category": "creative",
+    "en": "Find cloud projects and export existing transcripts.",
+    "notice": "Sign in to your cloud projects. Transcription limits and language support vary."
+  },
+  "zapier": {
+    "category": "productivity",
+    "en": "Inspect connected apps and available Zapier actions.",
+    "notice": "Actions can send messages, modify data and use tasks. Check permissions before running."
+  },
+  "adobe-developers": {
+    "category": "development",
+    "en": "Search Adobe developer resources and inspect project settings.",
+    "notice": "Sign in with an Adobe developer account. Management actions can change projects and credentials."
+  },
+  "netlify": {
+    "category": "development",
+    "en": "Inspect site deployments and diagnose build failures.",
+    "notice": "Authorize read access and verify the team and site."
+  },
+  "postman": {
+    "category": "development",
+    "en": "Inspect workspaces, collections and API request definitions.",
+    "notice": "US minimal toolset with an API key. The separate API Discovery skill requires the CLI."
+  },
+  "metabase": {
+    "category": "research",
+    "en": "Explore Metabase dashboards, questions and table metadata.",
+    "notice": "Enable MCP, check the instance HTTPS address and authorize in your browser."
+  }
+}

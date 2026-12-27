@@ -1,0 +1,122 @@
+{
+  "aipp-adobe-developers": {
+    "name": "Adobe for Developers · 开发接入",
+    "archive": "aipp-adobe-developers-315d91eeb6f877f4.zip"
+  },
+  "aipp-amplitude": {
+    "name": "Amplitude · 转化分析",
+    "archive": "aipp-amplitude-1be39cbb3b17f476.zip"
+  },
+  "aipp-assemblyai": {
+    "name": "AssemblyAI · 转录问答",
+    "archive": "aipp-assemblyai-ea082cdf07112519.zip"
+  },
+  "aipp-cloudbase": {
+    "name": "腾讯云 CloudBase · 云函数诊断",
+    "archive": "aipp-cloudbase-d7eaed240c0b5e8c.zip"
+  },
+  "aipp-comfy-cloud": {
+    "name": "Comfy Cloud · 工作流挑选",
+    "archive": "aipp-comfy-cloud-5021cc1ce08d9037.zip"
+  },
+  "aipp-context7": {
+    "name": "Context7 · 版本查证",
+    "archive": "aipp-context7-9badd42aea6c445f.zip"
+  },
+  "aipp-descript": {
+    "name": "Descript · 字幕整理",
+    "archive": "aipp-descript-b8519e858d2921ba.zip"
+  },
+  "aipp-drawio": {
+    "name": "draw.io · 流程图制作",
+    "archive": "aipp-drawio-857d72347c4921c3.zip"
+  },
+  "aipp-fireflies": {
+    "name": "Fireflies.ai · 会议决议",
+    "archive": "aipp-fireflies-56e3f4735d07556a.zip"
+  },
+  "aipp-flomo": {
+    "name": "flomo 浮墨笔记 · 笔记回顾",
+    "archive": "aipp-flomo-28a25a4acadd786b.zip"
+  },
+  "aipp-gitee": {
+    "name": "Gitee · 仓库导览",
+    "archive": "aipp-gitee-bdaa1a513ca97503.zip"
+  },
+  "aipp-grafana-cloud": {
+    "name": "Grafana Cloud · 告警回溯",
+    "archive": "aipp-grafana-cloud-9da3b8af4f6adbb7.zip"
+  },
+  "aipp-honeycomb": {
+    "name": "Honeycomb · 延迟分析",
+    "archive": "aipp-honeycomb-bf8915a778ce4b30.zip"
+  },
+  "aipp-hubspot": {
+    "name": "HubSpot · 客户简报",
+    "archive": "aipp-hubspot-53cccb30740100ef.zip"
+  },
+  "aipp-lexiang": {
+    "name": "腾讯乐享 · 制度检索",
+    "archive": "aipp-lexiang-af6872e6e46ec154.zip"
+  },
+  "aipp-make": {
+    "name": "Make · 场景排查",
+    "archive": "aipp-make-e26e9316fe290255.zip"
+  },
+  "aipp-mapbox": {
+    "name": "Mapbox · 周边与路线",
+    "archive": "aipp-mapbox-704353d824c40197.zip"
+  },
+  "aipp-miro": {
+    "name": "Miro · 白板需求整理",
+    "archive": "aipp-miro-0330115ad8bd9885.zip"
+  },
+  "aipp-netlify": {
+    "name": "Netlify · 构建诊断",
+    "archive": "aipp-netlify-095e046066ccee3d.zip"
+  },
+  "aipp-new-relic": {
+    "name": "New Relic · 性能排查",
+    "archive": "aipp-new-relic-ff0696f264b81529.zip"
+  },
+  "aipp-pixso": {
+    "name": "Pixso · 设计稿还原",
+    "archive": "aipp-pixso-4c1c46eae6e61cd4.zip"
+  },
+  "aipp-postman": {
+    "name": "Postman · 接口查找",
+    "archive": "aipp-postman-c881343191272f7c.zip"
+  },
+  "aipp-redis-docs": {
+    "name": "Redis Docs · 命令查证",
+    "archive": "aipp-redis-docs-abf0420ee4259b84.zip"
+  },
+  "aipp-semrush": {
+    "name": "Semrush · 关键词研究",
+    "archive": "aipp-semrush-2406c1826745da51.zip"
+  },
+  "aipp-tavily": {
+    "name": "Tavily · 来源核验",
+    "archive": "aipp-tavily-965caf1c02e5d863.zip"
+  },
+  "aipp-tencent-docs": {
+    "name": "腾讯文档 · 文档问答",
+    "archive": "aipp-tencent-docs-a1a12771ac2d860b.zip"
+  },
+  "aipp-todoist": {
+    "name": "Todoist · 任务梳理",
+    "archive": "aipp-todoist-d3de46c602453eac.zip"
+  },
+  "aipp-webflow": {
+    "name": "Webflow · 站点链接巡检",
+    "archive": "aipp-webflow-7e394c3db464e69c.zip"
+  },
+  "aipp-yunxiao": {
+    "name": "阿里云云效 · 研发日报",
+    "archive": "aipp-yunxiao-10191e5abe9f1007.zip"
+  },
+  "aipp-zapier": {
+    "name": "Zapier · 连接检查",
+    "archive": "aipp-zapier-da1ab13e76d9ae3d.zip"
+  }
+}

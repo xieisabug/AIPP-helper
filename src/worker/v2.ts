@@ -3,7 +3,8 @@ import translations from "./data/plugin-descriptions.zh-CN.json";
 import skillContents from "./data/skill-contents.json";
 import store from "./data/store.json";
 import { skills } from "./data/skills";
-import { classification, directory, directoryPacks, localEnabled, queryEnabled, instanceEnabled, english, groups, headers, lang, version as directoryVersion, type Lang } from "./apps";
+import guides from "./data/app-guides.json";
+import { extendedOAuth, classification, directory, directoryPacks, localEnabled, queryEnabled, instanceEnabled, english, groups, headers, lang, version as directoryVersion, type Lang } from "./apps";
 
 /**
  * v2 directory for the client's capabilities page: native apps, agent-plugin packs and official
@@ -65,8 +66,8 @@ function finish(draft: Draft, tab: Tab, fallbackDate: string | null = null): Car
         featured_rank: rank[tab].get(draft.id) ?? null, published_at: publishedAt[draft.id] ?? fallbackDate};
 }
 
-function build(language: Lang, local: boolean, query: boolean, instance: boolean): Card[] {
-    const entries = directory(local, query, instance);
+function build(language: Lang, local: boolean, query: boolean, instance: boolean, extended: boolean): Card[] {
+    const entries = directory(local, query, instance, extended);
     const apps = entries.apps.map(app => {
         const plugin = sources.get(app.plugin_source?.path ?? "");
         return finish({id: app.id, kind: "app", name: app.name, publisher: app.publisher,
@@ -82,7 +83,8 @@ function build(language: Lang, local: boolean, query: boolean, instance: boolean
         icon: p.icon ?? iconUrl(packIcons[p.source.path]), icon_dark: p.icon_dark, source: p.source, category: groupOf(p.source.path),
         skill_count: p.skill_count, connector_count: p.connector_count, version: p.version, digest: p.digest,
     }, p.skill_count > 0 && p.connector_count === 0 ? "skills" : "apps"));
-    const official = skills.map(skill => finish({
+    const visible = new Set(apps.map(app => app.id));
+    const official = skills.filter(skill => !Object.hasOwn(guides, skill.id) || visible.has(skill.id.slice("aipp-".length))).map(skill => finish({
         id: skill.id, kind: "skill", name: skill.name, publisher: skillMeta[skill.id]?.publisher ?? "",
         description: skill.description,
         icon: iconUrl(skillMeta[skill.id]?.icon),
@@ -137,24 +139,25 @@ function home(language: Lang, byId: Map<string, Card>, lists: Lists) {
     return {schema_version: 2, version, featured, topics, rankings, tabs};
 }
 
-function buildIndex(language: Lang, local: boolean, query: boolean, instance: boolean) {
-    const all = build(language, local, query, instance);
+function buildIndex(language: Lang, local: boolean, query: boolean, instance: boolean, extended: boolean) {
+    const all = build(language, local, query, instance, extended);
     const byId = new Map(all.map(card => [card.id, card]));
     const lists = Object.fromEntries(TABS.map(tab => {
         const items = all.filter(card => card.tab === tab);
         return [tab, {recommended: order(items, "recommended"), newest: order(items, "newest")}];
     })) as Lists;
     const searchText = new Map(all.map(card => [card.id, `${card.name} ${card.description} ${card.publisher}`.toLowerCase()]));
-    const requestedVersion = version + (local ? ".local" : "") + (query ? ".query" : "") + (instance ? ".instance" : "");
+    const requestedVersion = version + (local ? ".local" : "") + (query ? ".query" : "") + (instance ? ".instance" : "") + (extended ? ".oauth-ext" : "");
     return {lists, searchText, requestedVersion, body: JSON.stringify({...home(language, byId, lists), version: requestedVersion})};
 }
 const indexes = new Map<string, ReturnType<typeof buildIndex>>();
 function index(c: Context) {
     const language = lang(c), local = localEnabled(c), query = queryEnabled(c), instance = instanceEnabled(c);
-    const key = [language, local, query, instance].join("-");
+    const extended = extendedOAuth(c);
+    const key = [language, local, query, instance, extended].join("-");
     let data = indexes.get(key);
     if (!data) {
-        data = buildIndex(language, local, query, instance);
+        data = buildIndex(language, local, query, instance, extended);
         indexes.set(key, data);
     }
     return {key, data};

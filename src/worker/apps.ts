@@ -1,4 +1,6 @@
 import { Hono, type Context } from "hono";
+import remoteApps from "./data/remote-apps.json";
+import { availableApp } from "./data/availability";
 import catalog from "./data/apps.json";
 import plugins from "./data/agent-plugins.json";
 import translations from "./data/plugin-descriptions.zh-CN.json";
@@ -16,6 +18,11 @@ const groups = [
     ["other", "其他", "Other", ""],
 ] as const;
 const classification = new Map(groups.flatMap(g => g[3].split(" ").map(slug => [slug, g[0]] as const)));
+for (const [id, app] of Object.entries(remoteApps)) {
+    const group = groups.find(g => g[0] === app.category);
+    if (group) classification.set(id, group[0]);
+}
+export const extendedOAuth = (c: Context) => c.req.query("mcp_oauth_ext") === "1";
 export const queryEnabled = (c: Context) => c.req.query("mcp_query") === "1";
 function requiresQuery(app: {fields: readonly object[]}) {
     return app.fields.some(field => "query_param" in field);
@@ -24,9 +31,9 @@ export const instanceEnabled = (c: Context) => c.req.query("mcp_instance") === "
 function requiresInstance(app: {fields: readonly {kind: string}[]}) {
     return app.fields.some(field => field.kind === "n8n_url");
 }
-export function directory(local: boolean, query: boolean, instance: boolean) {
+export function directory(local: boolean, query: boolean, instance: boolean, extended: boolean) {
     const apps = (local ? [...catalog.apps, ...localApps] : catalog.apps)
-        .filter(app => (query || !requiresQuery(app)) && (instance || !requiresInstance(app)));
+        .filter(app => availableApp(app.id, extended) && (query || !requiresQuery(app)) && (instance || !requiresInstance(app)));
     const connected = new Set(apps.map(a => a.plugin_source?.path));
     return {apps, packs: directoryPacks.filter(p => !connected.has(p.source.path))};
 }
@@ -76,12 +83,13 @@ const english: Record<string, string> = {
 };
 type Lang = "zh-CN" | "en";
 const lang = (c: Context): Lang => c.req.query("lang") === "en" ? "en" : "zh-CN";
-const byId = new Map(directory(true, true, true).apps.map(a => [a.id, a]));
+for (const [id, app] of Object.entries(remoteApps)) english[id] = app.en;
+const byId = new Map(directory(true, true, true, true).apps.map(a => [a.id, a]));
 const sources = new Map(directoryPacks.map(p => [p.source.path,p]));
 
 export { classification, english, groups, headers, lang, version, type Lang };
-function index(language: Lang, nativeOnly: boolean, managedCli: boolean, local: boolean, query: boolean, instance: boolean) {
-    const {apps, packs} = directory(local, query, instance);
+function index(language: Lang, nativeOnly: boolean, managedCli: boolean, local: boolean, query: boolean, instance: boolean, extended: boolean) {
+    const {apps, packs} = directory(local, query, instance, extended);
     const native = apps.filter(app => managedCli || app.connection.transport !== "managed_cli").map(app => {
         const plugin = sources.get(app.plugin_source?.path ?? "");
         return {id:app.id, name:app.name, publisher:app.publisher, description:language === "en" ? english[app.id] ?? app.description : app.description,
@@ -94,7 +102,7 @@ function index(language: Lang, nativeOnly: boolean, managedCli: boolean, local: 
     const entries = [...native,...extra].map(p => ({...p, description:Array.from(p.description).slice(0,160).join(""),
         group:classification.get(p.id.replace(/^plugins\//,"")) ?? "other"}));
     const sections = groups.map(([id,zh,en]) => ({id,name:language === "en" ? en : zh,items:entries.filter(e=>e.group===id)})).filter(g=>g.items.length);
-    return {entries, sections, home:{version: version + (local ? ".local" : "") + (query ? ".query" : "") + (instance ? ".instance" : ""), categories:sections.map(g=>({id:g.id,name:g.name,total:g.items.length,items:g.items.slice(0,6)}))}};
+    return {entries, sections, home:{version: version + (local ? ".local" : "") + (query ? ".query" : "") + (instance ? ".instance" : "") + (extended ? ".oauth-ext" : ""), categories:sections.map(g=>({id:g.id,name:g.name,total:g.items.length,items:g.items.slice(0,6)}))}};
 }
 // Build only the language and client capability combinations actually requested.
 const indexes = new Map<string, ReturnType<typeof buildIndex>>();
@@ -105,16 +113,17 @@ function directoryIndex(c: Context) {
     const local = localEnabled(c);
     const query = queryEnabled(c);
     const instance = instanceEnabled(c);
-    const key = [language, native, cli, local, query, instance].join("-");
+    const extended = extendedOAuth(c);
+    const key = [language, native, cli, local, query, instance, extended].join("-");
     let data = indexes.get(key);
     if (!data) {
-        data = buildIndex(language, native, cli, local, query, instance);
+        data = buildIndex(language, native, cli, local, query, instance, extended);
         indexes.set(key, data);
     }
     return {key, data};
 }
-function buildIndex(language: Lang, native: boolean, cli: boolean, local: boolean, query: boolean, instance: boolean) {
-    const data = index(language, native, cli, local, query, instance);
+function buildIndex(language: Lang, native: boolean, cli: boolean, local: boolean, query: boolean, instance: boolean, extended: boolean) {
+    const data = index(language, native, cli, local, query, instance, extended);
     const featured = new Set(data.home.categories.flatMap(g=>g.items.map(i=>i.id)));
     const legacyBody = JSON.stringify({...data.home,schema_version:1,apps:catalog.apps.filter(a=>featured.has(a.id) && a.connection.transport === "http")});
     const searchText = new Map(data.entries.map(e=>[e.id,(e.name+" "+e.description+" "+e.publisher).toLowerCase()]));
@@ -158,7 +167,7 @@ appsApi.get("/page", c => {
 });
 appsApi.get("/:id", async c => {
     const entry=byId.get(c.req.param("id"));
-    if (!entry || (requiresInstance(entry) && !instanceEnabled(c)) || (requiresQuery(entry) && !queryEnabled(c)) || (entry.connection.transport === "local_mcp" && !localEnabled(c))) return c.json({error:"app_not_found"},404);
+    if (!entry || !availableApp(entry.id, extendedOAuth(c)) || (requiresInstance(entry) && !instanceEnabled(c)) || (requiresQuery(entry) && !queryEnabled(c)) || (entry.connection.transport === "local_mcp" && !localEnabled(c))) return c.json({error:"app_not_found"},404);
     const language=lang(c);
     const englishNotices: Record<string,string> = {
         "yuque": "Connect to the Yuque API with a personal token. Some skill workflows also require the local Yuque MCP server.",
@@ -202,6 +211,7 @@ appsApi.get("/:id", async c => {
         miro:"Authorize your Miro account in the browser. Available boards and actions depend on your account permissions. Write tools change board content.",
         gitlab:"Authorize your GitLab account in the browser. Available projects and actions depend on your account permissions; you may need to reconnect when the authorization expires. Write tools change project data."
     };
+    for (const [id, app] of Object.entries(remoteApps)) englishNotices[id] = app.notice;
     const localCli = entry.connection.transport === "managed_cli" && c.req.query("cli_local") === "1";
     const cliArgs = entry.connection.transport === "managed_cli" && c.req.query("cli_args") === "1";
     const cliText = entry.connection.transport === "managed_cli" && c.req.query("cli_text") === "1";

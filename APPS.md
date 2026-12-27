@@ -135,3 +135,12 @@ n8n 仅对声明 `mcp_instance=1` 的客户端提供。目录中的 `instance.in
 其他应用使用服务商 MCP。draw.io 免登录，[flomo](https://help.flomoapp.com/advance/mcp/) 使用浏览器授权，[飞常准](https://ai.variflight.com/docs/aviation) 使用 X-API-Key，[百度搜索](https://cloud.baidu.com/doc/qianfan/s/nmweljpt3) 与[个人金山文档](https://bbs.wps.cn/topic/85760) 使用 Bearer，[腾讯会议](https://meeting.tencent.com/support/topic/2233/index.html) 使用 X-Tencent-Meeting-Token 和 X-Skill-Version。工具摘要只对已知工具名提供翻译，客户端连接后从服务端获取实际工具列表。能获取列表不代表账号授权成功。
 
 语雀回归数据在 `tests/fixtures/yuque-cases.json`，按 Gamma 的 AIPP_HTTP_APP_CONTRACT 流程校验请求路径、参数、正文和错误脱敏。发布前检查旧客户端看不到 n8n 和高德，支持对应标记的客户端能查到各自的详情。对照完整目录检查所有关联库 ID、图标和 ElevenLabs 公开元数据。
+
+## AIPP 轻量远程应用和指南
+
+优先使用远程 MCP 或轻量 CLI。可以复用用户已有的应用和运行环境。只计算为接入 MCP 额外下载的服务包、插件、运行时、间接依赖及首次启动资源，分别注明已有环境和缺少环境时的下载量。若必须额外下载几百 MB，通常不建议收录，特别有用的工具可单独评估。是否需要改动项目或启用插件另行说明。每个应用和指南使用对应的专属图标。
+
+- 在 `src/worker/data/apps.json` 声明连接、凭据字段与 `skill_ids`，在 `remote-apps.json` 维护英文文案和分类。AIPP 编写的指南以 `aipp-<应用 ID>` 命名，发布者为 AIPP。独立的厂商技能保留原有发布者。
+- 在 `app-guides/` 编辑 Markdown，运行 `python scripts/build-app-guides.py`，同步检查 `app-guides.json`、`public/app-guides/`、`skill-contents.json` 和 `store.json`。每个 ZIP 只含 `guides/<技能 ID>/SKILL.md`，客户端去掉最外层后按目录安装。更新内容时同步调整技能版本和目录版本。
+- `availability.ts` 管理暂缓应用和扩展授权支持。暂停时应用及 AIPP 配套指南一并隐藏。恢复前验证服务初始化、工具列表及真实只读调用。独立技能的可见性不依赖应用状态。
+- `mcp_oauth_ext=1` 对应 Make、Adobe for Developers、HubSpot 和 Metabase。腾讯乐享使用 `mcp_query=1`，组织标识与令牌分开保存。v1 应用目录和 v2 发现页按能力过滤，分页版本与缓存也要区分。旧版 `/api/skills` 提供安装清单，不依赖上述客户端标记。
