@@ -1,0 +1,13 @@
+{
+  "name": "horizon",
+  "version": "1.0.0",
+  "description": "AIPP 轻量版。用内置搜索汇总指定主题，合并重复报道并附原文。可配合定时任务，无需安装 Horizon。",
+  "author": {
+    "name": "AIPP"
+  },
+  "homepage": "https://github.com/Thysrael/Horizon",
+  "interface": {
+    "displayName": "Horizon · 主题简报",
+    "logo": "./icon.png"
+  }
+}

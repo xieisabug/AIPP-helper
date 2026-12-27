@@ -383,5 +383,32 @@
   },
   "aipp-postman": {
     "aipp-postman": "用 Postman 远程连接查看工作区的集合和请求定义"
+  },
+  "aipp-processon": {
+    "aipp-processon": "将文字整理为可编辑的 ProcessOn 图表"
+  },
+  "aipp-baidu-map-docs": {
+    "aipp-baidu-map-docs": "按平台、SDK 版本和接口名核对百度地图开发文档"
+  },
+  "aipp-lucid": {
+    "aipp-lucid": "从 Lucid 图表梳理职责、流程和交接关系"
+  },
+  "aipp-anarlog": {
+    "aipp-anarlog": "从 Anarlog 云端快照追溯决议与会议原话"
+  },
+  "aipp-prisma": {
+    "aipp-prisma": "核对 Prisma 托管数据库、项目与环境"
+  },
+  "aipp-aws-core": {
+    "aipp-aws-core": "查询 AWS 服务文档、区域可用性及已授权资源"
+  },
+  "aipp-fenxiang": {
+    "aipp-fenxiang": "查询粉象商品历史价格、同款报价及优惠条件"
+  },
+  "aipp-didi": {
+    "aipp-didi": "查询滴滴预估费用并生成跳转链接，由用户在 App 完成叫车"
+  },
+  "aipp-amap-ride": {
+    "aipp-amap-ride": "查询高德打车的上车点、车型与费用估算"
   }
 }

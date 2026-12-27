@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "firebase": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./firebase.cjs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "key": "084fbeedb61635819e8068e5",
+  "source": {
+    "repo": "xieisabug/AIPP-helper",
+    "git_ref": "HEAD",
+    "path": "plugins/godot-editor"
+  },
+  "digest": "f66438b4205806aea10bc4fd76aa8273fe9cb40ff4f9b37dce880839c3609e59",
+  "name": "Godot Editor MCP",
+  "version": "1.0.0",
+  "description": "读取 Godot 场景树并诊断布局。需已装 Godot、Python 3.11+、uvx，在目标项目启用同版插件。首次约 27 MB，官方验证版本为 Godot 4.8。",
+  "publisher": "AIPP",
+  "manifest": {
+    "name": "godot-editor",
+    "version": "1.0.0",
+    "description": "读取 Godot 场景树并诊断布局。需已装 Godot、Python 3.11+、uvx，在目标项目启用同版插件。首次约 27 MB，官方验证版本为 Godot 4.8。",
+    "author": {
+      "name": "AIPP"
+    },
+    "homepage": "https://github.com/hybridindie/godot-mcp/releases/tag/2026.12.11",
+    "interface": {
+      "displayName": "Godot Editor MCP",
+      "logo": "./icon.png"
+    }
+  },
+  "skills": [
+    {
+      "id": "agent_plugin:084fbeedb61635819e8068e5/skills/aipp-godot-editor",
+      "path": "skills/aipp-godot-editor/SKILL.md",
+      "kind": "skill",
+      "name": "aipp-godot-editor",
+      "description": "连接已打开的 Godot 编辑器，读取场景树、节点、布局和运行状态。",
+      "content": "---\nname: aipp-godot-editor\ndescription: 连接已打开的 Godot 编辑器，读取场景树、节点、布局和运行状态。\n---\n\n# Godot Editor MCP\n\n需在目标项目安装并启用 2026.12.11 的 Godot Editor MCP - Addon。配套插件见 https://github.com/hybridindie/godot-mcp/releases/tag/2026.12.11 中的 godot_mcp_addon.zip。未获项目变更授权时只说明安装方式，不修改项目。无需重新下载 Godot。\n\n服务默认使用 9080 端口。如遇 Windows 端口保留或占用，可在 AIPP 能力包连接的环境变量中填入 `{\"GODOT_MCP_BRIDGE_URL\":\"ws://127.0.0.1:19080\"}`，并在 Godot 插件中设置相同的本机地址和端口。重新连接后再核对项目。不要修改系统端口保留规则。\n\n先运行 godot_health_check 或 godot_get_server_info，确认版本和连接的项目。多个项目时必须定位用户指定的那个。读取树、节点和关联脚本后给出节点路径和证据。修改前先预览变更，保留原值，改后重读。服务启动成功不代表项目已连接。\n",
+      "files": []
+    }
+  ],
+  "servers": [
+    {
+      "name": "godot-editor",
+      "config": {
+        "type": "stdio",
+        "command": "uvx",
+        "args": [
+          "--no-python-downloads",
+          "--no-build",
+          "--from",
+          "godot-editor-mcp==2026.12.11",
+          "godot-editor-mcp"
+        ]
+      },
+      "reason": null
+    }
+  ],
+  "notices": [],
+  "files": [
+    ".codex-plugin/plugin.json",
+    ".mcp.json",
+    "icon.png",
+    "skills/aipp-godot-editor/SKILL.md"
+  ],
+  "installed_revision": null,
+  "locally_modified": false,
+  "file_hashes": {
+    ".codex-plugin/plugin.json": "0a36427ebad6b0d6255ce5e9e51a51508f36397cc871c23a81d70f999229d07c",
+    ".mcp.json": "4dc1cdfbaf3ac7b00e5516b49699b6ca352f76052b209e1db564173668f840cf",
+    "icon.png": "80c5339f50d790689f27f0f8f40375889369c94838df83988efa6fc155faf999",
+    "skills/aipp-godot-editor/SKILL.md": "8f851a85b8199f34a1bc8655df49ffac3c96dcb6c7172bd0b2d072abba080cd9"
+  },
+  "icon": "data:image/png;base64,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",
+  "permissions": {
+    ".codex-plugin/plugin.json": 420,
+    ".mcp.json": 420,
+    "icon.png": 420,
+    "skills/aipp-godot-editor/SKILL.md": 420
+  },
+  "content_digest": "d7f01c3773fe17eebb0b98733721c001916c783365b490adf7db1f113e0ecc05",
+  "agents": [],
+  "dependencies": [],
+  "revision": "9207465cc99e2bdd2a14b1c0bf8f9d6a63289983"
+}

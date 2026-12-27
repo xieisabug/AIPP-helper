@@ -1,0 +1,79 @@
+{
+  "key": "c2b6008b62669f6134f3726b",
+  "source": {
+    "repo": "xieisabug/AIPP-helper",
+    "git_ref": "HEAD",
+    "path": "plugins/firebase"
+  },
+  "digest": "65ae31daa821c021252fe578d1dceeb72d3fe9198fcadc431b90a081a573a52b",
+  "name": "Firebase",
+  "version": "1.0.0",
+  "description": "复用电脑上已登录的 Firebase CLI 查询项目和 Firestore。需要 Node.js、支持 mcp 的 Firebase CLI 和项目读取权限，不自动安装 CLI。",
+  "publisher": "AIPP",
+  "manifest": {
+    "name": "firebase",
+    "version": "1.0.0",
+    "description": "复用电脑上已登录的 Firebase CLI 查询项目和 Firestore。需要 Node.js、支持 mcp 的 Firebase CLI 和项目读取权限，不自动安装 CLI。",
+    "author": {
+      "name": "AIPP"
+    },
+    "homepage": "https://firebase.google.com/docs/ai-assistance/mcp-server",
+    "interface": {
+      "displayName": "Firebase",
+      "logo": "./icon.png"
+    }
+  },
+  "skills": [
+    {
+      "id": "agent_plugin:c2b6008b62669f6134f3726b/skills/aipp-firebase",
+      "path": "skills/aipp-firebase/SKILL.md",
+      "kind": "skill",
+      "name": "aipp-firebase",
+      "description": "在 AIPP 中使用本机 Firebase 连接查项目、应用与 Firestore 数据结构。",
+      "content": "---\nname: aipp-firebase\ndescription: 在 AIPP 中使用本机 Firebase 连接查项目、应用与 Firestore 数据结构。\n---\n\n# Firebase\n\n先确认用户的 CLI 当前账号和目标项目 ID。可用工具由 CLI 版本决定，按列表选择项目和读取操作。能力包从独立目录启动，不把该目录当成用户工程。需要工作区上下文时先向用户核对现有项目路径，禁止在能力包内初始化项目。\n\n只查元数据时先列数据库和集合，需样本时限制条数并隐去个人字段。不要向会话输出登录凭据。部署、改规则、删数据必须另有明确授权，缺少目标或工具时列出限制。登录失败时请用户在本机运行 firebase login，然后重新连接。\n",
+      "files": []
+    }
+  ],
+  "servers": [
+    {
+      "name": "firebase",
+      "config": {
+        "type": "stdio",
+        "command": "node",
+        "args": [
+          "./firebase.cjs"
+        ]
+      },
+      "reason": null
+    }
+  ],
+  "notices": [],
+  "files": [
+    ".codex-plugin/plugin.json",
+    ".mcp.json",
+    "firebase.cjs",
+    "icon.png",
+    "skills/aipp-firebase/SKILL.md"
+  ],
+  "installed_revision": null,
+  "locally_modified": false,
+  "file_hashes": {
+    ".codex-plugin/plugin.json": "ffe6e1911bb2ff917e1008685100e65fdd333520a2fe5e45a010a1ff11153439",
+    ".mcp.json": "2e864b93ed1cfc18e241af76a700b64164d3599d24806c9a9b14a4979d6dbf23",
+    "firebase.cjs": "005316150dbd8577b1c8a37a8d879dcda43ef2f427ecac09335b41033d14a52f",
+    "icon.png": "c4544ea469b5f5e3a754c390bde6842d1aa00d5f5cabb41e852155f76c1654cc",
+    "skills/aipp-firebase/SKILL.md": "26e91ebf7a061d6bbda9a92f0570f96b759584af21fd403540a4d9bcb961c200"
+  },
+  "icon": "data:image/png;base64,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",
+  "permissions": {
+    ".codex-plugin/plugin.json": 420,
+    ".mcp.json": 420,
+    "firebase.cjs": 420,
+    "icon.png": 420,
+    "skills/aipp-firebase/SKILL.md": 420
+  },
+  "content_digest": "fb2ab39489367508d2e2b9e2b5470dc7c9ff39f995a008893f5a27815e8c5870",
+  "agents": [],
+  "dependencies": [],
+  "revision": "9207465cc99e2bdd2a14b1c0bf8f9d6a63289983"
+}

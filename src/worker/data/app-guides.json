@@ -3,13 +3,29 @@
     "name": "Adobe for Developers · 开发接入",
     "archive": "aipp-adobe-developers-315d91eeb6f877f4.zip"
   },
+  "aipp-amap-ride": {
+    "name": "高德打车 · 行前询价",
+    "archive": "aipp-amap-ride-463cf77f6e3ef075.zip"
+  },
   "aipp-amplitude": {
     "name": "Amplitude · 转化分析",
     "archive": "aipp-amplitude-1be39cbb3b17f476.zip"
   },
+  "aipp-anarlog": {
+    "name": "Anarlog · 会议决议",
+    "archive": "aipp-anarlog-3d7909ec116bac80.zip"
+  },
   "aipp-assemblyai": {
     "name": "AssemblyAI · 转录问答",
     "archive": "aipp-assemblyai-ea082cdf07112519.zip"
+  },
+  "aipp-aws-core": {
+    "name": "AWS Core · 文档与区域",
+    "archive": "aipp-aws-core-b710ebd2ba318d27.zip"
+  },
+  "aipp-baidu-map-docs": {
+    "name": "百度地图开发者文档 · SDK 文档查询",
+    "archive": "aipp-baidu-map-docs-e31539420b8c80c1.zip"
   },
   "aipp-cloudbase": {
     "name": "腾讯云 CloudBase · 云函数诊断",
@@ -27,9 +43,17 @@
     "name": "Descript · 字幕整理",
     "archive": "aipp-descript-b8519e858d2921ba.zip"
   },
+  "aipp-didi": {
+    "name": "滴滴出行 · 行程估价",
+    "archive": "aipp-didi-9b73769e2a52093c.zip"
+  },
   "aipp-drawio": {
     "name": "draw.io · 流程图制作",
     "archive": "aipp-drawio-857d72347c4921c3.zip"
+  },
+  "aipp-fenxiang": {
+    "name": "粉象网购省钱管家 · 同款比价",
+    "archive": "aipp-fenxiang-3d83b88be6ccda52.zip"
   },
   "aipp-fireflies": {
     "name": "Fireflies.ai · 会议决议",
@@ -59,6 +83,10 @@
     "name": "腾讯乐享 · 制度检索",
     "archive": "aipp-lexiang-af6872e6e46ec154.zip"
   },
+  "aipp-lucid": {
+    "name": "Lucid · 团队图表",
+    "archive": "aipp-lucid-f6287a8a4e7cddc2.zip"
+  },
   "aipp-make": {
     "name": "Make · 场景排查",
     "archive": "aipp-make-e26e9316fe290255.zip"
@@ -86,6 +114,14 @@
   "aipp-postman": {
     "name": "Postman · 接口查找",
     "archive": "aipp-postman-c881343191272f7c.zip"
+  },
+  "aipp-prisma": {
+    "name": "Prisma · 数据库环境",
+    "archive": "aipp-prisma-069382ef9752bde9.zip"
+  },
+  "aipp-processon": {
+    "name": "ProcessOn · 流程图与思维导图",
+    "archive": "aipp-processon-7f62006d6e9101ec.zip"
   },
   "aipp-redis-docs": {
     "name": "Redis Docs · 命令查证",

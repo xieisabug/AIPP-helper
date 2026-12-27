@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "excalidraw": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "--ignore-scripts",
+        "--registry=https://registry.npmjs.org/",
+        "mcp-excalidraw-server@2.2.0"
+      ]
+    }
+  }
+}

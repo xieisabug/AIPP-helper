@@ -1,0 +1,13 @@
+{
+  "name": "doc2x",
+  "version": "1.0.0",
+  "description": "解析 PDF、图片中的表格和公式。需 Node.js、npm 及 DOC2X_API_KEY，首次约 4.4 MB。文件会上传 Doc2X，可能按页计费。",
+  "author": {
+    "name": "AIPP"
+  },
+  "homepage": "https://github.com/NoEdgeAI/doc2x-mcp",
+  "interface": {
+    "displayName": "Doc2X",
+    "logo": "./icon.png"
+  }
+}

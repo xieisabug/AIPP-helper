@@ -1,0 +1,166 @@
+{
+  "revision": "9207465cc99e2bdd2a14b1c0bf8f9d6a63289983",
+  "entries": [
+    {
+      "key": "c2b6008b62669f6134f3726b",
+      "source": {
+        "repo": "xieisabug/AIPP-helper",
+        "git_ref": "HEAD",
+        "path": "plugins/firebase"
+      },
+      "digest": "65ae31daa821c021252fe578d1dceeb72d3fe9198fcadc431b90a081a573a52b",
+      "name": "Firebase",
+      "version": "1.0.0",
+      "category": "development",
+      "description": "Inspect projects and Firestore using an existing signed-in Firebase CLI with MCP support and Node.js. No automatic CLI installation.",
+      "archive": {
+        "path": "/agent-plugin-archives/c2b6008b62669f6134f3726b-b6c4b22bc0d7dba9fea85d988828de2e640fbe1c883a5c0c7b6734cb8bd8f5b9.zip",
+        "bytes": 6404,
+        "sha256": "b6c4b22bc0d7dba9fea85d988828de2e640fbe1c883a5c0c7b6734cb8bd8f5b9"
+      },
+      "skill_count": 1,
+      "connector_count": 1,
+      "icon_dark": null,
+      "icon_small": null,
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/firebase-basics.png"
+    },
+    {
+      "key": "0efc7f942bb4e3db8882d12a",
+      "source": {
+        "repo": "xieisabug/AIPP-helper",
+        "git_ref": "HEAD",
+        "path": "plugins/chrome-devtools"
+      },
+      "digest": "9768d4aee60e86e5392b29e4f15cddf670e6b8ec5e86344dc69be5b5531521c2",
+      "name": "Chrome DevTools",
+      "version": "1.0.0",
+      "category": "development",
+      "description": "Inspect pages and performance in an isolated Chrome session. Requires installed Chrome, Node.js and npm. First connection downloads about 2.5 MB.",
+      "archive": {
+        "path": "/agent-plugin-archives/0efc7f942bb4e3db8882d12a-27feb199854457097a4c7ffea295659b5ba5186aeaaed33cc3639479101e3190.zip",
+        "bytes": 4803,
+        "sha256": "27feb199854457097a4c7ffea295659b5ba5186aeaaed33cc3639479101e3190"
+      },
+      "skill_count": 1,
+      "connector_count": 1,
+      "icon_dark": null,
+      "icon_small": null,
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/chrome-devtools.png"
+    },
+    {
+      "key": "3a63b85e885e9b737291af3e",
+      "source": {
+        "repo": "xieisabug/AIPP-helper",
+        "git_ref": "HEAD",
+        "path": "plugins/doc2x"
+      },
+      "digest": "7999cef7146e8a458ea11acb09e82c6e5633efff7c26e331c100b569767dd2c1",
+      "name": "Doc2X",
+      "version": "1.0.0",
+      "category": "productivity",
+      "description": "Extract tables and formulas from PDFs and images. Requires Node.js, npm and DOC2X_API_KEY. About 4.4 MB. Uploads may incur charges.",
+      "archive": {
+        "path": "/agent-plugin-archives/3a63b85e885e9b737291af3e-2fc7e7d78959f4086e737e6e1b686ab3fe954f18c5a61e3544b16b917b5d3bec.zip",
+        "bytes": 16174,
+        "sha256": "2fc7e7d78959f4086e737e6e1b686ab3fe954f18c5a61e3544b16b917b5d3bec"
+      },
+      "skill_count": 1,
+      "connector_count": 1,
+      "icon_dark": null,
+      "icon_small": null,
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/doc2x.png"
+    },
+    {
+      "key": "8a9663d341e05dcb29425f18",
+      "source": {
+        "repo": "xieisabug/AIPP-helper",
+        "git_ref": "HEAD",
+        "path": "plugins/excalidraw"
+      },
+      "digest": "cc998bb052a264440e062421648e43750481ef70e1ac6ec12658f49224c26759",
+      "name": "Excalidraw",
+      "version": "1.0.0",
+      "category": "creative",
+      "description": "Build editable diagrams on a local canvas. Requires Node.js 20+ and npm. About 14 MB. Starts a local canvas service.",
+      "archive": {
+        "path": "/agent-plugin-archives/8a9663d341e05dcb29425f18-72e3fbd8e776ac903062954a19f2f661ae6a703043c24de6da2b82c5784f97fb.zip",
+        "bytes": 3681,
+        "sha256": "72e3fbd8e776ac903062954a19f2f661ae6a703043c24de6da2b82c5784f97fb"
+      },
+      "skill_count": 1,
+      "connector_count": 1,
+      "icon_dark": null,
+      "icon_small": null,
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/excalidraw.png"
+    },
+    {
+      "key": "084fbeedb61635819e8068e5",
+      "source": {
+        "repo": "xieisabug/AIPP-helper",
+        "git_ref": "HEAD",
+        "path": "plugins/godot-editor"
+      },
+      "digest": "f66438b4205806aea10bc4fd76aa8273fe9cb40ff4f9b37dce880839c3609e59",
+      "name": "Godot Editor MCP",
+      "version": "1.0.0",
+      "category": "development",
+      "description": "Inspect a Godot scene tree. Requires installed Godot, Python 3.11+, uvx and a matching project addon. About 27 MB. Tested upstream on 4.8.",
+      "archive": {
+        "path": "/agent-plugin-archives/084fbeedb61635819e8068e5-e902568e7d46418941e1b241719f708d13ebbd9aeb567b9b19e307854018551d.zip",
+        "bytes": 4149,
+        "sha256": "e902568e7d46418941e1b241719f708d13ebbd9aeb567b9b19e307854018551d"
+      },
+      "skill_count": 1,
+      "connector_count": 1,
+      "icon_dark": null,
+      "icon_small": null,
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/godot.png"
+    },
+    {
+      "key": "b5e723d452b8e1a77f9768ff",
+      "source": {
+        "repo": "xieisabug/AIPP-helper",
+        "git_ref": "HEAD",
+        "path": "plugins/horizon"
+      },
+      "digest": "4ca3bf2c402649a2a38804e3e509ce1df004379cdec181e5d413f047e7397957",
+      "name": "Horizon · 主题简报",
+      "version": "1.0.0",
+      "category": "research",
+      "description": "An AIPP-native topic digest with source links and optional scheduling. No Horizon installation required.",
+      "archive": {
+        "path": "/agent-plugin-archives/b5e723d452b8e1a77f9768ff-423ba0e16103f1b96b24595b011630952d4c88509c9edfab48cae5fac98985be.zip",
+        "bytes": 3664,
+        "sha256": "423ba0e16103f1b96b24595b011630952d4c88509c9edfab48cae5fac98985be"
+      },
+      "skill_count": 1,
+      "connector_count": 0,
+      "icon_dark": null,
+      "icon_small": null,
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/horizon.png"
+    },
+    {
+      "key": "f8feb6f78a954973ffba6af7",
+      "source": {
+        "repo": "xieisabug/AIPP-helper",
+        "git_ref": "HEAD",
+        "path": "plugins/visual-explainer"
+      },
+      "digest": "f90af696fbf7b1e228fceee93caec2d4dda6dbb8e20bd70c383bbb7a5a5d447a",
+      "name": "Visual Explainer · 交互图解",
+      "version": "1.0.0",
+      "category": "creative",
+      "description": "Explain flows, changes and data with native AIPP interactive previews. No extra installation required.",
+      "archive": {
+        "path": "/agent-plugin-archives/f8feb6f78a954973ffba6af7-91a2312fc9f0e5282a6353ed695f009ee5f650b6cb6d9b5fffd673fd80040045.zip",
+        "bytes": 4997,
+        "sha256": "91a2312fc9f0e5282a6353ed695f009ee5f650b6cb6d9b5fffd673fd80040045"
+      },
+      "skill_count": 1,
+      "connector_count": 0,
+      "icon_dark": null,
+      "icon_small": null,
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/visual-explainer.png"
+    }
+  ]
+}

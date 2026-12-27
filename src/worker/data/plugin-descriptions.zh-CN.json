@@ -61,5 +61,12 @@
   "plugins/twilio-developer-kit": "选择合适的 Twilio API，开发消息、通信、验证和邮件集成。",
   "plugins/vercel": "使用 Vercel 部署应用、管理项目并诊断构建问题。",
   "plugins/zoom": "查看 Zoom 会议并处理相关的沟通和协作事项。",
-  "plugins/zotero": "搜索 Zotero 文献库、读取条目并生成引用。"
+  "plugins/zotero": "搜索 Zotero 文献库、读取条目并生成引用。",
+  "plugins/firebase": "复用电脑上已登录的 Firebase CLI 查询项目和 Firestore。需要 Node.js、支持 mcp 的 Firebase CLI 和项目读取权限，不自动安装 CLI。",
+  "plugins/chrome-devtools": "用独立的 Chrome 会话检查页面、控制台和加载速度。需要已安装的 Chrome、Node.js 和 npm，首次连接约下载 2.5 MB。",
+  "plugins/doc2x": "解析 PDF、图片中的表格和公式。需 Node.js、npm 及 DOC2X_API_KEY，首次约 4.4 MB。文件会上传 Doc2X，可能按页计费。",
+  "plugins/excalidraw": "用本机白板制作可编辑的流程图和架构图。需 Node.js 20+ 和 npm，首次约 14 MB。会启动本地画布服务。",
+  "plugins/godot-editor": "读取 Godot 场景树并诊断布局。需已装 Godot、Python 3.11+、uvx，在目标项目启用同版插件。首次约 27 MB，官方验证版本为 Godot 4.8。",
+  "plugins/horizon": "AIPP 轻量版。用内置搜索汇总指定主题，合并重复报道并附原文。可配合定时任务，无需安装 Horizon。",
+  "plugins/visual-explainer": "AIPP 轻量版。把复杂流程、方案差异或数据做成可交互图解，直接在 AIPP 预览，无需另装程序。"
 }

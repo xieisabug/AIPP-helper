@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "doc2x": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "--ignore-scripts",
+        "--registry=https://registry.npmjs.org/",
+        "@noedgeai-org/doc2x-mcp@0.1.7"
+      ],
+      "env": {
+        "DOC2X_API_KEY": "${DOC2X_API_KEY}"
+      }
+    }
+  }
+}

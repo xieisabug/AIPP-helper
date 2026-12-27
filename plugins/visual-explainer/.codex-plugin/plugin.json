@@ -1,0 +1,13 @@
+{
+  "name": "visual-explainer",
+  "version": "1.0.0",
+  "description": "AIPP 轻量版。把复杂流程、方案差异或数据做成可交互图解，直接在 AIPP 预览，无需另装程序。",
+  "author": {
+    "name": "AIPP"
+  },
+  "homepage": "https://github.com/nicobailon/visual-explainer",
+  "interface": {
+    "displayName": "Visual Explainer · 交互图解",
+    "logo": "./icon.png"
+  }
+}

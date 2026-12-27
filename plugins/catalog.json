@@ -1,0 +1,37 @@
+{
+  "firebase": {
+    "category": "development",
+    "description": "Inspect projects and Firestore using an existing signed-in Firebase CLI with MCP support and Node.js. No automatic CLI installation.",
+    "icon": "firebase-basics.png"
+  },
+  "chrome-devtools": {
+    "category": "development",
+    "description": "Inspect pages and performance in an isolated Chrome session. Requires installed Chrome, Node.js and npm. First connection downloads about 2.5 MB.",
+    "icon": "chrome-devtools.png"
+  },
+  "doc2x": {
+    "category": "productivity",
+    "description": "Extract tables and formulas from PDFs and images. Requires Node.js, npm and DOC2X_API_KEY. About 4.4 MB. Uploads may incur charges.",
+    "icon": "doc2x.png"
+  },
+  "excalidraw": {
+    "category": "creative",
+    "description": "Build editable diagrams on a local canvas. Requires Node.js 20+ and npm. About 14 MB. Starts a local canvas service.",
+    "icon": "excalidraw.png"
+  },
+  "godot-editor": {
+    "category": "development",
+    "description": "Inspect a Godot scene tree. Requires installed Godot, Python 3.11+, uvx and a matching project addon. About 27 MB. Tested upstream on 4.8.",
+    "icon": "godot.png"
+  },
+  "horizon": {
+    "category": "research",
+    "description": "An AIPP-native topic digest with source links and optional scheduling. No Horizon installation required.",
+    "icon": "horizon.png"
+  },
+  "visual-explainer": {
+    "category": "creative",
+    "description": "Explain flows, changes and data with native AIPP interactive previews. No extra installation required.",
+    "icon": "visual-explainer.png"
+  }
+}

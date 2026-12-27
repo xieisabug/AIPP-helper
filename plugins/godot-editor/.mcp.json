@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "godot-editor": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--no-python-downloads",
+        "--no-build",
+        "--from",
+        "godot-editor-mcp==2026.12.11",
+        "godot-editor-mcp"
+      ]
+    }
+  }
+}

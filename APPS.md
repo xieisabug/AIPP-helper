@@ -144,3 +144,14 @@ n8n 仅对声明 `mcp_instance=1` 的客户端提供。目录中的 `instance.in
 - 在 `app-guides/` 编辑 Markdown，运行 `python scripts/build-app-guides.py`，同步检查 `app-guides.json`、`public/app-guides/`、`skill-contents.json` 和 `store.json`。每个 ZIP 只含 `guides/<技能 ID>/SKILL.md`，客户端去掉最外层后按目录安装。更新内容时同步调整技能版本和目录版本。
 - `availability.ts` 管理暂缓应用和扩展授权支持。暂停时应用及 AIPP 配套指南一并隐藏。恢复前验证服务初始化、工具列表及真实只读调用。独立技能的可见性不依赖应用状态。
 - `mcp_oauth_ext=1` 对应 Make、Adobe for Developers、HubSpot 和 Metabase。腾讯乐享使用 `mcp_query=1`，组织标识与令牌分开保存。v1 应用目录和 v2 发现页按能力过滤，分页版本与缓存也要区分。旧版 `/api/skills` 提供安装清单，不依赖上述客户端标记。
+
+## 本地能力包与独立 Skill
+
+`plugins/catalog.json` 登记由 AIPP 维护的目录项。每个目录含清单、专属图标和一个 Skill。需要本机服务的包另有 `.mcp.json`。运行 `python scripts/build-aipp-packs.py` 生成归档、预览和 `aipp-packs.json`。打包时统一文本换行符，文件摘要、权限摘要和来源键与桌面安装器一致。仓库来源使用 `xieisabug/AIPP-helper` 的 `HEAD`，与使用 `main` 的剪映存量发布分开查询。安装包由 Helper 下发。更新时同步版本、中文介绍、发布日期和测试。
+
+- Firebase 复用 PATH 里的 CLI，启动参数为 `mcp --only firestore`。还会显示核心工具，权限以实际账号为准。能力包不自动安装 CLI。连接前用支持 MCP 的版本在本机登录。
+- Chrome DevTools、Doc2X 和 Excalidraw 只在用户连接时用 npx 启动固定版本。Chrome 使用隔离会话，关闭用量统计和 CrUX 查询。Doc2X 凭据只填连接环境变量 `DOC2X_API_KEY`。Excalidraw 使用本地画布。
+- Godot 通过 uvx 使用已有 Python。编辑器项目需自行启用同版插件。Windows 若保留端口 9080，可在连接环境变量设置 `GODOT_MCP_BRIDGE_URL` 为 `ws://127.0.0.1:19080` 并同步调整插件地址。仅检测工具列表不能证明已经连接项目。
+- Horizon 和 Visual Explainer 是 AIPP 自编的轻量技能，复用已有工具，不包含原项目的运行环境、独立后端或视频渲染组件。
+
+远程应用中，百度地图开发者文档、滴滴出行、高德打车使用 `mcp_query=1`。打车指南只做询价和跳转。指南不会过滤厂商返回的高权限工具，账号拥有下单权限时应在 AIPP 管理工具的启用范围。

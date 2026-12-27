@@ -1,0 +1,13 @@
+{
+  "name": "chrome-devtools",
+  "version": "1.0.0",
+  "description": "用独立的 Chrome 会话检查页面、控制台和加载速度。需要已安装的 Chrome、Node.js 和 npm，首次连接约下载 2.5 MB。",
+  "author": {
+    "name": "AIPP"
+  },
+  "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "interface": {
+    "displayName": "Chrome DevTools",
+    "logo": "./icon.png"
+  }
+}

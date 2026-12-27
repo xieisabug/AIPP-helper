@@ -1,0 +1,13 @@
+{
+  "name": "firebase",
+  "version": "1.0.0",
+  "description": "复用电脑上已登录的 Firebase CLI 查询项目和 Firestore。需要 Node.js、支持 mcp 的 Firebase CLI 和项目读取权限，不自动安装 CLI。",
+  "author": {
+    "name": "AIPP"
+  },
+  "homepage": "https://firebase.google.com/docs/ai-assistance/mcp-server",
+  "interface": {
+    "displayName": "Firebase",
+    "logo": "./icon.png"
+  }
+}

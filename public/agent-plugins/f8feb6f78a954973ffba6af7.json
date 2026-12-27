@@ -1,0 +1,61 @@
+{
+  "key": "f8feb6f78a954973ffba6af7",
+  "source": {
+    "repo": "xieisabug/AIPP-helper",
+    "git_ref": "HEAD",
+    "path": "plugins/visual-explainer"
+  },
+  "digest": "f90af696fbf7b1e228fceee93caec2d4dda6dbb8e20bd70c383bbb7a5a5d447a",
+  "name": "Visual Explainer · 交互图解",
+  "version": "1.0.0",
+  "description": "AIPP 轻量版。把复杂流程、方案差异或数据做成可交互图解，直接在 AIPP 预览，无需另装程序。",
+  "publisher": "AIPP",
+  "manifest": {
+    "name": "visual-explainer",
+    "version": "1.0.0",
+    "description": "AIPP 轻量版。把复杂流程、方案差异或数据做成可交互图解，直接在 AIPP 预览，无需另装程序。",
+    "author": {
+      "name": "AIPP"
+    },
+    "homepage": "https://github.com/nicobailon/visual-explainer",
+    "interface": {
+      "displayName": "Visual Explainer · 交互图解",
+      "logo": "./icon.png"
+    }
+  },
+  "skills": [
+    {
+      "id": "agent_plugin:f8feb6f78a954973ffba6af7/skills/aipp-visual-explainer",
+      "path": "skills/aipp-visual-explainer/SKILL.md",
+      "kind": "skill",
+      "name": "aipp-visual-explainer",
+      "description": "在 AIPP 里将流程、代码改动、数据和方案比较做成交互式图解或可复用制品。",
+      "content": "---\nname: aipp-visual-explainer\ndescription: 在 AIPP 里将流程、代码改动、数据和方案比较做成交互式图解或可复用制品。\n---\n\n# Visual Explainer · 交互图解\n\n先提炼用户需要理解的一个问题。按因果顺序画出关键节点，或按相同维度并排比较方案。优先使用原生 HTML、CSS 和内联 SVG，标签能直接阅读，缺失的数据保留为空。区分实测数据与演示数据。用按钮逐步突出当前节点，交互要支持键盘、窄窗口和减少动画偏好。\n\n一次性演示使用 preview_code，用户要重复使用时通过 get_artifact_workspace 写单文件入口，show_artifact 发布后用 capture_artifact_screenshot 检查。需要可编辑流程图时交付 Mermaid 或 draw.io。内容转义，避免外部依赖和上传用户资料。不能预览时说明限制并交付可打开的文件。结尾简述图解中的结论。\n",
+      "files": []
+    }
+  ],
+  "servers": [],
+  "notices": [],
+  "files": [
+    ".codex-plugin/plugin.json",
+    "icon.png",
+    "skills/aipp-visual-explainer/SKILL.md"
+  ],
+  "installed_revision": null,
+  "locally_modified": false,
+  "file_hashes": {
+    ".codex-plugin/plugin.json": "480d9ac6d31166c3412baf3b19e730063a31df15c3e561ba329a232420900d68",
+    "icon.png": "fd3bab26f6a99e58704b1a741cd91fe9ff41c12c87b74dc159be1ef07c8b0a4f",
+    "skills/aipp-visual-explainer/SKILL.md": "f014b895121590f653057936d99a34edbf95cf11eed44d750309802e0b7dc2ea"
+  },
+  "icon": "data:image/png;base64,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",
+  "permissions": {
+    ".codex-plugin/plugin.json": 420,
+    "icon.png": 420,
+    "skills/aipp-visual-explainer/SKILL.md": 420
+  },
+  "content_digest": "7874603d8346105277bd170dc30ae87e97b41c658ddbc4f5b7f04a15e8bf44f8",
+  "agents": [],
+  "dependencies": [],
+  "revision": "9207465cc99e2bdd2a14b1c0bf8f9d6a63289983"
+}

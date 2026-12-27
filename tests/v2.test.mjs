@@ -74,7 +74,7 @@ test('apps and skills tabs cover the v1 directory plus official Skills exactly o
         v1.push(...page.items); cursor = page.next_cursor;
     } while (cursor !== null);
     const official = (await (await worker.request('https://helper.example/api/skills')).json()).map(s => s.id);
-    const extendedOnly = ['aipp-make', 'aipp-adobe-developers', 'aipp-hubspot', 'aipp-lexiang'];
+    const extendedOnly = ['aipp-make', 'aipp-adobe-developers', 'aipp-hubspot', 'aipp-lexiang', 'aipp-didi', 'aipp-amap-ride', 'aipp-baidu-map-docs'];
     assert.deepEqual([...ids].sort(), [...v1.map(i => i.id), ...official.filter(id => !extendedOnly.includes(id))].sort());
     assert.ok(apps.every(card => card.tab === 'apps' && !skillOnly(card)));
     assert.ok(skills.every(card => card.tab === 'skills' && (card.kind === 'skill' || skillOnly(card))));
@@ -118,7 +118,7 @@ test('v2 pages sort, filter and search', async () => {
 test('pack and app cards carry the install digest of their pack', async () => {
     const preview = async key => JSON.parse(await readFile(`public/agent-plugins/${key}.json`, 'utf8'));
     const byPath = new Map();
-    for (const file of ['agent-plugins.json', 'simular-box-plugin.json', 'jianying-plugin.json']) {
+    for (const file of ['agent-plugins.json', 'simular-box-plugin.json', 'jianying-plugin.json', 'aipp-packs.json']) {
         const data = JSON.parse(await readFile(`src/worker/data/${file}`, 'utf8'));
         for (const entry of data.entries) {
             if (file !== 'simular-box-plugin.json') byPath.set(entry.source.path, entry);
@@ -154,7 +154,7 @@ test('editorial config only references published items', async () => {
     for (const entry of [...store.featured, ...store.topics]) for (const ref of entry.icons) assert.ok(tabOf.has(ref), ref);
     for (const topic of store.topics) assert.ok(categories.has(topic.target.category));
     for (const tab of ['apps', 'skills']) for (const id of store.rank[tab]) assert.equal(tabOf.get(id), tab, id);
-    const published = new Set([...tabOf.keys(), ...(await collect('apps', '&local_mcp=1&mcp_query=1&mcp_instance=1&mcp_oauth_ext=1')).map(card => card.id)]);
+    const published = new Set([...tabOf.keys(), ...(await collect('apps', allRemoteFlags)).map(card => card.id), ...(await collect('skills', allRemoteFlags)).map(card => card.id)]);
     for (const [id, date] of Object.entries(store.published_at)) { assert.equal(published.has(id), !["redis-docs","new-relic"].includes(id), id); assert.match(date, /^\d{4}-\d{2}-\d{2}$/); }
     const official = (await (await worker.request('https://helper.example/api/skills')).json()).map(s => s.id);
     assert.deepEqual(Object.keys(store.skills).sort(), [...official, "aipp-redis-docs", "aipp-new-relic"].sort());
@@ -544,4 +544,112 @@ test('extended OAuth recipes and their guides are hidden on incompatible clients
     assert.deepEqual(lexiang.fields.map(f => [f.secret, f.query_param, f.header]), [[true, 'company_from', undefined], [true, undefined, 'Authorization']]);
     assert.equal((await details('mapbox')).fields[0].prefix, 'Bearer ');
     assert.equal((await details('postman')).connection.url, 'https://mcp.postman.com/minimal');
+});
+
+test('remote services use the expected origin and keep credentials out of public URLs', async () => {
+    const gated = new Map([['baidu-map-docs', 'ak'], ['amap-ride', 'key'], ['didi', 'key']]);
+    const expected = new Map([
+        ['processon', 'https://www.processon.com/api/activity/mcp'],
+        ['baidu-map-docs', 'https://docs.map.baidu.com/mcp/'],
+        ['lucid', 'https://mcp.lucid.app/mcp'],
+        ['anarlog', 'https://api.anarlog.so/mcp'],
+        ['prisma', 'https://mcp.prisma.io/mcp'],
+        ['aws-core', 'https://aws-mcp.us-east-1.api.aws/mcp'],
+        ['fenxiang', 'https://api.fenxianglife.com/njia/mcp'],
+        ['didi', 'https://mcp.didichuxing.com/mcp-servers'],
+        ['amap-ride', 'https://mcp.amap.com/rest/amap_car/dev/mcp'],
+    ]);
+    const legacyApps = await collect('apps');
+    const legacySkills = await collect('skills');
+    for (const [id, url] of expected) {
+        const endpoint = 'https://helper.example/api/apps/' + id;
+        const {app} = await (await worker.request(endpoint + '?mcp_query=1', {}, env)).json();
+        assert.equal(app.connection.url, url);
+        assert.deepEqual(app.skill_ids, ['aipp-' + id]);
+        assert.equal(legacyApps.some(item => item.id === id), !gated.has(id));
+        assert.equal(legacySkills.some(item => item.id === 'aipp-' + id), !gated.has(id));
+        if (gated.has(id) || id === 'processon') {
+            assert.equal(app.connection.auth, 'fields');
+            assert.equal(app.fields.length, 1);
+            const [field] = app.fields;
+            assert.ok(field.secret && field.required && !field.default);
+            if (gated.has(id)) {
+                assert.equal((await worker.request(endpoint, {}, env)).status, 404);
+                assert.equal(field.query_param, gated.get(id));
+                assert.ok(!field.header);
+            } else {
+                assert.equal(field.header, 'Authorization');
+                assert.equal(field.prefix, 'Bearer ');
+            }
+        } else {
+            assert.equal(app.connection.auth, id === 'fenxiang' ? 'none' : 'oauth');
+            assert.deepEqual(app.fields, []);
+        }
+    }
+});
+
+test('AIPP desktop packs have matching install receipts and expose only their intended commands', async () => {
+    const {createHash} = await import('node:crypto');
+    const hash = value => createHash('sha256').update(value).digest('hex');
+    const length = value => {
+        const size = Buffer.alloc(8);
+        size.writeBigUInt64LE(BigInt(value.length));
+        return size;
+    };
+    const commands = {
+        'chrome-devtools': 'chrome-devtools-mcp@1.17.0',
+        doc2x: '@noedgeai-org/doc2x-mcp@0.1.7',
+        excalidraw: 'mcp-excalidraw-server@2.2.0',
+        firebase: './firebase.cjs',
+        'godot-editor': 'godot-editor-mcp==2026.12.11',
+    };
+    const endpoint = 'https://helper.example/api/agent-plugins/';
+    const cards = [...await collect('apps', allRemoteFlags), ...await collect('skills', allRemoteFlags)];
+    for (const slug of [...Object.keys(commands), 'visual-explainer', 'horizon']) {
+        const folder = 'plugins/' + slug;
+        const matches = cards.filter(item => item.id === folder);
+        assert.equal(matches.length, 1, slug);
+        const [card] = matches;
+        assert.equal(card.tab, commands[slug] ? 'apps' : 'skills');
+        assert.equal(card.connector_count, commands[slug] ? 1 : 0);
+        assert.equal(card.skill_count, 1);
+        assert.notEqual(card.category, 'other');
+        const query = new URLSearchParams({repo:card.source.repo, ref:card.source.git_ref, path:folder});
+        const preview = await (await worker.request(endpoint + 'preview?' + query, {}, env)).json();
+        assert.equal(preview.key, hash(card.source.repo.toLowerCase() + '/' + folder).slice(0,24));
+        assert.equal(preview.digest, card.digest);
+        assert.equal(preview.skills[0].name, 'aipp-' + slug);
+        assert.equal(preview.skills[0].content, (await readFile(folder + '/' + preview.skills[0].path, 'utf8')).replaceAll('\r\n','\n'));
+        if (commands[slug]) {
+            const {config} = preview.servers[0];
+            assert.ok(config.args.includes(commands[slug]));
+            assert.equal(config.command, slug === 'firebase' ? 'node' : slug === 'godot-editor' ? 'uvx' : 'npx');
+            assert.ok(!config.args.join(' ').includes('@latest'));
+            if (slug === 'doc2x') assert.equal(config.env.DOC2X_API_KEY, '${DOC2X_API_KEY}');
+            if (slug === 'chrome-devtools') assert.ok(config.args.includes('--isolated'));
+            if (slug === 'godot-editor') assert.ok(config.args.includes('--no-python-downloads'));
+        } else assert.deepEqual(preview.servers, []);
+        const content = createHash('sha256');
+        const modeHash = createHash('sha256');
+        for (const name of [...preview.files].sort()) {
+            const data = name.endsWith('.png') ? await readFile(folder + '/' + name)
+                : Buffer.from((await readFile(folder + '/' + name, 'utf8')).replaceAll('\r\n','\n'));
+            assert.equal(hash(data), preview.file_hashes[name]);
+            content.update(length(name)).update(name).update(length(data)).update(data);
+        }
+        modeHash.update(content.digest('hex'));
+        for (const name of [...preview.files].sort()) {
+            const mode = Buffer.alloc(4);
+            mode.writeUInt32LE(0o644);
+            modeHash.update(length(name)).update(name).update(mode);
+        }
+        assert.equal(modeHash.digest('hex'), card.digest);
+        assert.equal((await worker.request(endpoint + 'archive?' + query + '&revision=stale', {}, env)).status, 409);
+        query.set('revision', preview.revision);
+        const archive = await worker.request(endpoint + 'archive?' + query, {}, env);
+        assert.equal(archive.status, 200);
+        const bytes = Buffer.from(await archive.arrayBuffer());
+        assert.ok(bytes.length < 64 * 1024);
+        assert.equal(hash(bytes), archive.headers.get('X-AIPP-SHA256'));
+    }
 });

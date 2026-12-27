@@ -108,5 +108,50 @@
     "category": "research",
     "en": "Explore Metabase dashboards, questions and table metadata.",
     "notice": "Enable MCP, check the instance HTTPS address and authorize in your browser."
+  },
+  "processon": {
+    "category": "creative",
+    "en": "Create editable diagrams and mind maps from a brief.",
+    "notice": "Use an account API key. Creating and updating files changes your workspace."
+  },
+  "baidu-map-docs": {
+    "category": "development",
+    "en": "Look up Baidu Maps SDK documentation, parameters and examples.",
+    "notice": "Enter a Baidu Maps developer AK. This service searches developer docs only."
+  },
+  "lucid": {
+    "category": "creative",
+    "en": "Search Lucid documents and work with team diagrams.",
+    "notice": "Sign in through your browser. Workspace policies and the available tools determine access."
+  },
+  "anarlog": {
+    "category": "productivity",
+    "en": "Find decisions and action items in readable Anarlog meeting snapshots.",
+    "notice": "Enable Cloud API and Connectors. Only opted-in readable cloud snapshots are available."
+  },
+  "prisma": {
+    "category": "development",
+    "en": "Inspect Prisma workspaces, projects and hosted databases.",
+    "notice": "Authorize in the browser. Provisioning databases and compute may incur charges."
+  },
+  "aws-core": {
+    "category": "development",
+    "en": "Look up AWS documentation, regional availability and authorized resources.",
+    "notice": "Uses the US East endpoint. Account access requires AWS sign-in and IAM permissions. Resource changes may incur charges."
+  },
+  "fenxiang": {
+    "category": "commerce",
+    "en": "Compare listings, price history and coupon conditions.",
+    "notice": "Anonymous requests are rate limited. Product links and queries go to Fenxiang. Results may contain affiliate links."
+  },
+  "didi": {
+    "category": "productivity",
+    "en": "Estimate rides and generate a DiDi app link for the rider.",
+    "notice": "Use a personal MCP key. Prefer Beta access. Location is sent to DiDi. Higher tiers can expose live ordering tools."
+  },
+  "amap-ride": {
+    "category": "productivity",
+    "en": "Check pickup locations, ride options and estimates with Amap.",
+    "notice": "Use your personal Amap Web Service key. Location is sent to Amap. Disable any unneeded live order and payment tools."
   }
 }

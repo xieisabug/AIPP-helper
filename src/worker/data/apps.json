@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-27.1",
+  "version": "2026-12-28.1",
   "apps": [
     {
       "id": "tencent-docs",
@@ -1963,6 +1963,269 @@
       ],
       "skill_ids": [
         "metabase-learning"
+      ]
+    },
+    {
+      "id": "processon",
+      "version": "1",
+      "name": "ProcessOn",
+      "publisher": "ProcessOn",
+      "category": "设计与创作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/processon.png",
+      "description": "用文字生成流程图和思维导图，查看或修改已有图。",
+      "notice": "在账户中心获取 API Key。创建和更新会写入云端，导出权益取决于会员等级。",
+      "homepage": "https://www.processon.com/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://www.processon.com/api/activity/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "ProcessOn API Key",
+          "kind": "password",
+          "required": true,
+          "secret": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "只填写密钥，无需添加 Bearer。"
+        }
+      ],
+      "skill_ids": [
+        "aipp-processon"
+      ]
+    },
+    {
+      "id": "baidu-map-docs",
+      "version": "1",
+      "name": "百度地图开发者文档",
+      "publisher": "百度地图开放平台",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/baidu-map-docs.png",
+      "description": "按平台和版本查询地图开发文档，查接口参数和示例。",
+      "notice": "填写百度地图开放平台的 AK。此连接查询开发文档，不用于搜索地点或导航。",
+      "homepage": "https://lbsyun.baidu.com/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://docs.map.baidu.com/mcp/",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "百度地图 AK",
+          "kind": "password",
+          "required": true,
+          "secret": true,
+          "query_param": "ak"
+        }
+      ],
+      "skill_ids": [
+        "aipp-baidu-map-docs"
+      ]
+    },
+    {
+      "id": "lucid",
+      "version": "1",
+      "name": "Lucid",
+      "publisher": "Lucid Software",
+      "category": "设计与创作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/lucid.png",
+      "description": "在 Lucid 中搜索和阅读团队图表，整理流程和泳道。",
+      "notice": "浏览器授权。团队可能限制允许连接的客户端，制图能力取决于账号和可用工具。",
+      "homepage": "https://github.com/lucidsoftware/lucid-mcp-server",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.lucid.app/mcp",
+        "auth": "oauth"
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-lucid"
+      ]
+    },
+    {
+      "id": "anarlog",
+      "version": "1",
+      "name": "Anarlog",
+      "publisher": "Anarlog",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/anarlog.jpg",
+      "description": "从云端会议快照中查找决议、原话和待办。",
+      "notice": "需在 Anarlog 开启云端连接并提供可读取的快照。此连接只读，无法检索仅存在于本机的录音。",
+      "homepage": "https://docs.anarlog.so/agents/mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://api.anarlog.so/mcp",
+        "auth": "oauth"
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-anarlog"
+      ]
+    },
+    {
+      "id": "prisma",
+      "version": "1",
+      "name": "Prisma",
+      "publisher": "Prisma",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/prisma.png",
+      "description": "查看 Prisma 工作区、项目和托管数据库，核对运行环境。",
+      "notice": "在浏览器中授权。建库和计算资源可能计费，生产变更需谨慎。",
+      "homepage": "https://www.prisma.io/mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.prisma.io/mcp",
+        "auth": "oauth"
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-prisma"
+      ]
+    },
+    {
+      "id": "aws-core",
+      "version": "1",
+      "name": "AWS Core",
+      "publisher": "Amazon Web Services",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/aws-core.png",
+      "description": "查找 AWS 文档和区域支持情况，按账号权限核对云资源。",
+      "notice": "连接美国东部服务。账号访问需允许 AWS 登录和相应 IAM 权限。执行脚本或创建资源可能产生费用。",
+      "homepage": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/oauth-authentication.html",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://aws-mcp.us-east-1.api.aws/mcp",
+        "auth": "oauth"
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-aws-core"
+      ]
+    },
+    {
+      "id": "fenxiang",
+      "version": "1",
+      "name": "粉象网购省钱管家",
+      "publisher": "粉象生活",
+      "category": "商务与营销",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/fenxiang.jpg",
+      "description": "查询商品历史价格、同款报价和优惠条件。",
+      "notice": "匿名查询有额度限制。商品链接和搜索词会发往粉象，返回结果可能含推广链接，成交价以平台为准。",
+      "homepage": "https://ai.fenxianglife.com/docs/mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://api.fenxianglife.com/njia/mcp",
+        "auth": "none"
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-fenxiang"
+      ]
+    },
+    {
+      "id": "didi",
+      "version": "1",
+      "name": "滴滴出行",
+      "publisher": "滴滴出行",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/didi.png",
+      "description": "查询出行预估费用，生成由本人打开的打车链接。",
+      "notice": "使用本人 MCP Key，建议选 Beta 版。位置会发送给滴滴。高权限账号可能提供真实叫车和取消工具，请按需关闭。",
+      "homepage": "https://mcp.didichuxing.com/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.didichuxing.com/mcp-servers",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "滴滴 MCP Key",
+          "kind": "password",
+          "required": true,
+          "secret": true,
+          "query_param": "key"
+        }
+      ],
+      "skill_ids": [
+        "aipp-didi"
+      ]
+    },
+    {
+      "id": "amap-ride",
+      "version": "1",
+      "name": "高德打车",
+      "publisher": "高德地图",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/amap-ride.png",
+      "description": "核对高德打车上车点、目的地、车型和预估费用。",
+      "notice": "单独填写本人的高德 Web 服务 Key。位置会发送给高德。账号可能提供真实订单工具，建议关闭不需要的下单和支付权限。",
+      "homepage": "https://lbs.amap.com/api/skill/ready-to-use/amap-ride-hailing-skill",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.amap.com/rest/amap_car/dev/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "api_key",
+          "label": "高德 Web 服务 Key",
+          "kind": "password",
+          "required": true,
+          "secret": true,
+          "query_param": "key"
+        }
+      ],
+      "skill_ids": [
+        "aipp-amap-ride"
       ]
     }
   ]

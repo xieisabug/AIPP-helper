@@ -5,9 +5,10 @@ import catalog from "./data/apps.json";
 import plugins from "./data/agent-plugins.json";
 import translations from "./data/plugin-descriptions.zh-CN.json";
 import localApps from "./data/local-mcp.json";
+import aippPacks from "./data/aipp-packs.json";
 import jianying from "./data/jianying-plugin.json";
 
-export const directoryPacks = [...plugins.entries, ...jianying.entries];
+export const directoryPacks = [...plugins.entries, ...jianying.entries, ...aippPacks.entries];
 
 const groups = [
     ["productivity", "效率与协作", "Productivity", "feishu-cli notion tencent-docs todoist airtable atlassian-rovo clickup dropbox gmail google-calendar google-drive granola linear monday-com outlook-calendar outlook-email sharepoint slack teams zoom yuque box flomo kdocs tencent-meeting resend miro"],
@@ -21,6 +22,10 @@ const classification = new Map(groups.flatMap(g => g[3].split(" ").map(slug => [
 for (const [id, app] of Object.entries(remoteApps)) {
     const group = groups.find(g => g[0] === app.category);
     if (group) classification.set(id, group[0]);
+}
+for (const entry of aippPacks.entries) {
+    const group = groups.find(g => g[0] === entry.category);
+    if (group) classification.set(entry.source.path.replace(/^plugins\//, ""), group[0]);
 }
 export const extendedOAuth = (c: Context) => c.req.query("mcp_oauth_ext") === "1";
 export const queryEnabled = (c: Context) => c.req.query("mcp_query") === "1";
@@ -38,7 +43,7 @@ export function directory(local: boolean, query: boolean, instance: boolean, ext
     return {apps, packs: directoryPacks.filter(p => !connected.has(p.source.path))};
 }
 export const localEnabled = (c: Context) => c.req.query("local_mcp") === "1";
-const version = localApps.map(a => a.id + a.version).join(".") + "." + catalog.version + "." + plugins.revision.slice(0, 12) + "." + jianying.revision.slice(0, 12);
+const version = localApps.map(a => a.id + a.version).join(".") + "." + catalog.version + "." + plugins.revision.slice(0, 12) + "." + jianying.revision.slice(0, 12) + "." + aippPacks.revision.slice(0, 12);
 const english: Record<string, string> = {
     "yuque": "Search Yuque, read knowledge bases and create or update documents.",
     "kling": "Generate images, video and audio with Kling AI in China. Check jobs and credits.",

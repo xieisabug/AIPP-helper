@@ -1,0 +1,13 @@
+{
+  "name": "godot-editor",
+  "version": "1.0.0",
+  "description": "读取 Godot 场景树并诊断布局。需已装 Godot、Python 3.11+、uvx，在目标项目启用同版插件。首次约 27 MB，官方验证版本为 Godot 4.8。",
+  "author": {
+    "name": "AIPP"
+  },
+  "homepage": "https://github.com/hybridindie/godot-mcp/releases/tag/2026.12.11",
+  "interface": {
+    "displayName": "Godot Editor MCP",
+    "logo": "./icon.png"
+  }
+}

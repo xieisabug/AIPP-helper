@@ -1,3 +1,4 @@
+import store from "./store.json";
 import guides from "./app-guides.json";
 import contents from "./skill-contents.json";
 import { availableApp } from "./availability";
@@ -20,10 +21,11 @@ export interface Skill {
 }
 
 // Explicit directories keep the installer from selecting sibling skills.
+const publishedAt: Record<string, string> = store.published_at;
 const appGuides: Skill[] = Object.entries(guides)
     .filter(([id]) => availableApp(id.slice("aipp-".length), true))
     .map(([id, guide]) => ({
-        id, name: guide.name, version: "2026-12-27",
+        id, name: guide.name, version: publishedAt[id] ?? "2026-12-27",
         description: Object.values(contents[id as keyof typeof contents])[0] + "。需连接对应的 AIPP 应用。",
         source: { type: "zip" as const, url: "https://aipp-helper.xiejingyang.com/app-guides/" + guide.archive },
         dirs: [{ from: id, to: id }],
