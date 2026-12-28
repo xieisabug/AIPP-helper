@@ -6,6 +6,7 @@ import { build } from 'esbuild';
 const bundled = await build({ entryPoints: ['src/worker/index.ts'], bundle: true, platform: 'node', format: 'esm', write: false });
 const { default: worker } = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
 const store = JSON.parse(await readFile('src/worker/data/store.json', 'utf8'));
+const appOnly = new Set(['stitch-design-md', 'aipp-agent-reach-cloud', 'aipp-lusor']);
 const base = 'https://helper.example/api/v2';
 const get = async path => (await worker.request(base + path)).json();
 const env = { ASSETS: { fetch: async request => { try { return new Response(await readFile('public' + new URL(request.url).pathname)); } catch { return new Response('', { status: 404 }); } } } };
@@ -60,7 +61,7 @@ test('v2 home serves featured cards, topics and rankings with conditional reques
     assert.notEqual((await worker.request(base + '/home?lang=en')).headers.get('etag'), etag);
 });
 
-test('apps and skills tabs cover the v1 directory plus official Skills exactly once', async () => {
+test('apps and skills tabs cover the v1 directory and standalone Skills exactly once', async () => {
     const home = await get('/home');
     const apps = await collect('apps'), skills = await collect('skills');
     assert.equal(apps.length, home.tabs.apps.total);
@@ -75,7 +76,7 @@ test('apps and skills tabs cover the v1 directory plus official Skills exactly o
     } while (cursor !== null);
     const official = (await (await worker.request('https://helper.example/api/skills')).json()).map(s => s.id);
     const extendedOnly = ['aipp-make', 'aipp-adobe-developers', 'aipp-hubspot', 'aipp-lexiang', 'aipp-didi', 'aipp-amap-ride', 'aipp-baidu-map-docs'];
-    assert.deepEqual([...ids].sort(), [...v1.map(i => i.id), ...official.filter(id => !extendedOnly.includes(id))].sort());
+    assert.deepEqual([...ids].sort(), [...v1.map(i => i.id), ...official.filter(id => !extendedOnly.includes(id) && !appOnly.has(id))].sort());
     assert.ok(apps.every(card => card.tab === 'apps' && !skillOnly(card)));
     assert.ok(skills.every(card => card.tab === 'skills' && (card.kind === 'skill' || skillOnly(card))));
     assert.ok(skills.some(card => card.id === 'plugins/adobe'));
@@ -155,7 +156,10 @@ test('editorial config only references published items', async () => {
     for (const topic of store.topics) assert.ok(categories.has(topic.target.category));
     for (const tab of ['apps', 'skills']) for (const id of store.rank[tab]) assert.equal(tabOf.get(id), tab, id);
     const published = new Set([...tabOf.keys(), ...(await collect('apps', allRemoteFlags)).map(card => card.id), ...(await collect('skills', allRemoteFlags)).map(card => card.id)]);
-    for (const [id, date] of Object.entries(store.published_at)) { assert.equal(published.has(id), !["redis-docs","new-relic"].includes(id), id); assert.match(date, /^\d{4}-\d{2}-\d{2}$/); }
+    for (const [id, date] of Object.entries(store.published_at)) {
+        assert.equal(published.has(id), !["redis-docs","new-relic"].includes(id) && !appOnly.has(id), id);
+        assert.match(date, /^\d{4}-\d{2}-\d{2}$/, id);
+    }
     const official = (await (await worker.request('https://helper.example/api/skills')).json()).map(s => s.id);
     assert.deepEqual(Object.keys(store.skills).sort(), [...official, "aipp-redis-docs", "aipp-new-relic"].sort());
     for (const meta of Object.values(store.skills)) assert.ok(categories.has(meta.category));
@@ -457,6 +461,7 @@ test('every discoverable item has a local brand asset and official skills have u
 });
 
 test('skill details list exactly the directories installed by explicit GitHub recipes', async () => {
+    const contents = JSON.parse(await readFile('src/worker/data/skill-contents.json', 'utf8'));
     const catalog = await (await worker.request('https://helper.example/api/skills')).json();
     const cards = new Map((await collect('skills')).map(card => [card.id, card]));
     const targets = new Set();
@@ -464,7 +469,8 @@ test('skill details list exactly the directories installed by explicit GitHub re
         if (!skill.dirs?.length || skill.source.type !== 'github') continue;
         const card = cards.get(skill.id);
         assert.match(skill.source.ref, /^[a-f0-9]{40}$/, skill.id);
-        assert.deepEqual(Object.keys(card.skill_contents).sort(), skill.dirs.map(d => d.to).sort(), skill.id);
+        const listed = appOnly.has(skill.id) ? contents[skill.id] : card.skill_contents;
+        assert.deepEqual(Object.keys(listed).sort(), skill.dirs.map(d => d.to).sort(), skill.id);
         for (const dir of skill.dirs) {
             assert.ok(!targets.has(dir.to), dir.to);
             targets.add(dir.to);
@@ -473,6 +479,47 @@ test('skill details list exactly the directories installed by explicit GitHub re
 });
 
 const allRemoteFlags = '&local_mcp=1&mcp_query=1&mcp_instance=1&mcp_oauth_ext=1';
+
+test('Stitch, Agent Reach Cloud and Lusor have one discovery card and an installable related skill', async () => {
+    const recipes = await (await worker.request('https://helper.example/api/skills')).json();
+    const entries = [
+        ['stitch', 'google-stitch', 'stitch-design-md'],
+        ['agent reach', 'agent-reach-cloud', 'aipp-agent-reach-cloud'],
+        ['lusor', 'lusor', 'aipp-lusor'],
+    ];
+    for (const [query, id, skill] of entries) {
+        assert.equal(recipes.filter(s => s.id === skill).length, 1);
+        for (const flags of ['', allRemoteFlags]) {
+            const search = '&q=' + encodeURIComponent(query) + flags;
+            const apps = await collect('apps', search);
+            assert.deepEqual(apps.map(a => a.id), [id]);
+            assert.equal(apps[0].skill_count, 1);
+            assert.deepEqual(await collect('skills', search), []);
+        }
+        const {app} = await (await worker.request('https://helper.example/api/apps/' + id, {}, env)).json();
+        assert.deepEqual(app.skill_ids, [skill]);
+        if (id === 'google-stitch') {
+            assert.equal(app.fields[0].header, 'X-Goog-Api-Key');
+        } else {
+            assert.deepEqual(app.fields, []);
+            assert.equal(app.connection.transport, 'http');
+            assert.equal(app.connection.auth, 'oauth');
+            if (id === 'agent-reach-cloud') {
+                assert.equal(app.connection.url, 'https://agent-reach.ai/mcp/');
+                assert.equal(app.connection.oauth_resource, 'https://agent-reach.ai/mcp');
+                assert.deepEqual(app.connection.scopes, ['reach']);
+                assert.match(app.notice, /按量计费/);
+            } else {
+                assert.equal(app.connection.url, 'https://mcp.lusor.ai/mcp');
+                assert.match(app.notice, /操作手机/);
+                const guide = await readFile('app-guides/aipp-lusor.md', 'utf8');
+                assert.deepEqual([...new Set(guide.match(/lusor_\w+/g))].sort(), [
+                    'lusor_check_connection', 'lusor_get_phone', 'lusor_list_phones', 'lusor_screen_state', 'lusor_screenshot',
+                ]);
+            }
+        }
+    }
+});
 
 test('remote guides are small single-file archives tied to the displayed service and icon', async () => {
     const apps = await collect('apps', allRemoteFlags);
@@ -489,11 +536,18 @@ test('remote guides are small single-file archives tied to the displayed service
         }
         const card = cards.find(c => c.id === id);
         const app = apps.find(a => a.id === appId);
-        assert.ok(app && card && recipe, id);
-        assert.equal(card.publisher, 'AIPP');
-        assert.equal(card.icon, app.icon);
+        assert.ok(app && recipe, id);
+        if (appOnly.has(id)) {
+            assert.equal(card, undefined);
+            assert.equal(store.skills[id].publisher, 'AIPP');
+            assert.equal(store.skills[id].category, app.category);
+            assert.equal(new URL(app.icon).pathname, '/agent-plugin-icons/' + store.skills[id].icon);
+        } else {
+            assert.equal(card.publisher, 'AIPP');
+            assert.equal(card.icon, app.icon);
+            assert.equal(card.category, app.category);
+        }
         assert.ok((await readFile('public' + new URL(app.icon).pathname)).length > 128);
-        assert.equal(card.category, app.category);
         const detail = await (await worker.request('https://helper.example/api/apps/' + appId + '?lang=en' + allRemoteFlags, {}, env)).json();
         assert.ok(detail.app.skill_ids.includes(id));
         assert.equal(detail.app.connection.transport, 'http');

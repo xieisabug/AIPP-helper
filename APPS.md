@@ -138,6 +138,11 @@ n8n 仅对声明 `mcp_instance=1` 的客户端提供。目录中的 `instance.in
 
 ## AIPP 轻量远程应用和指南
 
+`store.skills` 中的 `appOnly: true` 表示技能只在应用详情提供安装入口。v2 发现页只展示应用，`/api/skills` 保留安装清单。Google Stitch 仍关联 Google Labs 的 `stitch-design-md`。
+
+- [Agent Reach Cloud](https://agent-reach.ai/llms.txt) 使用云端 MCP 和浏览器授权。连接地址保留结尾的斜杠，`oauth_resource` 与[服务声明](https://agent-reach.ai/.well-known/oauth-protected-resource/mcp)一致，不带结尾斜杠。只用 `read({"target":"account"})` 验证，避免触发收费查询。配套指南不安装本地 CLI。
+- [Lusor](https://github.com/lusor-ai/skills/tree/816438693022b9bc96fae82845a9b8747536dade/skills/core/lusor) 使用远程 MCP 的 OAuth 连接。AIPP 指南只描述已配对隔离测试机的只读验收，不安装整套应用技能和可执行任务。OAuth 本身允许操作手机，验收前应关闭其余工具。
+
 优先使用远程 MCP 或轻量 CLI。可以复用用户已有的应用和运行环境。只计算为接入 MCP 额外下载的服务包、插件、运行时、间接依赖及首次启动资源，分别注明已有环境和缺少环境时的下载量。若必须额外下载几百 MB，通常不建议收录，特别有用的工具可单独评估。是否需要改动项目或启用插件另行说明。每个应用和指南使用对应的专属图标。
 
 - 在 `src/worker/data/apps.json` 声明连接、凭据字段与 `skill_ids`，在 `remote-apps.json` 维护英文文案和分类。AIPP 编写的指南以 `aipp-<应用 ID>` 命名，发布者为 AIPP。独立的厂商技能保留原有发布者。

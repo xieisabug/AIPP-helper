@@ -149,6 +149,16 @@
     "en": "Estimate rides and generate a DiDi app link for the rider.",
     "notice": "Use a personal MCP key. Prefer Beta access. Location is sent to DiDi. Higher tiers can expose live ordering tools."
   },
+  "agent-reach-cloud": {
+    "category": "research",
+    "en": "Search Xiaohongshu, Douyin, Bilibili, X and Reddit and read public posts and videos.",
+    "notice": "Authorize in your browser. Agent Reach receives queries and links. Searches and content reads are metered. Account checks are free. No local installation or platform cookies required."
+  },
+  "lusor": {
+    "category": "development",
+    "en": "Check Android and iPhone connections and inspect screens for mobile app testing.",
+    "notice": "Browser authorization allows Lusor to read and control phones. Start on an isolated test device with only device lookup, connection checks and screen reads enabled. The guide cannot enforce read-only access. Personal devices have a free allowance. Cloud phones cost extra."
+  },
   "amap-ride": {
     "category": "productivity",
     "en": "Check pickup locations, ride options and estimates with Amap.",

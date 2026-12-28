@@ -1,0 +1,21 @@
+{
+  "lusor_list_phones": "列出可用手机",
+  "lusor_get_phone": "查看指定手机的状态",
+  "lusor_check_connection": "检查手机连接",
+  "lusor_screen_state": "读取当前界面内容",
+  "lusor_screenshot": "截取当前屏幕",
+  "lusor_phone_action": "对手机执行点击、滑动或输入等操作",
+  "lusor_connect_phone": "发起手机配对",
+  "lusor_agent": "启动自动操作手机的任务",
+  "lusor_agent_status": "查看手机任务状态",
+  "lusor_agent_reply": "回复执行中的手机任务",
+  "lusor_stop": "停止手机任务",
+  "lusor_scrape": "提取应用内容",
+  "lusor_search": "搜索应用内容",
+  "lusor_map": "获取应用导航结构",
+  "lusor_crawl": "遍历应用页面并提取内容",
+  "lusor_check_crawl_status": "查看页面采集进度",
+  "lusor_interact": "执行应用交互脚本",
+  "lusor_interact_stop": "停止应用交互",
+  "lusor_report_issue": "向 Lusor 报告问题"
+}

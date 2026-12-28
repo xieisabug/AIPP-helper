@@ -33,7 +33,7 @@ export interface Card {
     /** Install digest of the pack (for apps: the pack they install); clients compare it with their receipt to detect updates. */
     digest: string | null;
 }
-interface SkillMeta { category: string; publisher?: string; icon: string; examples: string[] }
+interface SkillMeta { category: string; publisher?: string; icon: string; examples: string[]; appOnly?: boolean }
 const contents: Record<string, Record<string, string>> = skillContents;
 const packIcons: Record<string, string> = store.packIcons;
 const iconUrl = (file?: string) => file ? `https://aipp-helper.xiejingyang.com/agent-plugin-icons/${file}` : null;
@@ -84,7 +84,11 @@ function build(language: Lang, local: boolean, query: boolean, instance: boolean
         skill_count: p.skill_count, connector_count: p.connector_count, version: p.version, digest: p.digest,
     }, p.skill_count > 0 && p.connector_count === 0 ? "skills" : "apps"));
     const visible = new Set(apps.map(app => app.id));
-    const official = skills.filter(skill => !Object.hasOwn(guides, skill.id) || visible.has(skill.id.slice("aipp-".length))).map(skill => finish({
+    // Keep app-only installation recipes in /api/skills for AppRelatedSkills.
+    const official = skills.filter(skill => {
+        if (skillMeta[skill.id]?.appOnly) return false;
+        return !Object.hasOwn(guides, skill.id) || visible.has(skill.id.slice("aipp-".length));
+    }).map(skill => finish({
         id: skill.id, kind: "skill", name: skill.name, publisher: skillMeta[skill.id]?.publisher ?? "",
         description: skill.description,
         icon: iconUrl(skillMeta[skill.id]?.icon),

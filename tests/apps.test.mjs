@@ -117,7 +117,7 @@ test('home previews are bounded and pages cover the directory exactly once', asy
         assert.deepEqual(all.slice(0,6),group.items);
         for(const item of all){assert.ok(!ids.has(item.id));ids.add(item.id);}
     }
-    assert.equal(ids.size,125);
+    assert.equal(ids.size,127);
     const search=await (await worker.request(base+'/page?q=zotero')).json();
     assert.ok(search.items.some(e=>e.name.toLowerCase()==='zotero'));
     assert.equal((await worker.request(base+'/page?version=stale')).status,409);

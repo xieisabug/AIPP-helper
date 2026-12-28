@@ -410,5 +410,11 @@
   },
   "aipp-amap-ride": {
     "aipp-amap-ride": "查询高德打车的上车点、车型与费用估算"
+  },
+  "aipp-agent-reach-cloud": {
+    "aipp-agent-reach-cloud": "核对云端额度，跨平台检索公开内容并标注原始出处"
+  },
+  "aipp-lusor": {
+    "aipp-lusor": "只读检查隔离测试机的连接状态和当前界面"
   }
 }

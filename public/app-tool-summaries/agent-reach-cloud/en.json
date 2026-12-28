@@ -1,0 +1,9 @@
+{
+  "search": "Search the web or public platform content",
+  "read": "Read a URL or check account status and capabilities",
+  "call": "Call a specific data endpoint",
+  "creator_inspect": "Inspect public creator profiles",
+  "people_resolve": "Find people and professional profiles",
+  "trend_scan": "Explore trending topics",
+  "hiring_scan": "Find hiring activity"
+}

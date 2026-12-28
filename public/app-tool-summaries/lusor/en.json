@@ -1,0 +1,21 @@
+{
+  "lusor_list_phones": "List available phones",
+  "lusor_get_phone": "Inspect a specific phone",
+  "lusor_check_connection": "Check phone connectivity",
+  "lusor_screen_state": "Read the current screen state",
+  "lusor_screenshot": "Capture the current screen",
+  "lusor_phone_action": "Tap, swipe or type on a phone",
+  "lusor_connect_phone": "Start pairing a phone",
+  "lusor_agent": "Start a phone automation task",
+  "lusor_agent_status": "Check phone task status",
+  "lusor_agent_reply": "Reply to a running phone task",
+  "lusor_stop": "Stop a phone task",
+  "lusor_scrape": "Extract app content",
+  "lusor_search": "Search app content",
+  "lusor_map": "Map app navigation",
+  "lusor_crawl": "Navigate app pages and extract content",
+  "lusor_check_crawl_status": "Check crawl progress",
+  "lusor_interact": "Run an app interaction script",
+  "lusor_interact_stop": "Stop an app interaction",
+  "lusor_report_issue": "Report an issue to Lusor"
+}

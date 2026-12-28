@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-28.1",
+  "version": "2026-12-28.2",
   "apps": [
     {
       "id": "tencent-docs",
@@ -2226,6 +2226,60 @@
       ],
       "skill_ids": [
         "aipp-amap-ride"
+      ]
+    },
+    {
+      "id": "agent-reach-cloud",
+      "version": "1",
+      "name": "Agent Reach Cloud",
+      "publisher": "Agent Reach",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/agent-reach-cloud.png",
+      "description": "跨平台搜索小红书、抖音、B站、X 和 Reddit，阅读公开帖子和视频内容。",
+      "notice": "在浏览器授权云端服务。查询词和链接会发送给 Agent Reach，搜索和读取内容按量计费。验证时可免费查询账户额度。无需安装本地版或提供平台 Cookie。",
+      "homepage": "https://agent-reach.ai/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://agent-reach.ai/mcp/",
+        "auth": "oauth",
+        "scopes": [
+          "reach"
+        ],
+        "oauth_resource": "https://agent-reach.ai/mcp"
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-agent-reach-cloud"
+      ]
+    },
+    {
+      "id": "lusor",
+      "version": "1",
+      "name": "Lusor",
+      "publisher": "Lusor",
+      "category": "开发工具",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/lusor.png",
+      "description": "检查 Android 手机或 iPhone 的连接状态，读取屏幕内容，验收移动应用界面。",
+      "notice": "浏览器授权后，Lusor 可读取屏幕并操作手机。首次验收请用隔离测试机，仅启用设备查询、连接检查和屏幕读取工具。配套技能不限制实际权限。自有手机有免费额度，云手机另行收费。",
+      "homepage": "https://lusor.ai/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://mcp.lusor.ai/mcp",
+        "auth": "oauth"
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-lusor"
       ]
     }
   ]

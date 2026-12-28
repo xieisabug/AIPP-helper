@@ -3,6 +3,10 @@
     "name": "Adobe for Developers · 开发接入",
     "archive": "aipp-adobe-developers-315d91eeb6f877f4.zip"
   },
+  "aipp-agent-reach-cloud": {
+    "name": "Agent Reach Cloud · 跨平台搜索",
+    "archive": "aipp-agent-reach-cloud-68bc739f4c299d61.zip"
+  },
   "aipp-amap-ride": {
     "name": "高德打车 · 行前询价",
     "archive": "aipp-amap-ride-463cf77f6e3ef075.zip"
@@ -86,6 +90,10 @@
   "aipp-lucid": {
     "name": "Lucid · 团队图表",
     "archive": "aipp-lucid-f6287a8a4e7cddc2.zip"
+  },
+  "aipp-lusor": {
+    "name": "Lusor · 测试机界面验收",
+    "archive": "aipp-lusor-c037e857a1aa8c88.zip"
   },
   "aipp-make": {
     "name": "Make · 场景排查",

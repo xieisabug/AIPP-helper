@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-28.1",
+  "revision": "2026-12-28.2",
   "featured": [
     {
       "type": "skill",
@@ -84,6 +84,10 @@
     "fenxiang": "2026-12-28",
     "didi": "2026-12-28",
     "amap-ride": "2026-12-28",
+    "agent-reach-cloud": "2026-12-28",
+    "lusor": "2026-12-28",
+    "aipp-agent-reach-cloud": "2026-12-28",
+    "aipp-lusor": "2026-12-28",
     "lexiang": "2026-12-27",
     "pixso": "2026-12-27",
     "comfy-cloud": "2026-12-27",
@@ -221,7 +225,9 @@
     "kling-ai-cn": {"category": "creative", "publisher": "可灵 AI", "icon": "kling-ai-cn.jpg", "examples": ["帮我把这段产品介绍拆成三个镜头，先写提示词和运镜方案。"]},
     "baidu-ai-map": {"category": "research", "publisher": "百度地图", "icon": "baidu-ai-map.png", "examples": ["找出杭州东站附近的三个公园，比较从车站步行过去的距离。"]},
     "handoff": {"category": "productivity", "publisher": "Matt Pocock", "icon": "grill-me.png", "examples": ["把当前排查进展写成交接文档，标出复现步骤、已排除的原因和下一步。"]},
-    "stitch-design-md": {"category": "creative", "publisher": "Google Labs", "icon": "google-stitch.png", "examples": ["从这个 Stitch 项目提取按钮、标题和卡片的样式规范，写入 DESIGN.md。"]},
+    "stitch-design-md": {"appOnly": true, "category": "creative", "publisher": "Google Labs", "icon": "google-stitch.png", "examples": ["从这个 Stitch 项目提取按钮、标题和卡片的样式规范，写入 DESIGN.md。"]},
+    "aipp-agent-reach-cloud": {"appOnly": true, "category": "research", "publisher": "AIPP", "icon": "agent-reach-cloud.png", "examples": ["先免费检查账户额度，不要发起付费搜索。"]},
+    "aipp-lusor": {"appOnly": true, "category": "development", "publisher": "AIPP", "icon": "lusor.png", "examples": ["检查指定测试机的当前页面，核对登录按钮是否可见，不操作手机。"]},
     "elevenlabs-audio": {"category": "creative", "publisher": "ElevenLabs", "icon": "elevenlabs-audio.png", "examples": ["把这段访谈转成带时间戳的字幕，区分不同的说话人。"]},
     "volcengine-mediakit": {"category": "creative", "publisher": "火山引擎", "icon": "volcengine-mediakit.jpg", "examples": ["先检查视频分辨率和时长，再列出提取字幕需要的步骤和云端调用。"]},
     "notion-cli": {"category": "productivity", "publisher": "Notion", "icon": "e20b9668553aeb46b55a366d0a8eddd9051b5ac55207ab067ed347029a53434e.png", "examples": ["用 ntn 查找标题含“季度计划”的页面，列出链接和最近修改时间。"]},
