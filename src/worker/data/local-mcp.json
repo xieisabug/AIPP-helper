@@ -35,6 +35,13 @@
           "macos-aarch64"
         ]
       }
+    },
+    "form": {
+      "version": 2,
+      "endpoint": {
+        "kind": "fixed"
+      },
+      "legacy": true
     }
   }
 ]

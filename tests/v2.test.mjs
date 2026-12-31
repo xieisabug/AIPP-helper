@@ -778,3 +778,38 @@ test('official CLI skill bundles include shared skills and Teach installs only i
         }
     }
 });
+
+test('v2 form negotiation keeps home, pages, skills and legacy caches consistent',async () => {
+    const flags='local_mcp=1&mcp_query=1&mcp_oauth_ext=1';
+    const modern=flags+'&mcp_form=2';
+    const legacy=flags+'&mcp_instance=1&mcp_ragflow=1';
+    const current=await get('/home?'+modern);
+    assert.notEqual(current.version,(await get('/home?'+legacy)).version);
+    for (const tab of ['apps','skills']) {
+        const ids=async q => (await collect(tab,'&'+q)).map(item=>item.id).sort();
+        const found=await ids(modern+'&version='+current.version);
+        assert.deepEqual(found,await ids(legacy));
+        if(tab==='apps') for(const id of ['n8n','ragflow','metabase','jianying']) assert.ok(found.includes(id));
+        assert.equal((await worker.request(base+'/'+tab+'?'+legacy+'&version='+current.version)).status,409);
+    }
+});
+
+test('a new declarative app needs no product flag and never reaches v1 clients', async () => {
+    const data = JSON.parse(await readFile('src/worker/data/apps.json','utf8'));
+    const sample = {
+        ...data.apps.find(a=>a.id==='n8n'),id:'sample-new',name:'Sample',skill_ids:[],plugin_source:undefined,
+        form:{version:2,endpoint:{kind:'base',field:'instance',suffix:'/api/v1/mcp'},rules:{token:{min_length:7}}},
+    };
+    data.apps.push(sample,{...sample,id:'future',form:{version:3,endpoint:{kind:'fixed'}}});
+    const output=await build({entryPoints:['src/worker/index.ts'],bundle:true,platform:'node',format:'esm',write:false,
+        plugins:[{name:'sample',setup(b){b.onLoad({filter:/[\\/]data[\\/]apps\.json$/},()=>({contents:JSON.stringify(data),loader:'json'}))}}]});
+    const custom=(await import('data:text/javascript;base64,'+Buffer.from(output.outputFiles[0].text).toString('base64'))).default;
+    for (const [query,visible] of [['mcp_form=2',true],['mcp_instance=1&mcp_ragflow=1',false],['',false]]) {
+        const detail=await custom.request('https://helper.example/api/apps/sample-new?'+query,{},env);
+        assert.equal(detail.status,visible?200:404);
+        if(visible) assert.deepEqual((await detail.json()).app.form,sample.form);
+        const page=await (await custom.request(base+'/apps?q=Sample&'+query)).json();
+        assert.equal(page.items.some(item=>item.id===sample.id),visible);
+        assert.ok(page.items.every(item=>item.id!=='future'));
+    }
+});

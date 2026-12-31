@@ -29,24 +29,57 @@ for (const entry of aippPacks.entries) {
 }
 export const extendedOAuth = (c: Context) => c.req.query("mcp_oauth_ext") === "1";
 export const queryEnabled = (c: Context) => c.req.query("mcp_query") === "1";
-function requiresQuery(app: {fields: readonly object[]}) {
-    return app.fields.some(field => "query_param" in field);
-}
-export type InstanceSupport = "" | ".instance" | ".instance.ragflow";
+export type InstanceSupport = "" | ".instance" | ".instance.ragflow" | ".form2";
 export function instanceSupport(c: Context): InstanceSupport {
+    if (c.req.query("mcp_form") === "2") return ".form2";
     if (c.req.query("mcp_instance") !== "1") return "";
     return c.req.query("mcp_ragflow") === "1" ? ".instance.ragflow" : ".instance";
 }
-function supportsInstance(app: {fields: readonly {kind: string}[]}, support: InstanceSupport) {
-    return app.fields.every(field => {
-        if (field.kind === "ragflow_url") return support === ".instance.ragflow";
-        if (field.kind === "n8n_url") return support !== "";
-        return true;
-    });
+type Entry = (typeof catalog.apps)[number] | (typeof localApps)[number];
+
+type Method = {fields: readonly object[]; connection: {oauth_client_auth?: string; transport?: string}};
+type Recipe = {
+    version: number;
+    endpoint: {kind: string};
+    legacy?: boolean | {kind:string; help:string; label:string};
+    alternatives?: Method[];
+};
+
+function supported(entry: Entry, instance: InstanceSupport, query: boolean, extended: boolean) {
+    if (!availableApp(entry.id, extended) || !supportsInstance(entry, instance)) return false;
+    const form: Recipe | undefined = entry.form;
+    const methods: Method[] = [entry, ...(form?.alternatives ?? [])];
+    return methods.every(m => (query || !m.fields.some(f => "query_param" in f))
+        && (extended || !m.connection.oauth_client_auth));
 }
+
+// Explicit opt-in for a v1 projection. New recipes must never silently lose a binding on old clients.
+function supportsInstance(app: Entry, support: InstanceSupport) {
+    if (!app.form) return !["http", "local_mcp"].includes(app.connection.transport);
+    if (support === ".form2") return app.form.version === 2;
+    const form: Recipe = app.form;
+    const legacy = form.legacy;
+    if (!legacy || app.form.version !== 2) return false;
+    if (form.alternatives?.length || "rules" in form) return false;
+    if (typeof legacy === "boolean") return form.endpoint.kind === "fixed"
+        && app.fields.every(field => ["text","password","boolean","number","select"].includes(field.kind));
+    if (legacy.kind === "ragflow_url") return support === ".instance.ragflow";
+    if (legacy.kind === "n8n_url") return support !== "";
+    return legacy.kind === "metabase_url";
+}
+
+function project(entry: Entry, support: InstanceSupport) {
+    const {form, ...base} = entry;
+    if (!form) return base;
+    const {legacy, ...recipe}: Recipe = form;
+    if (support === ".form2") return {...base, form: recipe};
+    if (typeof legacy !== "object") return base;
+    return {...base, fields: base.fields.map(field => field.kind === "url" ? {...field, ...legacy} : field)};
+}
+
 export function directory(local: boolean, query: boolean, instance: InstanceSupport, extended: boolean) {
     const apps = (local ? [...catalog.apps, ...localApps] : catalog.apps)
-        .filter(app => availableApp(app.id, extended) && (query || !requiresQuery(app)) && supportsInstance(app, instance));
+        .filter(app => supported(app, instance, query, extended));
     const connected = new Set(apps.map(a => a.plugin_source?.path));
     return {apps, packs: directoryPacks.filter(p => !connected.has(p.source.path))};
 }
@@ -97,7 +130,7 @@ const english: Record<string, string> = {
 type Lang = "zh-CN" | "en";
 const lang = (c: Context): Lang => c.req.query("lang") === "en" ? "en" : "zh-CN";
 for (const [id, app] of Object.entries(remoteApps)) english[id] = app.en;
-const byId = new Map(directory(true, true, ".instance.ragflow", true).apps.map(a => [a.id, a]));
+const byId = new Map(directory(true, true, ".form2", true).apps.map(a => [a.id, a]));
 const sources = new Map(directoryPacks.map(p => [p.source.path,p]));
 
 export { classification, english, groups, headers, lang, version, type Lang };
@@ -138,7 +171,7 @@ function directoryIndex(c: Context) {
 function buildIndex(language: Lang, native: boolean, cli: boolean, local: boolean, query: boolean, instance: InstanceSupport, extended: boolean) {
     const data = index(language, native, cli, local, query, instance, extended);
     const featured = new Set(data.home.categories.flatMap(g=>g.items.map(i=>i.id)));
-    const legacyBody = JSON.stringify({...data.home,schema_version:1,apps:catalog.apps.filter(a=>featured.has(a.id) && a.connection.transport === "http")});
+    const legacyBody = JSON.stringify({...data.home,schema_version:1,apps:catalog.apps.filter(a=>featured.has(a.id) && a.connection.transport === "http").map(app => project(app, ""))});
     const searchText = new Map(data.entries.map(e=>[e.id,(e.name+" "+e.description+" "+e.publisher).toLowerCase()]));
     return {...data, body: JSON.stringify(data.home), legacyBody, searchText};
 }
@@ -180,7 +213,7 @@ appsApi.get("/page", c => {
 });
 appsApi.get("/:id", async c => {
     const entry=byId.get(c.req.param("id"));
-    if (!entry || !availableApp(entry.id, extendedOAuth(c)) || !supportsInstance(entry, instanceSupport(c)) || (requiresQuery(entry) && !queryEnabled(c)) || (entry.connection.transport === "local_mcp" && !localEnabled(c))) return c.json({error:"app_not_found"},404);
+    if (!entry || !supported(entry, instanceSupport(c), queryEnabled(c), extendedOAuth(c)) || (entry.connection.transport === "local_mcp" && !localEnabled(c))) return c.json({error:"app_not_found"},404);
     const language=lang(c);
     const englishNotices: Record<string,string> = {
         "yuque": "Connect to the Yuque API with a personal token. Some skill workflows also require the local Yuque MCP server.",
@@ -228,7 +261,7 @@ appsApi.get("/:id", async c => {
     const localCli = entry.connection.transport === "managed_cli" && c.req.query("cli_local") === "1";
     const cliArgs = entry.connection.transport === "managed_cli" && c.req.query("cli_args") === "1";
     const cliText = entry.connection.transport === "managed_cli" && c.req.query("cli_text") === "1";
-    if (headers(c,version+":"+entry.id+":"+language+(localCli ? ":local" : "")+(cliArgs ? ":args" : "")+(cliText ? ":text" : ""))) return c.body(null,304);
+    if (headers(c,version+":"+entry.id+":"+language+instanceSupport(c)+(localCli ? ":local" : "")+(cliArgs ? ":args" : "")+(cliText ? ":text" : ""))) return c.body(null,304);
     const asset = entry.connection.transport === "local_mcp" ? null : await c.env.ASSETS.fetch(new Request(new URL(`/app-tool-summaries/${entry.id}/${language}.json`, c.req.url)));
     if (asset && !asset.ok && asset.status !== 404) return c.json({error:"tool_summaries_unavailable"},503);
     const tools = asset?.ok ? await asset.json<Record<string,string>>() : {};
@@ -252,6 +285,6 @@ appsApi.get("/:id", async c => {
         if (!definition.ok) return c.json({error:"http_definition_unavailable"}, 503);
         connection = Object.assign({}, connection, {http_api: await definition.json()});
     }
-    return c.json({schema_version:1,app:{...entry,connection,notice,...(language==="en"?{category:groups.find(g=>g[0]===classification.get(entry.id))?.[2] ?? entry.category}:{}),description:language==="en"?english[entry.id]??entry.description:entry.description,
+    return c.json({schema_version:1,app:{...project(entry, instanceSupport(c)),connection,notice,...(language==="en"?{category:groups.find(g=>g[0]===classification.get(entry.id))?.[2] ?? entry.category}:{}),description:language==="en"?english[entry.id]??entry.description:entry.description,
         tool_summaries:tools}});
 });

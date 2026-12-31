@@ -2,6 +2,32 @@
 
 本期覆盖 #290–293 的连接核心。用户明确暂不做账号级权限矩阵，复用助手服务器授权、工具开关及已有执行审核。Skill Server 为独立仓库 `AIPP-helper`，客户端不维护第二份外部应用列表。
 
+## MCP 连接表单 v2
+
+HTTP 和本机 MCP 的配置写在 apps.json、local-mcp.json。首页、分页和详情由客户端声明 mcp_form=2，旧版 local_mcp、mcp_query、mcp_oauth_ext 能力开关仍生效。每次变更更新目录版本和条目版本。新条目省略 legacy，只向能理解表单的客户端展示。已有条目的 legacy=true 表示连接和字段可原样投影给老版本，三个历史实例条目另存旧字段。引入不兼容的字段或绑定时必须移除 legacy 或提供兼容投影。已安装连接使用客户端本地快照。
+
+固定目标使用 {"version":2,"endpoint":{"kind":"fixed"}}。下面的实例型配置接受完整地址或带部署前缀的根地址。
+
+~~~json
+{
+  "connection": {"transport":"http","auth":"fields","url":"https://instance.invalid/api/v1/mcp"},
+  "fields": [
+    {"key":"instance","kind":"url","label":"实例地址","required":true},
+    {"key":"key","kind":"password","label":"API Key","secret":true,"required":true,"header":"Authorization","prefix":"Bearer "}
+  ],
+  "form": {
+    "version":2,
+    "endpoint":{"kind":"base","field":"instance","suffix":"/api/v1/mcp"},
+    "rules":{"instance":{"placeholder":"https://team.example.org"},"key":{"help_url":"https://example.org/settings/keys","min_length":8}}
+  }
+}
+~~~
+
+- endpoint 也支持 full（检查 suffix）、region（select 对应 choices 中的固定地址）、template（仅允许一个 {value} 填入子域名或完整路径段）。禁止在 URL 里放令牌、查询参数或片段。
+- fields 支持 text、url、password、boolean、number、select、multiselect 和 textarea。default 和选项 value 使用字符串，多选以逗号分隔，选项本身不得含逗号。visible_when 使用 field 和 equals，只能依赖始终可见的普通字段。rules 可设置 min、max、min_length、max_length、pattern、placeholder 和 help_url。秘密不能有默认值。
+- 远程字段可绑定 header 加 prefix 或 query_param。OAuth 继续使用 connection 中的认证声明，用户自备客户端凭据使用 oauth_client_id 和 oauth_client_secret。多种认证方式设置 form.method、form.label 和 form.alternatives 数组，每项完整声明 method、label、connection、fields 和可选 rules。各方式共用 endpoint。
+- 本机安装声明仍固定 npm 包及完整性。rules 中 env 仅接受 MCP_ 开头的大写环境变量，argument 仅限非秘密字段并作为单个 --name=value 参数传递。不得下发 shell、运行时选项或可执行路径。
+
 ## 远程 MCP 查询参数凭据
 
 桌面端在 `/api/apps`、`/api/apps/page`、`/api/apps/:id` 和 `/api/v2` 首页及分页请求中声明 `mcp_query=1`。helper 按字段是否含 `query_param` 过滤整个条目。未声明能力时，搜索和首页不包含该应用，直取详情返回 404。目录版本和 ETag 区分能力组合，翻页时版本不一致返回 409。
@@ -130,7 +156,7 @@ Gamma · API Key 覆盖 [官方 REST 索引](https://developers.gamma.app/llms.t
 | Box | box-tools | [Box MCP](https://developer.box.com/guides/box-mcp/setup) 的 OAuth 访问令牌，需手动续期。与 Simular Box 分开 |
 | Neon | neon-postgres | [Neon MCP](https://neon.com/docs/ai/neon-mcp-server)，浏览器授权 |
 
-n8n 仅对声明 `mcp_instance=1` 的客户端提供。目录中的 `instance.invalid` 是保留占位域名。桌面端根据必填的 `n8n_url` 校验实例 HTTPS 地址，在创建凭据和保存连接前绑定实际目标。实例地址和令牌都不经 helper。高德沿用独立的 `mcp_query=1`。两个开关分别影响 v1/v2 首页、列表版本和详情可见性。
+旧版协议下 n8n 仅对声明 `mcp_instance=1` 的客户端提供。目录中的 `instance.invalid` 是保留占位域名。桌面端根据必填的 `n8n_url` 校验实例 HTTPS 地址，在创建凭据和保存连接前绑定实际目标。实例地址和令牌都不经 helper。高德沿用独立的 `mcp_query=1`。两个开关分别影响 v1/v2 首页、列表版本和详情可见性。
 
 其他应用使用服务商 MCP。draw.io 免登录，[flomo](https://help.flomoapp.com/advance/mcp/) 使用浏览器授权，[飞常准](https://ai.variflight.com/docs/aviation) 使用 X-API-Key，[百度搜索](https://cloud.baidu.com/doc/qianfan/s/nmweljpt3) 与[个人金山文档](https://bbs.wps.cn/topic/85760) 使用 Bearer，[腾讯会议](https://meeting.tencent.com/support/topic/2233/index.html) 使用 X-Tencent-Meeting-Token 和 X-Skill-Version。工具摘要只对已知工具名提供翻译，客户端连接后从服务端获取实际工具列表。能获取列表不代表账号授权成功。
 

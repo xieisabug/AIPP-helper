@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-31.1",
+  "version": "2026-12-31.2",
   "apps": [
     {
       "id": "tencent-docs",
@@ -29,7 +29,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-tencent-docs"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "google-stitch",
@@ -64,7 +71,14 @@
       ],
       "skill_ids": [
         "stitch-design-md"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "gitee",
@@ -100,7 +114,14 @@
       ],
       "skill_ids": [
         "aipp-gitee"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "todoist",
@@ -128,7 +149,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-todoist"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "microsoft-learn",
@@ -153,7 +181,14 @@
       "fields": [],
       "skill_ids": [
         "microsoft-docs"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "context7",
@@ -189,7 +224,14 @@
       ],
       "skill_ids": [
         "aipp-context7"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "tavily",
@@ -225,7 +267,14 @@
       ],
       "skill_ids": [
         "aipp-tavily"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "amap",
@@ -258,7 +307,14 @@
           "help": "在高德开放平台控制台创建应用，添加服务平台为「Web 服务」的 Key。"
         }
       ],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "exa",
@@ -281,7 +337,14 @@
         "auth": "none"
       },
       "fields": [],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "temporal-docs",
@@ -304,7 +367,14 @@
         "auth": "none"
       },
       "fields": [],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "gamma-api",
@@ -368,6 +438,13 @@
         "repo": "openai/plugins",
         "git_ref": "main",
         "path": "plugins/notion"
+      },
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
       }
     },
     {
@@ -408,6 +485,13 @@
         "repo": "openai/plugins",
         "git_ref": "main",
         "path": "plugins/github"
+      },
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
       }
     },
     {
@@ -434,7 +518,14 @@
         ]
       },
       "fields": [],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "simular-box",
@@ -466,6 +557,13 @@
         "repo": "simular-ai/box-plugin",
         "git_ref": "main",
         "path": "openai"
+      },
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
       }
     },
     {
@@ -577,7 +675,14 @@
       "fields": [],
       "skill_ids": [
         "kling-ai-cn"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "elevenlabs",
@@ -609,7 +714,14 @@
       "fields": [],
       "skill_ids": [
         "elevenlabs-audio"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "n8n",
@@ -634,10 +746,10 @@
       "fields": [
         {
           "key": "instance",
-          "kind": "n8n_url",
+          "kind": "url",
           "required": true,
-          "label": "实例 MCP 地址",
-          "help": "粘贴以 /mcp-server/http 结尾的完整 HTTPS 地址，不含令牌、查询参数或片段。"
+          "label": "实例地址",
+          "help": "填写公共 HTTPS 域名，可包含部署子路径。自动补全 /mcp-server/http，也可粘贴完整 MCP 地址。"
         },
         {
           "key": "token",
@@ -652,7 +764,20 @@
       ],
       "skill_ids": [
         "n8n-workflows"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "base",
+          "field": "instance",
+          "suffix": "/mcp-server/http"
+        },
+        "legacy": {
+          "kind": "n8n_url",
+          "help": "粘贴以 /mcp-server/http 结尾的完整 HTTPS 地址，不含令牌、查询参数或片段。",
+          "label": "实例 MCP 地址"
+        }
+      }
     },
     {
       "id": "box",
@@ -688,7 +813,14 @@
       ],
       "skill_ids": [
         "box-tools"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "neon",
@@ -717,7 +849,14 @@
       "fields": [],
       "skill_ids": [
         "neon-postgres"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "drawio",
@@ -742,7 +881,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-drawio"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "variflight",
@@ -774,7 +920,14 @@
           "header": "X-API-Key"
         }
       ],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "flomo",
@@ -802,7 +955,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-flomo"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "baidu-search",
@@ -835,7 +995,14 @@
           "prefix": "Bearer "
         }
       ],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "kdocs",
@@ -869,7 +1036,14 @@
           "help": "在金山文档个人版的 AI 接入设置中获取 Token，只粘贴令牌本身。"
         }
       ],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "tencent-meeting",
@@ -909,7 +1083,14 @@
           "required": true
         }
       ],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "gemini-api-docs",
@@ -934,7 +1115,14 @@
       "fields": [],
       "skill_ids": [
         "gemini-api-skills"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "google-developer-knowledge",
@@ -959,7 +1147,14 @@
       "fields": [],
       "skill_ids": [
         "google-developer-docs"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "perplexity",
@@ -993,7 +1188,14 @@
           "help": "在 Perplexity API 控制台创建 API Key，仅填写密钥值。"
         }
       ],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "tencent-map",
@@ -1026,7 +1228,14 @@
           "help": "在腾讯位置服务控制台创建 Key，并勾选 WebServiceAPI 权限。"
         }
       ],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "firecrawl",
@@ -1051,7 +1260,14 @@
       "fields": [],
       "skill_ids": [
         "firecrawl-search"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "huggingface",
@@ -1076,7 +1292,14 @@
       "fields": [],
       "skill_ids": [
         "huggingface-papers"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "appwrite",
@@ -1105,7 +1328,14 @@
         ]
       },
       "fields": [],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "eastmoney-miaoxiang",
@@ -1138,7 +1368,14 @@
           "help": "在东方财富妙想开放平台获取密钥，仅填写密钥值。"
         }
       ],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "assemblyai",
@@ -1174,7 +1411,14 @@
       ],
       "skill_ids": [
         "aipp-assemblyai"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "resend",
@@ -1210,7 +1454,14 @@
       ],
       "skill_ids": [
         "email-best-practices"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "miro",
@@ -1241,7 +1492,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-miro"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "gitlab",
@@ -1267,7 +1525,14 @@
         ]
       },
       "fields": [],
-      "skill_ids": []
+      "skill_ids": [],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "lexiang",
@@ -1311,7 +1576,14 @@
       ],
       "skill_ids": [
         "aipp-lexiang"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "pixso",
@@ -1339,7 +1611,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-pixso"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "comfy-cloud",
@@ -1368,7 +1647,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-comfy-cloud"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "fireflies",
@@ -1404,7 +1690,14 @@
       ],
       "skill_ids": [
         "aipp-fireflies"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "mapbox",
@@ -1440,7 +1733,14 @@
       ],
       "skill_ids": [
         "aipp-mapbox"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "redis-docs",
@@ -1465,7 +1765,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-redis-docs"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "make",
@@ -1491,7 +1798,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-make"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "semrush",
@@ -1519,7 +1833,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-semrush"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "yunxiao",
@@ -1555,7 +1876,14 @@
       ],
       "skill_ids": [
         "aipp-yunxiao"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "cloudbase",
@@ -1583,7 +1911,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-cloudbase"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "hubspot",
@@ -1625,7 +1960,14 @@
       ],
       "skill_ids": [
         "aipp-hubspot"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "amplitude",
@@ -1653,7 +1995,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-amplitude"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "webflow",
@@ -1678,7 +2027,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-webflow"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "grafana-cloud",
@@ -1707,7 +2063,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-grafana-cloud"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "honeycomb",
@@ -1735,7 +2098,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-honeycomb"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "new-relic",
@@ -1769,7 +2139,14 @@
       ],
       "skill_ids": [
         "aipp-new-relic"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "descript",
@@ -1801,7 +2178,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-descript"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "zapier",
@@ -1831,7 +2215,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-zapier"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "adobe-developers",
@@ -1863,7 +2254,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-adobe-developers"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "netlify",
@@ -1892,7 +2290,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-netlify"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "postman",
@@ -1929,7 +2334,14 @@
       "skill_ids": [
         "aipp-postman",
         "postman-api-discovery"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "metabase",
@@ -1954,16 +2366,29 @@
       "fields": [
         {
           "key": "instance",
-          "label": "Metabase MCP 地址",
-          "kind": "metabase_url",
+          "label": "实例地址",
+          "kind": "url",
           "required": true,
           "secret": false,
-          "help": "完整地址应以 /api/metabase-mcp 结尾。"
+          "help": "填写公共 HTTPS 域名，可包含部署子路径。自动补全 /api/metabase-mcp，也可粘贴完整 MCP 地址。"
         }
       ],
       "skill_ids": [
         "metabase-learning"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "base",
+          "field": "instance",
+          "suffix": "/api/metabase-mcp"
+        },
+        "legacy": {
+          "kind": "metabase_url",
+          "help": "完整地址应以 /api/metabase-mcp 结尾。",
+          "label": "Metabase MCP 地址"
+        }
+      }
     },
     {
       "id": "processon",
@@ -1999,7 +2424,14 @@
       ],
       "skill_ids": [
         "aipp-processon"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "baidu-map-docs",
@@ -2033,7 +2465,14 @@
       ],
       "skill_ids": [
         "aipp-baidu-map-docs"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "lucid",
@@ -2058,7 +2497,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-lucid"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "anarlog",
@@ -2083,7 +2529,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-anarlog"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "prisma",
@@ -2108,7 +2561,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-prisma"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "aws-core",
@@ -2133,7 +2593,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-aws-core"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "fenxiang",
@@ -2158,7 +2625,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-fenxiang"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "didi",
@@ -2192,7 +2666,14 @@
       ],
       "skill_ids": [
         "aipp-didi"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "amap-ride",
@@ -2226,7 +2707,14 @@
       ],
       "skill_ids": [
         "aipp-amap-ride"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "agent-reach-cloud",
@@ -2255,7 +2743,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-agent-reach-cloud"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "lusor",
@@ -2280,7 +2775,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-lusor"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "qcc",
@@ -2308,7 +2810,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-qcc"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "biji",
@@ -2340,7 +2849,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-biji"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "moss",
@@ -2365,7 +2881,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-moss"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "ardot",
@@ -2393,7 +2916,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-ardot"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "wolfram-cloud",
@@ -2418,7 +2948,14 @@
       "fields": [],
       "skill_ids": [
         "aipp-wolfram-cloud"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "fixed"
+        },
+        "legacy": true
+      }
     },
     {
       "id": "ragflow",
@@ -2443,10 +2980,10 @@
       "fields": [
         {
           "key": "instance",
-          "kind": "ragflow_url",
+          "kind": "url",
           "required": true,
-          "label": "实例 MCP 地址",
-          "help": "填写以 /api/v1/mcp 结尾的完整 HTTPS 地址，使用公共域名，不含密钥和查询参数。"
+          "label": "实例地址",
+          "help": "填写公共 HTTPS 域名，可包含部署子路径。自动补全 /api/v1/mcp，也可粘贴完整 MCP 地址。"
         },
         {
           "key": "token",
@@ -2461,7 +2998,20 @@
       ],
       "skill_ids": [
         "aipp-ragflow"
-      ]
+      ],
+      "form": {
+        "version": 2,
+        "endpoint": {
+          "kind": "base",
+          "field": "instance",
+          "suffix": "/api/v1/mcp"
+        },
+        "legacy": {
+          "kind": "ragflow_url",
+          "help": "填写以 /api/v1/mcp 结尾的完整 HTTPS 地址，使用公共域名，不含密钥和查询参数。",
+          "label": "实例 MCP 地址"
+        }
+      }
     }
   ]
 }

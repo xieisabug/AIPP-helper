@@ -470,3 +470,39 @@ test('application credentials, OAuth metadata, local icons and HTTP tool contrac
         if (id === 'tencent-meeting') assert.ok(app.fields.some(f => f.header === 'X-Skill-Version' && f.default));
     }
 });
+
+test('form v2 covers the entire MCP catalog and isolates old clients and caches', async () => {
+    const apps = JSON.parse(await readFile('src/worker/data/apps.json')).apps;
+    const local = JSON.parse(await readFile('src/worker/data/local-mcp.json'));
+    const opts = 'local_mcp=1&mcp_query=1&mcp_oauth_ext=1&mcp_instance=1&mcp_ragflow=1';
+    const get = (id, query, headers) => worker.request('https://helper.example/api/apps'+(id ? '/'+id : '')+'?'+query,{headers},{ASSETS:{fetch:async () => new Response(null,{status:404})}});
+    for (const entry of [...apps, ...local]) {
+        if (!['http','local_mcp'].includes(entry.connection.transport)) continue;
+        assert.equal(entry.form.version, 2, entry.id);
+        const old = await get(entry.id, opts);
+        const current = await get(entry.id, opts+'&mcp_form=2', {'If-None-Match':old.headers.get('etag')});
+        if (['redis-docs','new-relic'].includes(entry.id)) {
+            assert.equal(old.status, 404);
+            assert.equal(current.status, 404);
+            continue;
+        }
+        assert.equal(current.status,200,entry.id);
+        const a = (await old.json()).app, b = (await current.json()).app;
+        assert.equal(a.form, undefined);
+        assert.equal(b.form.version, 2);
+        assert.equal(b.form.legacy, undefined);
+        assert.deepEqual(b.connection, a.connection);
+        if (['n8n','metabase','ragflow'].includes(entry.id)) {
+            assert.equal(b.fields[0].kind, 'url');
+            assert.equal(b.form.endpoint.suffix, new URL(a.connection.url).pathname);
+            assert.equal(a.fields[0].kind,entry.id+'_url');
+            assert.equal((await get(entry.id,'mcp_form=2&mcp_oauth_ext=1')).status,200);
+        } else {
+            assert.deepEqual(a.fields,b.fields);
+            assert.equal(b.form.endpoint.kind,'fixed');
+        }
+    }
+    const home = await (await get('',opts+'&mcp_form=2')).json();
+    assert.match(home.version,/\.form2/);
+    assert.equal((await get('page',opts+'&version='+home.version)).status,409);
+});
