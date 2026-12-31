@@ -160,3 +160,13 @@ n8n 仅对声明 `mcp_instance=1` 的客户端提供。目录中的 `instance.in
 - Horizon 和 Visual Explainer 是 AIPP 自编的轻量技能，复用已有工具，不包含原项目的运行环境、独立后端或视频渲染组件。
 
 远程应用中，百度地图开发者文档、滴滴出行、高德打车使用 `mcp_query=1`。打车指南只做询价和跳转。指南不会过滤厂商返回的高权限工具，账号拥有下单权限时应在 AIPP 管理工具的启用范围。
+
+## 2026-12-31 服务与技能
+
+- 企查查接入[企业信息服务](https://agent.qcc.com/docs/auth)，申请 `mcp:tools`，按实际查询计费。[得到大脑](https://www.biji.com/openapi)只申请笔记、知识库与检索读取权限，不沿用服务端挑战中包含写入和删除的全部权限。
+- [MOSS](https://platform.moss.cn/docs/mcp) 和 [Ardot](https://docs.ardot.tencent.com/ardot-mcp/remote-mcp.html) 使用浏览器授权。MOSS 可用公开音色列表验证，Ardot 用测试画板读取验证。不要用付费生成或写入验证连接。
+- [Wolfram Cloud](https://www.wolfram.com/ai/mcp/cloud/) 支持匿名 HTTP。选品时初始化返回 503，经用户指定保留目录入口，业务验证待用户单独进行。
+- [RAGFlow](https://github.com/infiniflow/ragflow/blob/v1.1.0/plugins/ragflow/.mcp.json) 需同时声明 `mcp_instance=1&mcp_ragflow=1`，以区别仅支持 n8n 地址的客户端。目录地址为占位符。客户端绑定用户输入的 HTTPS 服务地址和独立 Bearer 凭据。配套指南要求按指定知识库传入非空 `dataset_ids`，实际访问权限由实例控制。
+- 六项应用的 AIPP 指南随连接安装，均设置 `appOnly`。图标取自各自官网，Wolfram 使用官网触屏图标，RAGFlow 使用官网 SVG。
+- [企业微信](https://github.com/WecomTeam/wecom-cli/tree/e65c6a09421a5c24d6d539f104c5ea08c229d44f/skills) 和 [钉钉 Workspace](https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/releases/tag/v1.0.74) 在技能页提供官方 CLI 技能。安装预览包括共享技能。钉钉使用官方独立 ZIP，SHA-256 为 `f032c036aa92d694bd1b881cf22eac9588e5a36a3944f16402ad83b7c904ea81`，根目录含 LICENSE、NOTICE 和 multi。Windows x64 两项技能下载分别约 1.92 MB、1.50 MB，已有 CLI 时无需重复安装。缺少 CLI 时，企业微信 1.3.6 在已有 npm 环境下另需约 4.20 MB，钉钉 1.0.74 二进制压缩包约 26.76 MB。运行环境与账号授权另行准备。
+- [Teach](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/teach) 固定提交，只安装教学目录及格式文件。使用独立学习工作区保留进度。

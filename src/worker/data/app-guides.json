@@ -19,6 +19,10 @@
     "name": "Anarlog · 会议决议",
     "archive": "aipp-anarlog-3d7909ec116bac80.zip"
   },
+  "aipp-ardot": {
+    "name": "腾讯设计 Ardot · 读取设计稿并核对实现",
+    "archive": "aipp-ardot-b7a46526cdaeba43.zip"
+  },
   "aipp-assemblyai": {
     "name": "AssemblyAI · 转录问答",
     "archive": "aipp-assemblyai-ea082cdf07112519.zip"
@@ -30,6 +34,10 @@
   "aipp-baidu-map-docs": {
     "name": "百度地图开发者文档 · SDK 文档查询",
     "archive": "aipp-baidu-map-docs-e31539420b8c80c1.zip"
+  },
+  "aipp-biji": {
+    "name": "得到大脑 · 检索笔记并整理已有转写",
+    "archive": "aipp-biji-87f3feb16498c895.zip"
   },
   "aipp-cloudbase": {
     "name": "腾讯云 CloudBase · 云函数诊断",
@@ -107,6 +115,10 @@
     "name": "Miro · 白板需求整理",
     "archive": "aipp-miro-0330115ad8bd9885.zip"
   },
+  "aipp-moss": {
+    "name": "MOSS · 选择音色、转写录音和跟踪生成任务",
+    "archive": "aipp-moss-77a7baf30ebe5780.zip"
+  },
   "aipp-netlify": {
     "name": "Netlify · 构建诊断",
     "archive": "aipp-netlify-095e046066ccee3d.zip"
@@ -131,6 +143,14 @@
     "name": "ProcessOn · 流程图与思维导图",
     "archive": "aipp-processon-7f62006d6e9101ec.zip"
   },
+  "aipp-qcc": {
+    "name": "企查查 · 核对企业身份和股东信息",
+    "archive": "aipp-qcc-d122364823592c0d.zip"
+  },
+  "aipp-ragflow": {
+    "name": "RAGFlow · 限定知识库检索并引用原文",
+    "archive": "aipp-ragflow-54206954d61cf323.zip"
+  },
   "aipp-redis-docs": {
     "name": "Redis Docs · 命令查证",
     "archive": "aipp-redis-docs-abf0420ee4259b84.zip"
@@ -154,6 +174,10 @@
   "aipp-webflow": {
     "name": "Webflow · 站点链接巡检",
     "archive": "aipp-webflow-7e394c3db464e69c.zip"
+  },
+  "aipp-wolfram-cloud": {
+    "name": "Wolfram Cloud · 核对计算结果和单位",
+    "archive": "aipp-wolfram-cloud-8d7cccc65d6ff7dd.zip"
   },
   "aipp-yunxiao": {
     "name": "阿里云云效 · 研发日报",

@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-28.2",
+  "revision": "2026-12-31.1",
   "featured": [
     {
       "type": "skill",
@@ -59,6 +59,21 @@
     "skills": ["aipp-skills", "plugins/superpowers", "anthropics-skills", "vercel-labs-skills-find-skills", "remotion-dev-skills", "plugins/product-design"]
   },
   "published_at": {
+    "qcc": "2026-12-31",
+    "aipp-qcc": "2026-12-31",
+    "biji": "2026-12-31",
+    "aipp-biji": "2026-12-31",
+    "moss": "2026-12-31",
+    "aipp-moss": "2026-12-31",
+    "ardot": "2026-12-31",
+    "aipp-ardot": "2026-12-31",
+    "wolfram-cloud": "2026-12-31",
+    "aipp-wolfram-cloud": "2026-12-31",
+    "ragflow": "2026-12-31",
+    "aipp-ragflow": "2026-12-31",
+    "wecom-cli": "2026-12-31",
+    "dingtalk-workspace": "2026-12-31",
+    "teach": "2026-12-31",
     "aipp-processon": "2026-12-28",
     "aipp-baidu-map-docs": "2026-12-28",
     "aipp-lucid": "2026-12-28",
@@ -162,6 +177,15 @@
     "plugins/lovable": "lovable.svg"
   },
   "skills": {
+    "aipp-qcc": {"appOnly": true, "category": "research", "publisher": "AIPP", "icon": "qcc.png", "examples": ["查这家公司的登记状态和主要股东，标明查询时间。"]},
+    "aipp-biji": {"appOnly": true, "category": "productivity", "publisher": "AIPP", "icon": "biji.ico", "examples": ["找出上周讨论交付日期的会议笔记，列出待办和对应原文。"]},
+    "aipp-moss": {"appOnly": true, "category": "creative", "publisher": "AIPP", "icon": "moss.png", "examples": ["先列出公开音色，给这段双人对话推荐两种搭配，暂不合成。"]},
+    "aipp-ardot": {"appOnly": true, "category": "creative", "publisher": "AIPP", "icon": "ardot.png", "examples": ["读取指定画板，列出按钮的字号、颜色和间距，不修改画布。"]},
+    "aipp-wolfram-cloud": {"appOnly": true, "category": "research", "publisher": "AIPP", "icon": "wolfram-cloud.png", "examples": ["把 72 千米每小时换成米每秒，并列出换算关系。"]},
+    "aipp-ragflow": {"appOnly": true, "category": "research", "publisher": "AIPP", "icon": "ragflow.svg", "examples": ["只查产品手册知识库，找出退换条件并列出原文出处。"]},
+    "wecom-cli": {"category": "productivity", "publisher": "企业微信", "icon": "wecom.png", "examples": ["查本周会议纪要，按负责人整理待办，先不发送消息。", "搜索微盘里的项目计划，列出最近修改时间。"]},
+    "dingtalk-workspace": {"category": "productivity", "publisher": "钉钉", "icon": "dingtalk.png", "examples": ["整理今天钉钉会议里的决定和截止日期，附纪要链接。", "查找项目文档和关联待办，只列出我负责的部分。"]},
+    "teach": {"category": "productivity", "publisher": "Matt Pocock", "icon": "teach.svg", "examples": ["我想学 SQL，从一个订单统计问题开始，每节课给我一道练习。", "根据这里的学习记录复习上次出错的概念。"]},
     "aipp-processon": {"category": "creative", "publisher": "AIPP", "icon": "processon.png", "examples": ["把请假审批流程画成可编辑的流程图。"]},
     "aipp-baidu-map-docs": {"category": "development", "publisher": "AIPP", "icon": "baidu-map-docs.png", "examples": ["查 Android 地图 SDK 怎么添加带标题的标记。"]},
     "aipp-lucid": {"category": "creative", "publisher": "AIPP", "icon": "lucid.png", "examples": ["找出入职流程图里需要 IT 配合的步骤。"]},

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-28.2",
+  "version": "2026-12-31.1",
   "apps": [
     {
       "id": "tencent-docs",
@@ -2280,6 +2280,187 @@
       "fields": [],
       "skill_ids": [
         "aipp-lusor"
+      ]
+    },
+    {
+      "id": "qcc",
+      "version": "1",
+      "name": "企查查",
+      "publisher": "企查查",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/qcc.png",
+      "description": "按企业名称查工商登记、股东和主要人员，核对合作方的主体信息。",
+      "notice": "浏览器登录企查查，授权企业信息服务。可见字段和分页取决于账号权益，一次提问可能触发多次计费查询。",
+      "homepage": "https://agent.qcc.com/docs",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://agent.qcc.com/mcp/company/stream",
+        "auth": "oauth",
+        "scopes": [
+          "mcp:tools"
+        ]
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-qcc"
+      ]
+    },
+    {
+      "id": "biji",
+      "version": "1",
+      "name": "得到大脑",
+      "publisher": "得到",
+      "category": "效率与协作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/biji.ico",
+      "description": "搜索个人笔记和知识库，从已有录音转写中提炼会议结论与待办。",
+      "notice": "在浏览器授权读取笔记和检索知识库。可用额度取决于账号权益，此连接只申请读取和检索权限。",
+      "homepage": "https://www.biji.com/openapi",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://openapi.biji.com/mcp",
+        "auth": "oauth",
+        "scopes": [
+          "note.content.read",
+          "note.recall.read",
+          "note.topic.read",
+          "note.topic.recall.read",
+          "topic.read"
+        ]
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-biji"
+      ]
+    },
+    {
+      "id": "moss",
+      "version": "1",
+      "name": "MOSS",
+      "publisher": "MOSS",
+      "category": "设计与创作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/moss.png",
+      "description": "生成图片、视频和多人配音，转写录音并区分说话人。",
+      "notice": "在浏览器授权 MOSS。素材会发到云端，生成与转写按用量计费。可先查询公开音色验证连接。",
+      "homepage": "https://platform.moss.cn/docs/mcp",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://moss-mcp.moss.cn/mcp",
+        "auth": "oauth"
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-moss"
+      ]
+    },
+    {
+      "id": "ardot",
+      "version": "1",
+      "name": "腾讯设计 Ardot",
+      "publisher": "腾讯",
+      "category": "设计与创作",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/ardot.png",
+      "description": "读取设计稿的图层、组件和样式，生成前端代码或修改画布。",
+      "notice": "在浏览器授权腾讯设计。访问范围由账号和文件权限决定，编辑工具会修改云端设计稿。",
+      "homepage": "https://docs.ardot.tencent.com/ardot-mcp/remote-mcp.html",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://ardot.tencent.com/mcp",
+        "auth": "oauth",
+        "scopes": [
+          "mcp:use"
+        ]
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-ardot"
+      ]
+    },
+    {
+      "id": "wolfram-cloud",
+      "version": "1",
+      "name": "Wolfram Cloud",
+      "publisher": "Wolfram Research",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/wolfram-cloud.png",
+      "description": "使用 Wolfram|Alpha 查询科学数据、换算单位、求解方程和核对计算结果。",
+      "notice": "个人使用有免费限额，无需安装本地引擎。查询发往 Wolfram 云端。服务可能暂时不可用，遇到 503 请稍后重试。",
+      "homepage": "https://www.wolfram.com/ai/mcp/cloud/",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://agenttools.wolfram.com/mcp",
+        "auth": "none"
+      },
+      "fields": [],
+      "skill_ids": [
+        "aipp-wolfram-cloud"
+      ]
+    },
+    {
+      "id": "ragflow",
+      "version": "1",
+      "name": "RAGFlow",
+      "publisher": "InfiniFlow",
+      "category": "数据与研究",
+      "icon": "https://aipp-helper.xiejingyang.com/agent-plugin-icons/ragflow.svg",
+      "description": "检索已有 RAGFlow 知识库，返回相关原文、文档来源和引用。",
+      "notice": "需要已启用 MCP 的 RAGFlow 实例。请核对 HTTPS 域名，API Key 只发送给填写的实例。未指定知识库的检索可能覆盖账号可访问的全部资料。",
+      "homepage": "https://github.com/infiniflow/ragflow",
+      "platforms": [
+        "windows",
+        "macos",
+        "linux"
+      ],
+      "connection": {
+        "transport": "http",
+        "url": "https://instance.invalid/api/v1/mcp",
+        "auth": "fields"
+      },
+      "fields": [
+        {
+          "key": "instance",
+          "kind": "ragflow_url",
+          "required": true,
+          "label": "实例 MCP 地址",
+          "help": "填写以 /api/v1/mcp 结尾的完整 HTTPS 地址，使用公共域名，不含密钥和查询参数。"
+        },
+        {
+          "key": "token",
+          "label": "RAGFlow API Key",
+          "kind": "password",
+          "secret": true,
+          "required": true,
+          "header": "Authorization",
+          "prefix": "Bearer ",
+          "help": "填写该实例签发的 API Key，无需添加 Bearer 前缀。"
+        }
+      ],
+      "skill_ids": [
+        "aipp-ragflow"
       ]
     }
   ]

@@ -4,7 +4,7 @@ import skillContents from "./data/skill-contents.json";
 import store from "./data/store.json";
 import { skills } from "./data/skills";
 import guides from "./data/app-guides.json";
-import { extendedOAuth, classification, directory, directoryPacks, localEnabled, queryEnabled, instanceEnabled, english, groups, headers, lang, version as directoryVersion, type Lang } from "./apps";
+import { extendedOAuth, classification, directory, directoryPacks, localEnabled, queryEnabled, instanceSupport, type InstanceSupport, english, groups, headers, lang, version as directoryVersion, type Lang } from "./apps";
 
 /**
  * v2 directory for the client's capabilities page: native apps, agent-plugin packs and official
@@ -66,7 +66,7 @@ function finish(draft: Draft, tab: Tab, fallbackDate: string | null = null): Car
         featured_rank: rank[tab].get(draft.id) ?? null, published_at: publishedAt[draft.id] ?? fallbackDate};
 }
 
-function build(language: Lang, local: boolean, query: boolean, instance: boolean, extended: boolean): Card[] {
+function build(language: Lang, local: boolean, query: boolean, instance: InstanceSupport, extended: boolean): Card[] {
     const entries = directory(local, query, instance, extended);
     const apps = entries.apps.map(app => {
         const plugin = sources.get(app.plugin_source?.path ?? "");
@@ -143,7 +143,7 @@ function home(language: Lang, byId: Map<string, Card>, lists: Lists) {
     return {schema_version: 2, version, featured, topics, rankings, tabs};
 }
 
-function buildIndex(language: Lang, local: boolean, query: boolean, instance: boolean, extended: boolean) {
+function buildIndex(language: Lang, local: boolean, query: boolean, instance: InstanceSupport, extended: boolean) {
     const all = build(language, local, query, instance, extended);
     const byId = new Map(all.map(card => [card.id, card]));
     const lists = Object.fromEntries(TABS.map(tab => {
@@ -151,12 +151,12 @@ function buildIndex(language: Lang, local: boolean, query: boolean, instance: bo
         return [tab, {recommended: order(items, "recommended"), newest: order(items, "newest")}];
     })) as Lists;
     const searchText = new Map(all.map(card => [card.id, `${card.name} ${card.description} ${card.publisher}`.toLowerCase()]));
-    const requestedVersion = version + (local ? ".local" : "") + (query ? ".query" : "") + (instance ? ".instance" : "") + (extended ? ".oauth-ext" : "");
+    const requestedVersion = version + (local ? ".local" : "") + (query ? ".query" : "") + instance + (extended ? ".oauth-ext" : "");
     return {lists, searchText, requestedVersion, body: JSON.stringify({...home(language, byId, lists), version: requestedVersion})};
 }
 const indexes = new Map<string, ReturnType<typeof buildIndex>>();
 function index(c: Context) {
-    const language = lang(c), local = localEnabled(c), query = queryEnabled(c), instance = instanceEnabled(c);
+    const language = lang(c), local = localEnabled(c), query = queryEnabled(c), instance = instanceSupport(c);
     const extended = extendedOAuth(c);
     const key = [language, local, query, instance, extended].join("-");
     let data = indexes.get(key);

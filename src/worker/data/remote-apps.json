@@ -163,5 +163,35 @@
     "category": "productivity",
     "en": "Check pickup locations, ride options and estimates with Amap.",
     "notice": "Use your personal Amap Web Service key. Location is sent to Amap. Disable any unneeded live order and payment tools."
+  },
+  "qcc": {
+    "category": "research",
+    "en": "Look up company registrations, shareholders and key personnel in China.",
+    "notice": "Authorize Qichacha company data in the browser. Access and pagination depend on your plan. Each query may consume credits."
+  },
+  "biji": {
+    "category": "productivity",
+    "en": "Search personal notes and knowledge bases and extract action items from existing transcripts.",
+    "notice": "Authorize note reading and retrieval in the browser. Quotas depend on your account."
+  },
+  "moss": {
+    "category": "creative",
+    "en": "Generate images, video and multi-speaker voiceovers or transcribe recordings.",
+    "notice": "Sign in to MOSS in your browser. Media is sent to the cloud. Generation and transcription incur usage charges."
+  },
+  "ardot": {
+    "category": "creative",
+    "en": "Read layers, components and styles, generate UI code and edit Ardot designs.",
+    "notice": "Authorize in the browser. File access follows your account permissions. Editing tools modify cloud designs."
+  },
+  "wolfram-cloud": {
+    "category": "research",
+    "en": "Use Wolfram|Alpha for scientific data, unit conversions, equations and calculation checks.",
+    "notice": "Limited free personal use. Queries go to Wolfram Cloud. If the service returns HTTP 503, try again later."
+  },
+  "ragflow": {
+    "category": "research",
+    "en": "Search existing RAGFlow knowledge bases and cite matching document passages.",
+    "notice": "Requires an existing RAGFlow MCP endpoint. Verify the HTTPS host before sending the API key. Unscoped searches may cover all accessible datasets."
   }
 }

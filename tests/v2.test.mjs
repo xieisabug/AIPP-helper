@@ -6,7 +6,8 @@ import { build } from 'esbuild';
 const bundled = await build({ entryPoints: ['src/worker/index.ts'], bundle: true, platform: 'node', format: 'esm', write: false });
 const { default: worker } = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
 const store = JSON.parse(await readFile('src/worker/data/store.json', 'utf8'));
-const appOnly = new Set(['stitch-design-md', 'aipp-agent-reach-cloud', 'aipp-lusor']);
+const appOnly = new Set(['stitch-design-md', 'aipp-agent-reach-cloud', 'aipp-lusor',
+    'aipp-qcc', 'aipp-biji', 'aipp-moss', 'aipp-ardot', 'aipp-wolfram-cloud', 'aipp-ragflow']);
 const base = 'https://helper.example/api/v2';
 const get = async path => (await worker.request(base + path)).json();
 const env = { ASSETS: { fetch: async request => { try { return new Response(await readFile('public' + new URL(request.url).pathname)); } catch { return new Response('', { status: 404 }); } } } };
@@ -478,7 +479,7 @@ test('skill details list exactly the directories installed by explicit GitHub re
     }
 });
 
-const allRemoteFlags = '&local_mcp=1&mcp_query=1&mcp_instance=1&mcp_oauth_ext=1';
+const allRemoteFlags = '&local_mcp=1&mcp_query=1&mcp_instance=1&mcp_oauth_ext=1&mcp_ragflow=1';
 
 test('Stitch, Agent Reach Cloud and Lusor have one discovery card and an installable related skill', async () => {
     const recipes = await (await worker.request('https://helper.example/api/skills')).json();
@@ -705,5 +706,75 @@ test('AIPP desktop packs have matching install receipts and expose only their in
         const bytes = Buffer.from(await archive.arrayBuffer());
         assert.ok(bytes.length < 64 * 1024);
         assert.equal(hash(bytes), archive.headers.get('X-AIPP-SHA256'));
+    }
+});
+
+test('December 31 services offer one application each with its own companion', async () => {
+    const apps = await collect('apps', allRemoteFlags);
+    const skills = await collect('skills', allRemoteFlags);
+    for (const [id, url, auth] of [
+        ['qcc', 'https://agent.qcc.com/mcp/company/stream', 'oauth'],
+        ['biji', 'https://openapi.biji.com/mcp', 'oauth'],
+        ['moss', 'https://moss-mcp.moss.cn/mcp', 'oauth'],
+        ['ardot', 'https://ardot.tencent.com/mcp', 'oauth'],
+        ['wolfram-cloud', 'https://agenttools.wolfram.com/mcp', 'none'],
+        ['ragflow', 'https://instance.invalid/api/v1/mcp', 'fields'],
+    ]) {
+        const [card, duplicate] = apps.filter(item => item.id === id);
+        assert.ok(card && !duplicate, id);
+        assert.equal(card.skill_count, 1);
+        assert.equal(card.published_at, '2026-12-31');
+        assert.ok(!skills.some(item => item.id === 'aipp-' + id));
+        const {app} = await (await worker.request('https://helper.example/api/apps/' + id + '?lang=zh-CN' + allRemoteFlags, {}, env)).json();
+        assert.equal(app.connection.url, url);
+        assert.equal(app.connection.auth, auth);
+        assert.deepEqual(app.skill_ids, ['aipp-' + id]);
+        if (id === 'biji') {
+            assert.ok(app.connection.scopes.includes('note.content.read'));
+            assert.ok(app.connection.scopes.every(scope => scope.endsWith('.read')));
+        }
+        if (id === 'ragflow') {
+            const [address, token] = app.fields;
+            assert.equal(address.kind, 'ragflow_url');
+            assert.ok(address.required && !address.default && !address.header);
+            assert.ok(token.required && token.secret && !token.default);
+            assert.equal(token.header, 'Authorization');
+            assert.equal(token.prefix, 'Bearer ');
+        }
+    }
+});
+
+test('RAGFlow requires both instance support and the RAGFlow endpoint format', async () => {
+    const root = 'https://helper.example/api/';
+    for (const path of ['apps/page', 'v2/apps']) {
+        const url = root + path + '?q=ragflow&mcp_oauth_ext=1';
+        const old = await (await worker.request(url + '&mcp_instance=1')).json();
+        assert.deepEqual(old.items, []);
+        const current = url + '&mcp_instance=1&mcp_ragflow=1';
+        assert.deepEqual((await (await worker.request(current)).json()).items.map(item => item.id), ['ragflow']);
+        assert.equal((await worker.request(current + '&version=' + old.version)).status, 409);
+    }
+    for (const flags of ['', '?mcp_instance=1', '?mcp_ragflow=1']) {
+        assert.equal((await worker.request(root + 'apps/ragflow' + flags, {}, env)).status, 404);
+    }
+});
+
+test('official CLI skill bundles include shared skills and Teach installs only its own directory', async () => {
+    const recipes = await (await worker.request('https://helper.example/api/skills')).json();
+    const cards = await collect('skills');
+    for (const [id, prefix, count, shared] of [
+        ['wecom-cli', 'skills/', 15, 'wecomcli-shared'],
+        ['dingtalk-workspace', 'multi/', 16, 'dingtalk-shared'],
+        ['teach', 'skills/productivity/', 1, 'teach'],
+    ]) {
+        const card = cards.find(item => item.id === id);
+        const recipe = recipes.find(item => item.id === id);
+        assert.equal(card.skill_count, count);
+        assert.equal(recipe.dirs.length, count);
+        assert.ok(Object.hasOwn(card.skill_contents, shared));
+        assert.deepEqual(recipe.dirs, Object.keys(card.skill_contents).map(to => ({from: prefix + to, to})));
+        if (id === 'dingtalk-workspace') {
+            assert.equal(recipe.source.url, 'https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli/releases/download/v1.0.74/dws-skills.zip');
+        }
     }
 });

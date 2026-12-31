@@ -416,5 +416,61 @@
   },
   "aipp-lusor": {
     "aipp-lusor": "只读检查隔离测试机的连接状态和当前界面"
+  },
+  "aipp-qcc": {
+    "aipp-qcc": "核对企业身份和股东信息"
+  },
+  "aipp-biji": {
+    "aipp-biji": "检索笔记并整理已有转写"
+  },
+  "aipp-moss": {
+    "aipp-moss": "选择音色、转写录音和跟踪生成任务"
+  },
+  "aipp-ardot": {
+    "aipp-ardot": "读取设计稿并核对实现"
+  },
+  "aipp-wolfram-cloud": {
+    "aipp-wolfram-cloud": "核对计算结果和单位"
+  },
+  "aipp-ragflow": {
+    "aipp-ragflow": "限定知识库检索并引用原文"
+  },
+  "wecom-cli": {
+    "wecomcli-shared": "检查 CLI 版本、授权和当前身份",
+    "wecomcli-calendar": "查询日程和空闲时间，管理会议室预订",
+    "wecomcli-contact": "查找通讯录成员与部门",
+    "wecomcli-disk": "查询和管理微盘文件",
+    "wecomcli-doc-manage": "搜索文档并管理协作权限",
+    "wecomcli-doc": "创建和编辑在线文档",
+    "wecomcli-email": "查询和发送企业邮件",
+    "wecomcli-media": "处理企业微信媒体素材",
+    "wecomcli-meeting": "管理会议并获取转写与纪要",
+    "wecomcli-message": "发送机器人消息",
+    "wecomcli-pptx": "创建和编辑演示文稿",
+    "wecomcli-sheet": "读取和修改在线表格",
+    "wecomcli-smartpage": "整理智能文档和页面结构",
+    "wecomcli-smartsheet": "管理智能表格及记录",
+    "wecomcli-todo": "创建待办和跟进完成情况"
+  },
+  "dingtalk-workspace": {
+    "dingtalk-shared": "核对授权和组织，协调跨产品操作",
+    "dingtalk-aicard": "创建和管理互动卡片",
+    "dingtalk-aisearch": "跨应用搜索钉钉内容",
+    "dingtalk-aitable": "查询和编辑 AI 表格",
+    "dingtalk-calendar": "查询日程与忙闲时间",
+    "dingtalk-chat": "查询会话和处理消息",
+    "dingtalk-contact": "查找组织成员及部门",
+    "dingtalk-doc": "查阅和编辑钉钉文档",
+    "dingtalk-drive": "管理钉盘文件",
+    "dingtalk-event": "查看与管理事件订阅",
+    "dingtalk-mail": "检索和发送邮件",
+    "dingtalk-minutes": "查询会议纪要和转写",
+    "dingtalk-misc": "查看其他钉钉服务与命令",
+    "dingtalk-tag": "管理标签与归类",
+    "dingtalk-todo": "查询和跟进待办",
+    "dingtalk-wiki": "查找知识库和文档节点"
+  },
+  "teach": {
+    "teach": "制定学习目标，编写练习和复习材料，跟踪学习进度"
   }
 }
