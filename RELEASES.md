@@ -23,6 +23,12 @@
 
 推荐宽度至少 1440 像素。确认构图后转为 WebP，例如在草稿目录运行 `ffmpeg -i original.png -c:v libwebp -quality 91 cover.webp`。原图和未选方案留在临时目录。版本号和标题由 AIPP 绘制。用实际标题检查 750 像素宽弹窗、800 × 450 的 Ask 窗口和窄窗口，确认标题不压住主体、正文可滚动，明暗主题均可读。
 
+## 自动更新镜像
+
+应用发版成功后由 AIPP Actions 向 `POST /api/updates/sync` 发送 `{"version":"vX.Y.Z"}`，使用与 Actions 同名的 Worker Secret `AIPP_UPDATE_HOOK_TOKEN` 做 Bearer 认证。Worker 的 `UPDATES` 绑定指向私有桶 `aipp-updates`。Hook 从固定的 AIPP Release 下载 `mirror-assets.json` 并在桶内缓存为 `vX.Y.Z/_release.json`，按清单逐个流式上传并校验 SHA-256。单次请求最多复制四个文件，返回 202 时 Actions 继续请求，返回 200 时完成。已验证的对象会被复用。
+
+全部文件就绪后，Worker 只替换各平台的下载地址，条件写入 `/updates/latest.json`，保留本次和上一次完整发布。镜像包路径为 `/updates/vX.Y.Z/文件名`。重复或过期的通知不会回退版本。缺少新清单的历史版本可从已发布的 GitHub Release 读取 `tag_name` 与 `assets`（含 name、size、state、digest）补入对应的私有 `_release.json`，再调用同一 Hook。发布说明仍由 `/releases/` 独立提供。
+
 ## 验证和发布
 
 1. 本地运行 `node scripts/build-releases.mjs --draft X.Y.Z`，只生成 `tmp/release-preview/X.Y.Z.json`。修订版自动读取 `releases/X.Y.0/` 的亮点和封面。在同版本 AIPP 中把 `AIPP_RELEASE_FILE` 指向它再构建预览。用同一个目标版本分别检查跨系列升级和同系列升级，只有前者自动弹窗，两者均可手动查看。

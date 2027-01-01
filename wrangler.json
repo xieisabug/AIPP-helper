@@ -14,6 +14,9 @@
 		"enabled": true
 	},
 	"upload_source_maps": true,
+	"r2_buckets": [
+		{ "binding": "UPDATES", "bucket_name": "aipp-updates" }
+	],
 	"triggers": { "crons": ["15 4 * * *"] },
 	"assets": {
         "binding": "ASSETS",

@@ -7,6 +7,7 @@ import { agentPluginsApi } from "./agent-plugins";
 import { v2Api } from "./v2";
 import { getPreset, preset, refreshCatalogs } from "./onboarding";
 import { getVertex } from "./vertex";
+import { updates } from "./updates";
 
 
 type AppEnv = {
@@ -44,6 +45,7 @@ app.get("/api/onboarding", async (c) => {
 app.route("/api/apps", appsApi);
 app.route("/api/agent-plugins", agentPluginsApi);
 app.route("/api/v2", v2Api);
+app.route("/", updates);
 
 // 缺少对应版本时返回静态资源的 404，不能把首页当作版本说明。
 app.get("/releases/*", (c) => c.env.ASSETS.fetch(c.req.raw));
